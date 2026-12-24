@@ -1,0 +1,515 @@
+---
+title: "ZEE Studies 2026"
+author: "Zhao Zehong"
+date: "2026-01-09"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+```{r}
+#Necessary packages
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(car)
+library(factoextra)
+library(FactoMineR)
+library(corrplot)
+library(effectsize)
+library(boot)
+library(mgcv)
+library(psych)
+library(mclust)
+library(mice)
+
+
+```
+
+```{r}
+#Input data
+# 关键点：直接在读取时将 "_" 识别为 NA，省去后续替换的麻烦
+df <- read.csv("D:/Car_performance_20240628.CSV", 
+               na = c("_", "NA", "")) 
+
+# 3. 数据清洗与类型转换
+clean_df <- df %>%
+  mutate(
+    # 批量将这些列转换为数值型 (原本因为含"_"被读作字符型)
+    brake = as.numeric(brake),
+    bkmr = as.numeric(bkmr),
+    fuel = as.numeric(fuel),
+    radius = as.numeric(radius),
+    
+    # 将分类变量转换为因子 (Factor)，方便后续统计建模
+    form = as.factor(form),
+    level = factor(level, levels = c("A", "B", "C", "D","S", "G"), ordered = TRUE) # 设定等级顺序
+  )
+
+# ---------------------------------------------------------
+# 步骤 2: 车辆分类 (Feature Engineering)
+# ---------------------------------------------------------
+
+clean_df <- clean_df %>%
+  mutate(
+    # 创建新的分类变量 'category'
+    category = case_when(
+      # 条件 1: S级 和 G级(KTM) 归为 超级跑车
+      level %in% c("S", "G") ~ "Supercar",
+      
+      # 条件 2: A, B, C, D 级归为 性能车
+      level %in% c("A", "B", "C", "D") ~ "Performance_Car",
+      
+      # 防御性编程: 如果有其他未定义的 level，标记为 Other
+      TRUE ~ "Other"
+    )
+  ) %>%
+  # 将新变量转换为因子 (Factor)，方便后续绘图和建模
+  mutate(category = as.factor(category))
+
+# ---------------------------------------------------------
+# 检查分类结果
+# ---------------------------------------------------------
+
+# 1. 查看各类别的数量
+print("各类别的车辆数量:")
+table(clean_df$category)
+
+# 2. 抽查几行数据，确保分类正确
+print("分类结果抽样:")
+clean_df %>% 
+  select(Model, level, category) %>% 
+  sample_n(5) # 随机抽取5行查看
+```
+
+```{r}
+# ---------------------------------------------------------
+# 分析 1: 可视化对比 (Visualization)
+# ---------------------------------------------------------
+
+# 设置绘图风格
+theme_set(theme_minimal())
+
+# 1. 绘制“马力 (hp)”的箱线图对比
+ggplot(clean_df, aes(x = category, y = hp, fill = category)) +
+  geom_boxplot(alpha = 0.7) +
+  geom_jitter(width = 0.2, alpha = 0.5) + # 添加抖动点，展示小样本的具体分布
+  labs(title = "马力分布对比：超跑 vs 性能车",
+       x = "车辆类别", y = "马力 (HP)") +
+  scale_fill_manual(values = c("#3498db", "#e74c3c")) # 自定义配色
+
+# 2. 绘制“百公里加速 (spup)”的箱线图对比
+ggplot(clean_df, aes(x = category, y = spup, fill = category)) +
+  geom_boxplot(alpha = 0.7) +
+  labs(title = "加速性能对比：超跑 vs 性能车",
+       subtitle = "数值越小越好",
+       x = "车辆类别", y = "0-100km/h 加速时间 (秒)")
+```
+
+```{r}
+# ---------------------------------------------------------
+# 分析 2: 独立样本 t 检验 (t-test)
+# ---------------------------------------------------------
+
+# 检验1：两类车的“加速时间 (spup)”是否有显著差异？
+t_test_spup <- t.test(spup ~ category, data = clean_df)
+
+# 打印结果
+print(t_test_spup)
+
+# 专家解读提示：
+# 如果 p-value < 0.05，我们拒绝原假设，认为两类车的加速性能有显著差异。
+# 还可以关注 Conf.Interval (置信区间)，看它是否包含 0。
+
+# 检验2：两类车的“推重比 (ratio)”是否有显著差异？
+t_test_ratio <- t.test(ratio ~ category, data = clean_df)
+print(t_test_ratio)
+
+# 正态性（按组）
+by(clean_df$spup, clean_df$category, shapiro.test)
+
+# 方差齐性
+leveneTest(spup ~ category, data = clean_df)
+
+# 非参数备份
+wilcox.test(spup ~ category, data = clean_df)
+
+# 效应量（推荐 effectsize 包）
+cohens_d(spup ~ category, data = clean_df)     # 或 hedges_g()
+
+```
+
+```{r}
+# ---------------------------------------------------------
+# 分析 3: 相关性分析与线性回归
+# ---------------------------------------------------------
+
+# 1. 相关性热力图 (Correlation Plot)
+# 选取数值型变量
+num_vars <- clean_df %>% select(hp, torque, weight, spup, ratio)
+# 计算相关系数矩阵
+cor_matrix <- cor(num_vars, use = "complete.obs") # "complete.obs" 会自动忽略 NA
+print(cor_matrix)
+
+# 如果安装了 corrplot 包，可以用图形展示（选做）
+corrplot(cor_matrix, method = "circle")
+
+
+# 2. 多元线性回归 (Linear Regression)
+# 任务：建立一个模型来预测加速时间 (spup)
+# 模型假设：加速时间 ~ 马力 + 车重 + 驱动形式
+model <- lm(spup ~ hp + weight + form, data = clean_df)
+
+# 查看模型摘要
+summary(model)
+
+# 专家解读提示：
+# 查看 R-squared (R方)：模型解释了多少数据的变异？(例如 0.8 表示解释了 80%)
+# 查看 Coefficients (系数) 的 Pr(>|t|)：哪个变量最显著？
+# 如果 weight 的系数是正数，说明车越重，加速时间越长（越慢）。
+```
+
+#Next steps I'd like to turn to PCA rather than Stepwise method due to the size of my dataset is small, and stepwise might cause multicollinearity(VIF\>\>10) and overfitting.
+
+```{r}
+# =========================================================
+# 进阶分析 Step 1: 诊断多重共线性 (VIF)+经典回归诊断
+# =========================================================
+
+# 建立一个全变量模型（仅用于诊断）
+# 注意：排除非数值型变量和因变量自身
+full_model <- lm(spup ~ disp + cyl + hp + torque + weight + width, 
+                 data = clean_df)
+
+# 计算 VIF
+vif_values <- vif(full_model)
+print("方差膨胀因子 (VIF):")
+print(vif_values)
+# 专家解读：如果 VIF > 10，说明这个变量与其他变量高度重叠，不适合同时放入回归模型。
+
+#1.1 经典回归诊断
+par(mfrow=c(2,2))
+plot(model)   # 残差图、QQ、杠杆点等一套全出
+
+# 影响点
+cooksd <- cooks.distance(model)
+which(cooksd > 4/length(cooksd))
+
+#1.2 同方差/稳健标准误
+library(lmtest)
+library(sandwich)
+bptest(model)  # Breusch-Pagan
+
+coeftest(model, vcov = vcovHC(model, type="HC3"))  # 稳健标准误（小样本友好）
+
+```
+
+```{r}
+#Advanced PCA
+# =========================================================
+# 修正后的 Advanced PCA (数据准备阶段)
+# =========================================================
+pca_data_prepared <- clean_df %>%
+  # 1. 筛选数值型变量
+  # 关键修改：移除 radius (缺失太多) 和 bkmr (如有必要可保留，但会损失约14行数据)
+  # 这里演示保留 bkmr，但移除致命的 radius
+  select(Model, hp, torque, maxsp, spup, bkmr, weight) %>%
+  
+  # 2. 处理缺失值
+  na.omit() %>% # 移除 radius 后，这里应该能保留约 20 辆车 (如果移除 bkmr 能保留 34 辆)
+  
+  # 3. 核心修正：对"越小越好"的指标取负值
+  mutate(
+    spup_score = -spup,      # 时间越短 -> 得分越高
+    brake_score = -bkmr,     # 距离越短 -> 得分越高
+    weight_score = -weight   # 重量越轻 -> 得分越高
+    # agility_score = -radius # 移除此行
+  ) %>%
+  
+  # 4. 只保留用于分析的列
+  select(hp, torque, maxsp, spup_score, brake_score, weight_score)
+
+# 将行名设为车型
+rownames(pca_data_prepared) <- clean_df$Model[match(rownames(pca_data_prepared), rownames(clean_df))]
+
+# 打印一下现在有多少行数据，确保 > 10
+print(paste("用于分析的车辆数:", nrow(pca_data_prepared)))
+
+# ============================================================
+# 3. 执行 PCA (主成分分析)
+# ============================================================
+# scale.unit = TRUE 表示进行标准化(Z-score)，消除单位影响
+res.pca <- PCA(pca_data_prepared, scale.unit = TRUE, graph = FALSE)
+
+# ============================================================
+# 4. 深度诊断：为什么之前的排名会那样？
+# ============================================================
+# 绘制变量载荷图 (Loading Plot)
+# 解释：箭头的方向代表该变量对主成分的影响。
+# - 如果 hp 和 weight_score 指向同一个方向，说明"大马力"和"轻量化"正相关（通常不可能）。
+# - 这张图能帮你解释：PC1 到底是"纯粹的暴力美学"(HP, MaxSpeed) 还是 "赛道灵活性"(Weight, Spup)。
+fviz_pca_var(res.pca,
+             col.var = "contrib", # 根据贡献度着色
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE,
+             title = "变量对主成分的贡献方向 (揭示排名的底层逻辑)"
+)
+
+# ============================================================
+# 5. 改进后的排行榜 (PC1 Score)
+# ============================================================
+# 提取评分
+ind_scores <- data.frame(res.pca$ind$coord) %>%
+  rownames_to_column("Model") %>%
+  mutate(Score = Dim.1) %>% # 使用第一主成分作为综合得分
+  arrange(desc(Score))      # 降序排列
+
+# 绘图
+ggplot(ind_scores, aes(x = reorder(Model, Score), y = Score)) +
+  geom_bar(stat = "identity", fill = ifelse(ind_scores$Score > 0, "#FC4E07", "#00AFBB")) +
+  coord_flip() +
+  labs(title = "修正后的车辆综合性能排行榜 (基于 PCA Dim1)",
+       x = "车型",
+       y = "综合性能指数 (PC1)") +
+  theme_minimal()
+
+# ============================================================
+# 6. 进阶聚类：HCPC (混合层次聚类)
+# ============================================================
+# 这比单纯的 K-means 更智能，它会先通过 PCA 降噪，再构建层级树
+res.hcpc <- HCPC(res.pca, graph = FALSE)
+
+# 可视化聚类结果 (在 PCA 平面上展示)
+fviz_cluster(res.hcpc,
+             repel = TRUE,            # 避免标签重叠
+             show.clust.cent = TRUE,  # 显示聚类中心
+             palette = "jco",         # 配色方案
+             ggtheme = theme_minimal(),
+             main = "基于 PCA 的层次聚类结果"
+)
+```
+
+```{r}
+#补充PCA
+KMO(pca_data_prepared)
+cortest.bartlett(cor(pca_data_prepared), n=nrow(pca_data_prepared))
+
+fa.parallel(pca_data_prepared, fa="pc")  # 平行分析建议保留维数
+
+```
+
+#Using K-Means Clusters to find the real monster
+
+```{r}
+# =========================================================
+# 进阶分析 Step 3: K-Means 聚类 (无监督学习)
+# =========================================================
+
+# =========================================================
+# 必须先运行这一步，生成 km_res 对象
+# =========================================================
+
+# 1. 准备数据：对之前处理好的 pca_data_prepared 进行标准化
+# K-Means 对数值范围非常敏感，必须先 scale
+scaled_data <- scale(pca_data_prepared)
+
+# 2. 执行 K-Means 聚类
+# centers = 3 是根据你之前的肘部法则确定的最佳类数
+# nstart = 25 意味着尝试 25 次不同的初始点，保证结果稳定
+set.seed(123) # 设置随机种子，保证每次运行结果一样
+km_res <- kmeans(scaled_data, centers = 3, nstart = 25)
+
+# 3. 打印结果确认一下
+print(km_res)
+
+
+# =========================================================
+# 修复步骤：正确合并聚类结果
+# =========================================================
+
+# 1. 先创建一个包含"车型"和"聚类结果"的临时表
+# 注意：这里利用 rownames 来找回对应的车型名称
+cluster_info <- data.frame(
+  Model = rownames(pca_data_prepared),     # 提取那20辆车的名字
+  cluster = as.factor(km_res$cluster)      # 提取那20个聚类标签
+)
+
+# 2. 将聚类结果合并回原始数据
+# inner_join 会自动只保留那20辆有结果的车，丢弃那14辆没结果的车
+final_df <- clean_df %>%
+  inner_join(cluster_info, by = "Model")
+
+# =========================================================
+# 接下来用这个 final_df 画图就不会报错了
+# =========================================================
+# 例如画 PCA 散点图
+fviz_cluster(list(data = pca_data_prepared, cluster = km_res$cluster),
+             geom = "point",
+             ellipse.type = "convex", 
+             ggtheme = theme_bw(),
+             main = "改进后的聚类结果 (n=20)")
+```
+
+Comment: Blue is general, Grey is advanced, Yellow is Superior.
+
+```{r}
+# =========================================================
+# 1. 准备工作：加载 mclust 包
+# =========================================================
+# adjustedRandIndex 函数通常在这个包里，如果没有请先 install.packages("mclust")
+library(mclust) 
+
+# =========================================================
+# 2. 创建 clean_df_cluster 对象 (修复报错的核心)
+# =========================================================
+# 我们利用 inner_join 确保行数完全对齐 (只保留那20辆分析过的车)
+clean_df_cluster <- clean_df %>%
+  inner_join(data.frame(Model = rownames(pca_data_prepared), 
+                        cluster = as.factor(km_res$cluster)), 
+             by = "Model")
+
+# =========================================================
+# 3. 再次运行你的评估代码
+# =========================================================
+# 注意：请确认你的 clean_df 里确实有一列叫 "category"
+# 如果没有，请将其替换为你数据中真实的分类列名 (比如 "level" 或 "form")
+adjustedRandIndex(clean_df_cluster$cluster, clean_df_cluster$category)
+
+```
+
+```{r}
+# =========================================================
+# 进阶分析 Step 4: 计算综合性能得分 (已修正)
+# =========================================================
+
+# 1. 提取主成分得分
+# 修正点：使用 res.pca$ind$coord 来获取 FactoMineR 的 PCA 结果
+scores <- as.data.frame(res.pca$ind$coord) %>%
+  rename(PC1_Score = Dim.1) %>% # 重命名，方便识别
+  rownames_to_column("Model")   # 将行名(车型)转为一列
+
+# 2. 合并回原始数据
+# 修正点：使用 left_join 避免因行数不一致(na.omit导致)产生的报错
+clean_df_score <- clean_df %>%
+  inner_join(scores, by = "Model") %>% # 仅保留参与了 PCA 分析的车型
+  # 创建自定义评分：PC1 代表综合性能 (需根据 Loading Plot 确认方向)
+  # 假设载荷图中 HP 指向右侧(正)，则 PC1 越大越强；反之则取绝对值或负号
+  mutate(Performance_Index = PC1_Score) %>% 
+  arrange(desc(Performance_Index)) 
+
+# 3. 打印 Top 10 性能怪兽
+print(head(clean_df_score %>% select(Model, category, Performance_Index), 10))
+
+# 4. 可视化排行榜
+ggplot(clean_df_score, aes(x = reorder(Model, Performance_Index), y = Performance_Index, fill = category)) +
+  geom_col() +
+  coord_flip() +
+  labs(title = "基于 PCA 的车辆综合性能排行榜", x = "车型", y = "性能指数 (PC1)") +
+  theme_minimal()
+```
+
+#Variable contribution
+
+```{r}
+# =========================================================
+# Variable contribution (已修正)
+# =========================================================
+
+library(factoextra)
+# 修正点：将 pca_result 改为 res.pca
+fviz_pca_var(res.pca,
+             col.var = "contrib", 
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE,
+             title = "变量对主成分的贡献度")
+```
+
+```{r}
+#稳健性对照
+# 交互项
+m_int <- lm(spup ~ hp * weight + form, data=clean_df)
+
+# GAM：允许 hp、weight 非线性；form 仍作因子控制
+
+model_gam <- gam(spup ~ s(hp, k = 5) + s(weight, k = 5) + form,
+data = clean_df, method = "REML")
+summary(model_gam)
+
+# (1) GAM 平滑项可视化（自带置信带）
+
+par(mfrow=c(1,2))
+plot(model_gam, shade = TRUE, seWithMean = TRUE)
+par(mfrow=c(1,1))
+
+# (2) 更“论文友好”的预测曲线：固定其他变量，画 hp 和 weight 的效应曲线
+
+# 选择一个基准 form（取最常见水平）
+
+base_form <- names(sort(table(clean_df$form), decreasing = TRUE))[1]
+
+# hp 曲线：weight 固定为中位数
+
+grid_hp <- tibble(
+hp = seq(min(clean_df$hp, na.rm=TRUE), max(clean_df$hp, na.rm=TRUE), length.out = 200),
+weight = median(clean_df$weight, na.rm=TRUE),
+form = factor(base_form, levels = levels(clean_df$form))
+)
+pred_hp <- predict(model_gam, newdata = grid_hp, se.fit = TRUE)
+grid_hp <- grid_hp %>%
+mutate(fit = pred_hp$fit,
+lo = pred_hp$fit - 1.96 * pred_hp$se.fit,
+hi = pred_hp$fit + 1.96 * pred_hp$se.fit)
+
+ggplot(grid_hp, aes(x = hp, y = fit)) +
+geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.2) +
+geom_line(linewidth = 1) +
+labs(title = "GAM: spup vs hp（weight 固定为中位数）",
+subtitle = paste0("form 固定为：", base_form),
+x = "hp", y = "Predicted spup")
+
+# weight 曲线：hp 固定为中位数
+
+grid_w <- tibble(
+hp = median(clean_df$hp, na.rm=TRUE),
+weight = seq(min(clean_df$weight, na.rm=TRUE), max(clean_df$weight, na.rm=TRUE), length.out = 200),
+form = factor(base_form, levels = levels(clean_df$form))
+)
+pred_w <- predict(model_gam, newdata = grid_w, se.fit = TRUE)
+grid_w <- grid_w %>%
+mutate(fit = pred_w$fit,
+lo = pred_w$fit - 1.96 * pred_w$se.fit,
+hi = pred_w$fit + 1.96 * pred_w$se.fit)
+
+ggplot(grid_w, aes(x = weight, y = fit)) +
+geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.2) +
+geom_line(linewidth = 1) +
+labs(title = "GAM: spup vs weight（hp 固定为中位数）",
+subtitle = paste0("form 固定为：", base_form),
+x = "weight", y = "Predicted spup")
+
+
+```
+
+```{r}
+# 你原先 PCA/聚类用 drop_na()，这里给出一个“插补-对照”框架
+
+vars_imp <- clean_df %>%
+select(hp, torque, maxsp, spup, bkmr, weight, ratio, width, fuel, form)
+
+imp <- mice(vars_imp, m = 5, seed = 123, printFlag = FALSE)
+completed <- complete(imp)   # 单一插补版（也可用 pool 做多重插补推断）
+
+# 用插补数据再跑一次 GAM（示例）
+
+model_gam_imp <- gam(spup ~ s(hp, k = 5) + s(weight, k = 5) + form,
+data = completed, method = "REML")
+summary(model_gam_imp)
+AIC(model_gam, model_gam_imp)
+
+```

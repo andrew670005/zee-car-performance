@@ -1,0 +1,7 @@
+"model","model_label","weighting","role","n","n_pos","n_neg","positive_rate","cv_folds","threshold","auc","auc_ci_low","auc_ci_high","accuracy","sensitivity","specificity","precision","f1","brier","logloss","auc_fold_mean","auc_fold_sd"
+"rf","Random Forest","class_weighted","primary",475,72,403,0.151579,5,0.5,0.992797,0.98747,0.998124,0.968421,0.861111,0.987593,0.925373,0.892086,0.02564,0.086066,0.992562,0.010166
+"gbm","Gradient Boosting","class_weighted","primary",475,72,403,0.151579,5,0.5,0.990833,0.984455,0.99721,0.968421,0.916667,0.977667,0.88,0.897959,0.026249,0.108766,0.991024,0.012642
+"ensemble","Ensemble (mean of RF & GBM)","class_weighted","primary",475,72,403,0.151579,5,0.5,0.992487,0.986992,0.997982,0.972632,0.916667,0.98263,0.90411,0.910345,0.023028,0.078576,0.992026,0.010987
+"rf_unweighted","Random Forest (unweighted)","unweighted","sensitivity",475,72,403,0.151579,5,0.5,0.99178,0.986001,0.99756,0.966316,0.875,0.98263,0.9,0.887324,0.026085,0.086631,0.990806,0.010971
+"gbm_unweighted","Gradient Boosting (unweighted)","unweighted","sensitivity",475,72,403,0.151579,5,0.5,0.989213,0.980197,0.998228,0.968421,0.888889,0.98263,0.901408,0.895105,0.02582,0.105765,0.987319,0.009579
+"ensemble_unweighted","Ensemble (unweighted)","unweighted","sensitivity",475,72,403,0.151579,5,0.5,0.992073,0.986388,0.997759,0.968421,0.888889,0.98263,0.901408,0.895105,0.023879,0.080625,0.99079,0.011214

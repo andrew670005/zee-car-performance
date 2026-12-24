@@ -1,0 +1,9 @@
+method,external,n,ari,ari_nonnoise,n_nonnoise,note
+kmeans,category,38,0.11269027803933976,0.11269027803933976,38,descriptive only: category is not a ground-truth performance grade; no noise labels
+kmeans,level,38,0.14238775137189227,0.14238775137189227,38,descriptive only: level is not a ground-truth performance grade; no noise labels
+hierarchical,category,38,0.09240551270051325,0.09240551270051325,38,descriptive only: category is not a ground-truth performance grade; no noise labels
+hierarchical,level,38,0.15104290748971064,0.15104290748971064,38,descriptive only: level is not a ground-truth performance grade; no noise labels
+dbscan,category,38,0.03741231488698368,0,37,descriptive only: category is not a ground-truth performance grade; DBSCAN noise excluded in ari_nonnoise
+dbscan,level,38,0.045814977973568226,0,37,descriptive only: level is not a ground-truth performance grade; DBSCAN noise excluded in ari_nonnoise
+gmm,category,38,0.5461478929999238,0.5461478929999238,38,descriptive only: category is not a ground-truth performance grade; no noise labels
+gmm,level,38,0.5743056408345437,0.5743056408345437,38,descriptive only: level is not a ground-truth performance grade; no noise labels

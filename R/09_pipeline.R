@@ -1,0 +1,181 @@
+# =====================================================================
+# 09_pipeline.R — 流水线装配（run_all.R 与报告共用）
+# ---------------------------------------------------------------------
+# build_pipeline() 完成"数据 → 评分 → 稳健性 → 聚类 → 圈速 → ML → 可视化"
+# 全过程并返回 results 列表；不渲染报告。
+#
+# 设计：
+#   * 每个阶段独立 tryCatch，某模块缺失或失败时记录警告并继续，
+#     保证子模块逐步就绪过程中流水线仍可运行；
+#   * 阶段间通过 score_tbl 合并列（cluster / lap_* / p_sportscar）。
+# =====================================================================
+
+suppressPackageStartupMessages({
+  library(tidyverse)
+})
+
+PIPELINE_STAGES <- c("data", "score", "robust", "cluster", "laptime", "ml", "viz")
+
+build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
+  results <- list()
+  warnings_collected <- character()
+
+  .logp <- function(...) if (verbose) .log(...)
+
+  try_stage <- function(name, expr) {
+    .logp("========== 阶段：", name, " ==========")
+    out <- tryCatch(
+      withCallingHandlers(
+        expr,
+        warning = function(w) {
+          msg <- conditionMessage(w)
+          if (!grepl("built under R version", msg)) {
+            warnings_collected <<- c(warnings_collected, paste0("[", name, "] ", msg))
+          }
+          invokeRestart("muffleWarning")
+        }
+      ),
+      error = function(e) {
+        msg <- paste0("[", name, "] 失败：", conditionMessage(e))
+        warnings_collected <<- c(warnings_collected, msg)
+        .logp("!! ", msg)
+        NULL
+      }
+    )
+    if (is.null(out)) .logp("阶段 ", name, " 未产出结果，后续依赖它的步骤将跳过。")
+    out
+  }
+
+  load_module <- function(file) {
+    f <- file.path(CFG$root, "R", file)
+    if (!file.exists(f)) {
+      warnings_collected <<- c(warnings_collected, paste0("模块缺失：R/", file))
+      .logp("!! 模块缺失：R/", file)
+      return(FALSE)
+    }
+    source(f, local = FALSE)
+    TRUE
+  }
+
+  # ---- 1. 数据 ----
+  load_module("01_data.R")
+  cars <- if ("data" %in% stages) {
+    try_stage("data", { d <- load_our_cars(verbose = verbose); export_canonical(d); d })
+  } else {
+    try_stage("data", load_our_cars(verbose = FALSE))
+  }
+  if (is.null(cars)) return(list(warnings = warnings_collected))
+
+  # ---- 2. 评分 ----
+  score_tbl <- NULL
+  if ("score" %in% stages) {
+    if (load_module("02_external.R") && load_module("03_scoring.R")) {
+      score_tbl <- try_stage("score", compute_scores(cars, verbose = verbose))
+    }
+  }
+
+  # ---- 3. 稳健性 ----
+  if (!is.null(score_tbl) && "robust" %in% stages) {
+    if (load_module("04_robustness.R")) {
+      rb <- try_stage("robust", run_robustness(cars, score_tbl, verbose = verbose))
+      if (!is.null(rb)) {
+        score_tbl <- rb$score_tbl
+        try_stage("robust-export", export_robustness(rb))
+        results$robust <- rb
+      }
+    }
+  }
+
+  # ---- 4. 聚类 ----
+  if ("cluster" %in% stages) {
+    if (load_module("05_clustering.R")) {
+      cl <- try_stage("cluster", run_clustering(cars))
+      if (!is.null(cl) && !is.null(score_tbl) && !is.null(cl$labels)) {
+        lab <- cl$labels
+        key <- intersect(c("cluster_kmeans", "cluster"), names(lab))[1]
+        if (!is.na(key)) {
+          score_tbl <- score_tbl %>%
+            select(-any_of("cluster")) %>%
+            left_join(lab %>% select(Model, cluster = all_of(key)), by = "Model")
+          .logp("已并入聚类标签（来源列：", key, "）")
+        }
+        results$cluster <- cl
+      }
+    }
+  }
+
+  # ---- 5. 圈速预测 ----
+  if ("laptime" %in% stages) {
+    if (load_module("06_laptime.R")) {
+      lt <- try_stage("laptime", {
+        dat <- load_laptime_data(verbose = verbose)
+        mdl <- fit_laptime_models(dat, verbose = verbose)
+        pred <- predict_laptime(mdl, cars)
+        list(data = dat, models = mdl, pred = pred)
+      })
+      if (!is.null(lt) && !is.null(score_tbl) && !is.null(lt$pred)) {
+        keep <- intersect(c("Model", "lap_nurburgring_pred", "lap_topgear_pred",
+                            "lap_lightning_pred"), names(lt$pred))
+        score_tbl <- score_tbl %>%
+          select(-any_of(c("lap_nurburgring_pred", "lap_topgear_pred", "lap_lightning_pred"))) %>%
+          left_join(lt$pred %>% select(all_of(keep)), by = "Model")
+        results$laptime <- lt
+        .logp("已并入圈速预测")
+      }
+    }
+  }
+
+  # ---- 6. 机器学习分级 ----
+  if ("ml" %in% stages) {
+    if (load_module("07_ml_grade.R")) {
+      ml <- try_stage("ml", {
+        sc  <- load_sportscars(verbose = verbose)
+        mdl <- fit_sportscar_models(sc, verbose = verbose)
+        pred <- predict_sportscar(mdl, cars)
+        val <- validate_against_our_labels(pred, cars)
+        list(data = sc, models = mdl, pred = pred, validation = val)
+      })
+      if (!is.null(ml) && !is.null(score_tbl) && !is.null(ml$pred)) {
+        score_tbl <- score_tbl %>%
+          select(-any_of("p_sportscar")) %>%
+          left_join(ml$pred %>% select(Model, p_sportscar = any_of("p_sportscar_ens")),
+                    by = "Model")
+        results$ml <- ml
+        .logp("已并入外部跑车概率（仅作外部先验，不参与排序）")
+      }
+    }
+  }
+
+  # ---- 7. 导出最终评分表 ----
+  if (!is.null(score_tbl)) {
+    p <- file.path(CFG$paths$tables, "scores_final.csv")
+    readr::write_csv(score_tbl, p, na = "")
+    .logp("已导出最终评分表：", p, "（", nrow(score_tbl), " 行 × ", ncol(score_tbl), " 列）")
+    results$score_tbl <- score_tbl
+    if (exists("export_scores", mode = "function")) {
+      try_stage("score-export", export_scores(score_tbl))
+    }
+  }
+
+  # ---- 8. 可视化 ----
+  if (!is.null(score_tbl) && "viz" %in% stages) {
+    if (load_module("08_viz.R")) {
+      results$figures <- try_stage("viz", render_all_figures(score_tbl, cars))
+    }
+  }
+
+  results$cars     <- cars
+  results$warnings <- unique(warnings_collected)
+  results
+}
+
+# 供报告使用的便捷加载器：优先读缓存，否则现算
+load_or_build <- function(rds = file.path(CFG$paths$output, "pipeline_results.rds"),
+                          stages = PIPELINE_STAGES, verbose = TRUE) {
+  if (file.exists(rds)) {
+    .log("读取流水线缓存：", rds)
+    return(readRDS(rds))
+  }
+  .log("未找到缓存，现算流水线（stages = ", paste(stages, collapse = "/"), "）")
+  build_pipeline(stages = stages, verbose = verbose)
+}

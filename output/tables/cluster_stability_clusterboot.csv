@@ -1,0 +1,4 @@
+cluster,bootmean_jaccard,bootrecover_prop,bootrecover_n,B,note
+1,0.7341666666666666,0.46,46,100,"fpc::clusterboot(B=100, bootmethod='boot', unique-resample Jaccard); compare with self-implemented recovery_c* and mean_jaccard_c* in cluster_stability.csv"
+2,0.6354668165941386,0.28,28,100,"fpc::clusterboot(B=100, bootmethod='boot', unique-resample Jaccard); compare with self-implemented recovery_c* and mean_jaccard_c* in cluster_stability.csv"
+3,0.6251051321829185,0.17,17,100,"fpc::clusterboot(B=100, bootmethod='boot', unique-resample Jaccard); compare with self-implemented recovery_c* and mean_jaccard_c* in cluster_stability.csv"

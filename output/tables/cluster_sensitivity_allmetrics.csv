@@ -1,0 +1,3 @@
+metrics_set,n_metrics,k,sizes,kmeans_boot_ari_mean,kmeans_boot_ari_sd,kmeans_recovery_mean,ari_vs_core_kmeans,ari_category,ari_level,recommended_k,note
+core_5_metrics,5,3,5/19/14,0.4756087746581223,0.2610685090229754,0.37666666666666665,1,0.11269027803933976,0.14238775137189227,3,primary analysis; all 5 core metrics complete (no imputation)
+all_6_metrics_median_imputed,6,3,18/6/14,0.487983314988696,0.25861650196813624,0.43,0.9304250915459322,0.15630550621669625,0.18648905803996194,3,sensitivity only: bkmr (100-0 km/h braking) 15/38 missing -> median 35.2 m imputed before z-scoring

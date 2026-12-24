@@ -1,0 +1,7 @@
+metric,direction,n,n_missing,n_present,impute_value,imputed_models,used_in_primary,note
+hp,higher,38,0,38,,,TRUE,complete; no imputation
+torque,higher,38,0,38,,,TRUE,complete; no imputation
+maxsp,higher,38,0,38,,,TRUE,complete; no imputation
+spup,lower,38,0,38,,,TRUE,complete; no imputation
+weight,lower,38,0,38,,,TRUE,complete; no imputation
+bkmr,lower,38,15,23,35.2,Huraran EVO; Lamborgini Revuelto; Aventador SVJ; Lamborgini Gallardo; Ferrari F430; Ferrari 458; Ferrari 599; Ferrari 612; Ferrari 812; Ferrari 488 GTB; Ferrari Roma; Ferrari 296 GTB; Ferrari SF90; Ferrari LaFerrari; Benz GLE 450 2.5,FALSE,15/38 missing; median-imputed only in the all-metrics sensitivity (cluster_*_allmetrics); primary core-5 excludes bkmr

@@ -1,0 +1,411 @@
+---
+title: "ZEE Car Performance — 车辆综合性能评分系统"
+subtitle: "外部百分位校准 · 多方法集成权重 · 稳健性检验 · 多算法扩展"
+author: "Zhao Zehong"
+date: "`r format(Sys.Date(), '%Y-%m-%d')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    toc_depth: 3
+    number_sections: false
+    theme: flatly
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE, message = FALSE, warning = FALSE,
+  fig.width = 10, fig.height = 6, dpi = 150, bg = "white"
+)
+
+.libPaths(c("C:/Users/31150/AppData/Local/R/win-library/4.6", .libPaths()))
+
+# 从 report/ 定位项目根
+.find_root_from_rmd <- function() {
+  for (cand in c("..", ".", "../..")) {
+    if (file.exists(file.path(cand, "R", "00_config.R"))) {
+      return(normalizePath(cand, winslash = "/"))
+    }
+  }
+  stop("找不到项目根目录（应包含 R/00_config.R）")
+}
+root <- .find_root_from_rmd()
+
+source(file.path(root, "R", "00_config.R"))
+source(file.path(root, "R", "09_pipeline.R"))
+# 报告期需要的函数（source 不会触发各模块的 __main__ 段）
+for (f in c("01_data.R", "02_external.R", "03_scoring.R", "04_robustness.R")) {
+  p <- file.path(root, "R", f)
+  if (file.exists(p)) source(p)
+}
+
+results <- load_or_build(verbose = FALSE)
+cars    <- results$cars
+st      <- results$score_tbl
+rb      <- results$robust
+cl      <- results$cluster
+lt      <- results$laptime
+ml      <- results$ml
+
+show_fig <- function(name, caption = NULL) {
+  p <- file.path(CFG$paths$figures, name)
+  if (file.exists(p)) knitr::include_graphics(p) else
+    cat("<p><em>（图未生成：", name, "）</em></p>", sep = "")
+}
+
+ktab <- function(x, caption, digits = 2) {
+  if (is.null(x) || nrow(x) == 0) {
+    cat("<p><em>（无数据）</em></p>")
+    return(invisible(NULL))
+  }
+  # 必须显式 print：若只返回 kable 对象，当它不是代码块最后一个表达式时
+  # 其值会被丢弃，导致表格静默丢失（调用 ktab 的代码块需设 results='asis'）
+  print(knitr::kable(x, caption = caption, digits = digits, row.names = FALSE))
+  invisible(NULL)
+}
+```
+
+# 1. 执行摘要
+
+```{r summary-text, results='asis'}
+if (is.null(st)) {
+  cat("> **评分模块尚未就绪**，本报告仅包含数据层内容。\n")
+} else {
+  w  <- attr(st, "weights")$weights
+  gc <- attr(st, "grade_cuts")
+  cat(sprintf(
+"> 本系统对 **%d 辆车**给出可复现的综合性能评分（0–100，**具备绝对意义**：每个指标先换算成该车在外部 %s 性能车基准池中的百分位，再按集成权重加权）。
+>
+> - **最终权重**：%s
+> - **分级**：3 档（%s），切点由一维 k-means 确定（轮廓系数 %.3f，优于分位数切点的 %.3f）
+> - **方法一致性**：6 种评分方法的 Spearman 相关最低 %.3f
+> - **排名稳健性**：Bootstrap 重抽样下，名次落在点估计 ±2 名内的概率中位数 %.1f%%
+> - **分级稳健性**：%d/%d 辆车在扰动下档位不跳变
+",
+    nrow(st),
+    if (is.null(attr(st, "pool_info"))) "外部" else attr(st, "pool_info")$pool,
+    paste(sprintf("%s=%.1f%%", names(w), 100 * w), collapse = "、"),
+    paste(sprintf("%s %d 辆", levels(st$grade), as.integer(table(st$grade))), collapse = " / "),
+    gc$sil_kmeans, gc$sil_quantile,
+    min(method_agreement(st)$spearman, na.rm = TRUE),
+    if (!is.null(rb)) 100 * median(rb$boot$stability_pm2[rb$boot$variant == "combined"]) else NA,
+    if (!is.null(rb) && !is.null(rb$grade_stability)) sum(!rb$grade_stability$grade_flips) else NA,
+    nrow(st)
+  ))
+}
+```
+
+**相比旧版（`ZEE Studies 2026.Rmd`）的关键改进**
+
+| 旧版问题 | 本系统做法 |
+|---|---|
+| PC1 符号靠注释"假设方向" | 符号由与等权分的相关性**数据驱动确定**，并记录是否翻转 |
+| 权重完全由 PC1 隐含决定、不可解释 | 显式权重：等权/熵权/CRITIC/AHP **四法集成**，可审计 |
+| 分数只在 20 辆样本内可比 | 外部 66,210 车基准池做**百分位校准**，分数有绝对意义 |
+| `na.omit()` 丢掉 14 辆 | 核心 5 指标无缺失，**38 辆全部纳入**；制动维度单列 |
+| 硬编码 k=3，注释称"肘部法则"但无代码 | 五准则（轮廓/间隙/CH/DB/WSS）全部计算并**如实报告冲突** |
+| 聚类与排名未打通 | 聚类标签、圈速预测、ML 概率统一并入评分表 |
+| 无任何稳健性检验 | Bootstrap 置信区间 + 权重扰动 + 留一指标 + 分级稳定性 |
+| 硬编码绝对路径、无种子管理 | 相对路径 + 统一随机种子 + `sessionInfo()` |
+
+# 2. 数据与口径
+
+## 2.1 样本与旧报告一致性
+
+```{r data-overview, results='asis'}
+lc <- check_legacy_consistency(cars)
+tibble(
+  项目 = c("总样本量", "Performance_Car", "Supercar", "旧 34 行中 Performance_Car",
+           "旧 34 行中 Supercar", "旧 PCA 样本量（应为 20）", "bkmr 缺失", "fuel 缺失", "radius 缺失"),
+  数值 = c(nrow(cars),
+          sum(cars$category == "Performance_Car"),
+          sum(cars$category == "Supercar"),
+          lc$legacy_perf_car, lc$legacy_supercar, lc$legacy_pca_n,
+          sum(is.na(cars$bkmr)), sum(is.na(cars$fuel)), sum(is.na(cars$radius)))
+) %>% ktab("表 1　样本构成与缺失情况")
+```
+
+> 旧报告（`ZEE-Studies-2026.html`）显示 34 行、PCA 仅 20 辆。本系统据此反推出
+> **旧 CSV 的 34 行 = 现存 xlsx 的第 1–34 行**（`bkmr` 恰在第 21–34 行全缺失），
+> 第 35–38 行为旧报告中不存在的 4 辆新增车（MINI Clubman JCW、BMW X5 xDrive40i、
+> Benz GLE 450 3.0/2.5）。上表三项旧报告一致性校验全部吻合。
+
+## 2.2 level 列的推断依据
+
+原 `level` 列已随旧数据集丢失，仅存旧报告中的 5 条记录与类别计数。本系统的推断规则：
+
+```{r level-map, results='asis'}
+# 注意：05_clustering.R 会 attach mclust，其 count(x, bins) 会掩盖 dplyr::count，
+#       故此处显式使用 dplyr::count（同理 margin 会被 randomForest 掩盖）。
+cars %>%
+  dplyr::count(level, category, level_source) %>%
+  pivot_wider(names_from = category, values_from = n, values_fill = 0) %>%
+  ktab("表 2　level × category × 推断来源")
+```
+
+- **`historical_record`**：旧报告 `sample_n(5)` 直接给出的 5 条记录（Civic Type R=A、BMW M760Li=D、911 Turbo S / Lotus Evora GT410 / Ferrari 812=S）；
+- **`historical_rmd_comment`**：旧 Rmd 注释"G 级(KTM)"⟹ KTM X-BOW GT = G；
+- **`inferred_platform`**：按车型级别（紧凑/中型/中大型/大型旗舰）推断 A/B/C/D，**不是按性能排序**——因为锚点 BMW M760Li(D) 的性能并非该组最高；
+- **校验**：旧 34 行中 A+B+C+D=10、S+G=24，与旧报告完全一致。
+
+> ⚠️ **level 是推断值，不是原始数据。** 报告中所有涉及 level 的统计（AUC、ARI）都只能作描述性参考。
+
+# 3. 外部基准池与百分位标尺
+
+```{r pool-info, results='asis'}
+pm <- tryCatch(build_percentile_matrix(cars, pool = CFG$benchmark$primary), error = function(e) NULL)
+if (!is.null(pm)) {
+  tibble(指标 = names(pm$pool_n), 池内可用样本 = as.integer(pm$pool_n)) %>%
+    ktab(paste0("表 3　", pm$pool, " 池各指标可用样本量"), digits = 0)
+  cat("\n\n百分位定义：`pct = 100 × (#{池 < v} + 0.5 × #{池 == v}) / n`，")
+  cat("对「越小越好」的指标返回 `100 − pct`，保证**所有百分位都是越大越好**。\n")
+}
+```
+
+**外部数据源**
+
+1. [geoffmyers/car-performance-comparison](https://github.com/geoffmyers/car-performance-comparison)：66,210 行 × 37 列，仓库许可 **GPL-3.0**，来源含 Autoevolution / Kaggle / Car and Driver / Wikipedia / EPA；
+2. [SportsCars (OpenML 43855)](https://portal.mardi4nfdi.de/wiki/SportsCars)：475 行 × 13 列，**CC0**，含 `sports_car` 标签。
+
+**单位与口径统一**（详见 `docs/external_data.md`）
+
+| 指标 | 自有数据 | 外部字段 | 换算 |
+|---|---|---|---|
+| 功率 | hp（**公制马力 PS**） | `power_kw` | `PS = kW × 1.35962` |
+| 扭矩 | Nm | `torque`（如 `"462 lb-ft"`） | 解析后 `× 1.35582` |
+| 质量 | kg | `curb_weight_lb` | `× 0.45359237` |
+| 极速 | km/h | `top_speed_kmh` | 直接 |
+| 加速 | 0–100 km/h 秒 | `0_100_kmh_sec` | 直接 |
+| 制动 | 100–0 km/h 米 | `braking_100_0_ft`（100–0 mph 英尺） | **口径不可比，不跨库比较** |
+
+> **功率口径说明**：外部 `power_hp` 口径混杂（hp/kW 比值中位数 1.3411，83.4% 为机械马力、10.4% 已是公制马力）。本系统统一用 `power_kw × 1.35962` 得到 PS，与自有数据一致（Ferrari SF90 = 1000 CV = 735.5 kW 可证）。
+
+# 4. 权重方案
+
+```{r weights, results='asis'}
+if (!is.null(st)) {
+  ens <- attr(st, "weights")
+  ens$by_method %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab(paste0("表 4　四种权重方法（基准 = ", ens$basis, "）"), digits = 3)
+  cat(sprintf("\n\n**AHP 一致性比率 CR = %.3f**（< 0.10，通过一致性检验）。\n", ens$ahp_CR))
+}
+```
+
+**权重基准的选择（用户决策）**
+
+在**百分位矩阵**上计算熵权/CRITIC 会把整备质量推到 33.7%（因为秩变换放大了该维度的分布跨度），
+留一指标显示去掉它平均名次变动 6.8 位、最大 20 位。改用 **min-max 归一化原始值**（教科书用法）后权重均衡：
+
+```{r weight-compare, results='asis'}
+if (!is.null(st)) {
+  M <- CFG$core_metrics
+  X <- as.matrix(cars[, M])
+  for (m in M) if (.metric_direction(m) == "lower") X[, m] <- -X[, m]
+  mm <- sweep(X, 2, apply(X, 2, min), "-")
+  mm <- sweep(mm, 2, apply(mm, 2, max), "/") * 100
+  colnames(mm) <- M
+  w_pct <- colMeans(rbind(weights_equal(M),
+                          weights_entropy(as.data.frame(attr(st, "percentile_matrix")[, M]))[M],
+                          weights_critic(as.data.frame(attr(st, "percentile_matrix")[, M]))[M],
+                          as.numeric(weights_ahp(M, verbose = FALSE)[M])))
+  w_pct <- w_pct / sum(w_pct)
+  w_now <- attr(st, "weights")$weights
+  tibble(指标 = M,
+         `百分位基准（旧）` = round(w_pct[M], 3),
+         `min-max 基准（现用）` = round(w_now[M], 3),
+         差异 = round(w_now[M] - w_pct[M], 3)) %>%
+    ktab("表 5　两种权重基准对比", digits = 3)
+}
+```
+
+# 5. 评分结果
+
+```{r ranking-table, results='asis'}
+if (!is.null(st)) {
+  st %>%
+    select(rank, Model, level, category, hp, weight, spup, maxsp, score, grade) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 6　完整排名（score = 集成权重 × 外部百分位）")
+}
+```
+
+```{r fig-ranking, fig.cap="图 1　综合性能排名（误差条为综合分 95% 置信区间）"}
+show_fig("fig01_ranking.png")
+```
+
+## 5.1 各方法得分一致性
+
+```{r method-agreement, results='asis'}
+if (!is.null(st)) {
+  ag <- method_agreement(st)
+  as.data.frame(round(ag$spearman, 3)) %>%
+    tibble::rownames_to_column("方法") %>%
+    ktab("表 7　各评分方法的 Spearman 秩相关", digits = 3)
+}
+```
+
+# 6. 分级
+
+```{r grade}
+if (!is.null(st)) {
+  gc <- attr(st, "grade_cuts")
+  cat(sprintf("切点方法：**%s**；切点 = %s\n\n",
+              gc$method, paste(round(gc$cuts[-c(1, length(gc$cuts))], 2), collapse = " / ")))
+  for (g in levels(st$grade)) {
+    cat("- **", g, "**（", sum(st$grade == g), " 辆）：",
+        paste(st$Model[st$grade == g], collapse = "、"), "\n", sep = "")
+  }
+}
+```
+
+> **分级来自评分，不来自聚类。** 聚类是无监督分组，与"等级"不是一回事（见第 8 节）。
+
+# 7. 稳健性
+
+```{r robustness, results='asis'}
+if (!is.null(rb)) {
+  cb <- rb$boot %>% filter(variant == "combined")
+  cat(sprintf(
+"> **Bootstrap（%d 次）**：同时扰动基准池抽样与权重。
+> 名次落在点估计 ±2 名内的概率：中位数 %.1f%%，最低 %.1f%%。
+> 名次最不稳定的车型：%s\n\n",
+    rb$iters, 100 * median(cb$stability_pm2), 100 * min(cb$stability_pm2),
+    paste(head(cb %>% arrange(stability_pm2) %>% pull(Model), 5), collapse = "、")))
+
+  cb %>%
+    arrange(stability_pm2) %>%
+    select(Model, rank_point, rank_median, rank_ci_low, rank_ci_high,
+           score_ci_low, score_ci_high, stability_pm2) %>%
+    head(10) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 8　名次最不稳定的 10 辆车")
+
+  if (!is.null(rb$loo)) {
+    rb$loo %>%
+      group_by(dropped) %>%
+      summarise(平均名次变动 = round(mean(abs(rank_delta)), 2),
+                最大名次变动 = max(abs(rank_delta)), .groups = "drop") %>%
+      arrange(desc(平均名次变动)) %>%
+      ktab("表 9　留一指标敏感性（去掉该指标后名次变动）")
+  }
+
+  if (!is.null(rb$grade_stability)) {
+    rb$grade_stability %>%
+      arrange(grade_stability) %>%
+      head(10) %>%
+      mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+      ktab("表 10　档位最易跳变的 10 辆车（跨档概率）", digits = 3)
+  }
+} else {
+  cat("> 稳健性模块未就绪。\n")
+}
+```
+
+# 8. 聚类（探索性）
+
+```{r clustering, results='asis'}
+if (!is.null(cl)) {
+  ks <- cl$k_selection
+  ks %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 11　k 选择：五个准则的结果")
+
+  cat("\n\n**结论（务必如实理解）**\n\n")
+  cat("- 五准则**互相矛盾**（轮廓/间隙选 2，CH/DB/WSS 选 5），**k=3 不被任何准则支持**；\n")
+  cat("- 旧报告注释称「k=3 由肘部法则确定」**不成立**——本数据 k=3 的轮廓系数与 CH 均为最低；\n")
+  cat("- 没有任何方法达到「稳定」标准（bootstrap 平均 ARI ≥ 0.75）；\n")
+  cat("- n=38 下聚类结论脆弱，**只能探索性使用，不可作为等级依据**。\n\n")
+
+  if (!is.null(cl$stability)) {
+    cat(sprintf("kmeans k=3 的 bootstrap 平均 ARI = **%.3f ± %.3f**。\n\n",
+                cl$stability$mean_ari, cl$stability$sd_ari))
+  }
+
+  if (!is.null(cl$labels)) {
+    cl$labels %>% ktab("表 12　各算法聚类标签（dbscan 的 0 表示噪声）")
+  }
+} else {
+  cat("> 聚类模块未就绪。\n")
+}
+```
+
+# 9. 赛道圈速预测
+
+```{r laptime, results='asis'}
+if (!is.null(lt) && !is.null(lt$models$metrics)) {
+  m <- lt$models$metrics
+  keep <- intersect(c("target_label", "algorithm", "n_train", "rmse", "mae", "r2",
+                      "spearman", "interval_coverage_90"), names(m))
+  m %>% select(all_of(keep)) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 13　圈速模型交叉验证指标", digits = 3)
+
+  if (!is.null(lt$pred) && "reliability_flag" %in% names(lt$pred)) {
+    cat(sprintf("\n\n**高风险预测**：%d/%d 辆被标记 `reliability_flag`（超出未回填实测范围或高新颖度）：%s\n\n",
+                sum(lt$pred$reliability_flag, na.rm = TRUE), nrow(lt$pred),
+                paste(lt$pred$Model[which(lt$pred$reliability_flag)], collapse = "、")))
+  }
+  cat("> 圈速预测**不进入综合分**（口径来自外部媒体测试，噪声大且外推风险高），仅作参考维度。\n")
+} else {
+  cat("> 圈速模块未就绪。\n")
+}
+```
+
+# 10. 机器学习外部验证
+
+```{r ml, results='asis'}
+if (!is.null(ml) && !is.null(ml$models$metrics)) {
+  mm <- ml$models$metrics
+  if ("role" %in% names(mm)) mm <- mm %>% filter(role == "primary")
+  keep <- intersect(c("model", "auc", "auc_ci_low", "auc_ci_high", "accuracy",
+                      "sensitivity", "specificity"), names(mm))
+  mm %>% select(all_of(keep)) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 4))) %>%
+    ktab("表 14　SportsCars 外部模型 5 折交叉验证", digits = 4)
+
+  cat("\n\n> ⚠️ **强分布漂移，不可用于本样本内排序**：训练集为 1980 年代老车，")
+  cat("自有 38 辆为 2010 年代后现代车，标准化均值差 |SMD| 达 1.75–4.21，")
+  cat("功率/扭矩 100% 超出训练 P95。38 辆车的 `p_sportscar` 全部饱和在 0.87–0.9995，**几乎没有区分度**。\n")
+} else {
+  cat("> ML 模块未就绪。\n")
+}
+```
+
+# 11. 可视化对比框架
+
+```{r figs, results='asis'}
+for (f in c("fig02_radar.png", "fig03_parallel.png", "fig04_corr.png",
+            "fig05_grade_compare.png", "fig06_alluvial.png", "fig07_method_agreement.png")) {
+  p <- file.path(CFG$paths$figures, f)
+  if (file.exists(p)) {
+    cat("\n\n**", f, "**\n\n", sep = "")
+    print(knitr::include_graphics(p))
+  }
+}
+cat("\n\n交互式输出：`output/interactive/compare.html`、`output/interactive/ranking.html`\n")
+```
+
+# 12. 局限与后续
+
+1. **外部基准池非随机样本**：来源为媒体测试与百科汇编，偏向性能车；`perf` 池仅 3,537 辆，p99 以上参照仅约 27–35 辆，**尾部小数位不宜过度解读**。
+2. **制动维度未跨库校准**：外部为 100–0 mph/英尺，与自有 100–0 km/h/米口径不可比，故 `bkmr` 只在内部比较（23 辆有值）。
+3. **level 为推断值**：仅 5 条历史记录可锚定，其余按平台推断。
+4. **聚类不稳定**：n=38 下无方法达到稳定标准，仅探索性使用。
+5. **圈速与 ML 均存在外推**：不进入综合分。
+6. **权重仍含主观成分**：AHP 判断矩阵为文档化的默认值，可在 `R/03_scoring.R` 的 `AHP_DEFAULT` 覆盖。
+
+```{r session, results='asis'}
+cat("\n## 运行环境\n\n```\n")
+cat(R.version.string, "\n")
+cat("平台：", R.version$platform, "\n")
+cat("libPaths：", paste(.libPaths(), collapse = " | "), "\n\n")
+pk <- c("tidyverse", "dplyr", "ggplot2", "FactoMineR", "factoextra", "psych", "mclust",
+        "cluster", "fpc", "dbscan", "randomForest", "gbm", "pROC", "mgcv", "boot",
+        "plotly", "knitr", "rmarkdown")
+ip <- installed.packages()
+have <- intersect(pk, rownames(ip))
+cat(paste(sprintf("%s %s", have, ip[have, "Version"]), collapse = "，"), "\n")
+cat("```\n")
+```

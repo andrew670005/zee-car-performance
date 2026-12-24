@@ -1,0 +1,7 @@
+criterion,rule,picked_k,direction,note
+silhouette,"argmax mean silhouette width (kmeans, nstart = 50)",2,higher,max silhouette = 0.400 at k = 2
+gap,"Tibshirani 1-SE rule: smallest k in k_range with Gap(k) >= Gap(k+1) - SE(k+1); B = 200, scaledPCA reference, kmeans nstart = 25",2,higher,global max gap at k = 6; gap values k = 2/3/4/5/6: 0.168/0.150/0.193/0.259/0.261; k = 1 excluded from 1-SE search
+ch,argmax Calinski-Harabasz index,5,higher,max CH = 29.85 at k = 5
+db,argmin Davies-Bouldin index (centroid-based),5,lower,min DB = 0.831 at k = 5
+wss,elbow = max second difference of WSS over k,5,lower,elbow k = 5; relative WSS drop max at k = 4 (elbow ambiguous 4-5)
+final,criteria disagree -> fallback CFG$cluster$k_final,3,fallback,"unanimous = FALSE; votes: 2:2, 5:3; majority = 5; fallback k = 3; NO criterion picks k = 3"

@@ -1,0 +1,39 @@
+Model,General,Advanced,Superior,grade_point,grade_modal,grade_stability,grade_flips
+Audi RS3,0,1,0,Advanced,Advanced,1,FALSE
+Audi RS4,0,1,0,Advanced,Advanced,1,FALSE
+Audi RS6,0.0015,0.955,0.0435,Advanced,Advanced,0.955,FALSE
+Audi R8,0,0.0385,0.9615,Superior,Superior,0.9615,FALSE
+BMW M5,0,0.828,0.172,Advanced,Advanced,0.828,TRUE
+BMW M760Li,0.003,0.978,0.019,Advanced,Advanced,0.978,FALSE
+BMW M4,0,0.9775,0.0225,Advanced,Advanced,0.9775,FALSE
+A45 AMG,0,1,0,Advanced,Advanced,1,FALSE
+C63 AMG,0,1,0,Advanced,Advanced,1,FALSE
+AMG GT BS,0,0,1,Superior,Superior,1,FALSE
+Civic Type R,0.8175,0.1825,0,General,General,0.8175,TRUE
+Honda NSX,0,0.6755,0.3245,Advanced,Advanced,0.6755,TRUE
+911 Turbo S,0,0,1,Superior,Superior,1,FALSE
+Mclaren 570S,0,0,1,Superior,Superior,1,FALSE
+911 Carrera 4S,0,0.614,0.386,Advanced,Advanced,0.614,TRUE
+718 Boxter S,0,1,0,Advanced,Advanced,1,FALSE
+KTM X-BOW GT,0.3625,0.6375,0,Advanced,Advanced,0.6375,TRUE
+AMG C63 S,0,0.217,0.783,Superior,Superior,0.783,TRUE
+Lotus Evora GT410,0,0.9995,5e-4,Advanced,Advanced,0.9995,FALSE
+Jaguar F-Type SVR,0,0.2045,0.7955,Superior,Superior,0.7955,TRUE
+Huraran EVO,0,0,1,Superior,Superior,1,FALSE
+Lamborgini Revuelto,0,0.0075,0.9925,Superior,Superior,0.9925,FALSE
+Aventador SVJ,0,0,1,Superior,Superior,1,FALSE
+Lamborgini Gallardo,0,5e-4,0.9995,Superior,Superior,0.9995,FALSE
+Ferrari F430,0,0.232,0.768,Superior,Superior,0.768,TRUE
+Ferrari 458,0,0,1,Superior,Superior,1,FALSE
+Ferrari 599,0,0.166,0.834,Superior,Superior,0.834,TRUE
+Ferrari 612,0,1,0,Advanced,Advanced,1,FALSE
+Ferrari 812,0,0,1,Superior,Superior,1,FALSE
+Ferrari 488 GTB,0,0,1,Superior,Superior,1,FALSE
+Ferrari Roma,0,0,1,Superior,Superior,1,FALSE
+Ferrari 296 GTB,0,0,1,Superior,Superior,1,FALSE
+Ferrari SF90,0,0,1,Superior,Superior,1,FALSE
+Ferrari LaFerrari,0,0,1,Superior,Superior,1,FALSE
+MINI Clubman JCW,1,0,0,General,General,1,FALSE
+BMW X5 xDrive40i,1,0,0,General,General,1,FALSE
+Benz GLE 450 3.0,1,0,0,General,General,1,FALSE
+Benz GLE 450 2.5,1,0,0,General,General,1,FALSE

@@ -1,0 +1,39 @@
+Model,category,level,level_source,cluster_kmeans,cluster_hclust,cluster_dbscan,cluster_gmm
+Audi RS3,Performance_Car,B,inferred_platform,2,1,1,1
+Audi RS4,Performance_Car,C,inferred_platform,2,2,1,1
+Audi RS6,Performance_Car,C,inferred_platform,3,2,1,1
+Audi R8,Supercar,S,inferred_platform,2,2,1,2
+BMW M5,Performance_Car,C,inferred_platform,3,2,1,1
+BMW M760Li,Performance_Car,D,historical_record,3,2,1,1
+BMW M4,Performance_Car,B,inferred_platform,2,2,1,1
+A45 AMG,Performance_Car,A,inferred_platform,2,1,1,1
+C63 AMG,Performance_Car,B,inferred_platform,2,2,1,1
+AMG GT BS,Supercar,S,inferred_platform,3,2,1,2
+Civic Type R,Performance_Car,A,historical_record,1,1,1,3
+Honda NSX,Supercar,S,inferred_platform,2,2,1,1
+911 Turbo S,Supercar,S,historical_record,3,2,1,2
+Mclaren 570S,Supercar,S,inferred_platform,2,2,1,2
+911 Carrera 4S,Supercar,S,inferred_platform,2,2,1,2
+718 Boxter S,Supercar,S,inferred_platform,2,1,1,1
+KTM X-BOW GT,Supercar,G,historical_rmd_comment,2,1,1,1
+AMG C63 S,Performance_Car,B,inferred_platform,3,2,1,1
+Lotus Evora GT410,Supercar,S,historical_record,2,1,1,1
+Jaguar F-Type SVR,Supercar,S,inferred_platform,2,2,1,2
+Huraran EVO,Supercar,S,inferred_platform,2,2,1,2
+Lamborgini Revuelto,Supercar,S,inferred_platform,3,3,1,2
+Aventador SVJ,Supercar,S,inferred_platform,3,2,1,2
+Lamborgini Gallardo,Supercar,S,inferred_platform,2,2,1,2
+Ferrari F430,Supercar,S,inferred_platform,2,2,1,2
+Ferrari 458,Supercar,S,inferred_platform,2,2,1,2
+Ferrari 599,Supercar,S,inferred_platform,2,2,1,2
+Ferrari 612,Supercar,S,inferred_platform,2,2,1,2
+Ferrari 812,Supercar,S,historical_record,3,2,1,2
+Ferrari 488 GTB,Supercar,S,inferred_platform,3,2,1,2
+Ferrari Roma,Supercar,S,inferred_platform,3,2,1,2
+Ferrari 296 GTB,Supercar,S,inferred_platform,3,3,1,2
+Ferrari SF90,Supercar,S,inferred_platform,3,3,1,2
+Ferrari LaFerrari,Supercar,S,inferred_platform,3,3,1,2
+MINI Clubman JCW,Performance_Car,A,inferred_new,1,1,1,3
+BMW X5 xDrive40i,Performance_Car,C,inferred_new,1,1,1,3
+Benz GLE 450 3.0,Performance_Car,C,inferred_new,1,1,1,3
+Benz GLE 450 2.5,Performance_Car,C,inferred_new,1,1,0,3

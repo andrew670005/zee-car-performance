@@ -1,0 +1,12 @@
+method,cluster,is_noise,n,share,models
+kmeans,1,FALSE,5,0.13157894736842105,Civic Type R; MINI Clubman JCW; BMW X5 xDrive40i; Benz GLE 450 3.0; Benz GLE 450 2.5
+kmeans,2,FALSE,19,0.5,Audi RS3; Audi RS4; Audi R8; BMW M4; A45 AMG; C63 AMG; Honda NSX; Mclaren 570S; 911 Carrera 4S; 718 Boxter S; KTM X-BOW GT; Lotus Evora GT410; Jaguar F-Type SVR; Huraran EVO; Lamborgini Gallardo; Ferrari F430; Ferrari 458; Ferrari 599; Ferrari 612
+kmeans,3,FALSE,14,0.3684210526315789,Audi RS6; BMW M5; BMW M760Li; AMG GT BS; 911 Turbo S; AMG C63 S; Lamborgini Revuelto; Aventador SVJ; Ferrari 812; Ferrari 488 GTB; Ferrari Roma; Ferrari 296 GTB; Ferrari SF90; Ferrari LaFerrari
+hierarchical,1,FALSE,10,0.2631578947368421,Audi RS3; A45 AMG; Civic Type R; 718 Boxter S; KTM X-BOW GT; Lotus Evora GT410; MINI Clubman JCW; BMW X5 xDrive40i; Benz GLE 450 3.0; Benz GLE 450 2.5
+hierarchical,2,FALSE,24,0.631578947368421,Audi RS4; Audi RS6; Audi R8; BMW M5; BMW M760Li; BMW M4; C63 AMG; AMG GT BS; Honda NSX; 911 Turbo S; Mclaren 570S; 911 Carrera 4S; AMG C63 S; Jaguar F-Type SVR; Huraran EVO; Aventador SVJ; Lamborgini Gallardo; Ferrari F430; Ferrari 458; Ferrari 599; Ferrari 612; Ferrari 812; Ferrari 488 GTB; Ferrari Roma
+hierarchical,3,FALSE,4,0.10526315789473684,Lamborgini Revuelto; Ferrari 296 GTB; Ferrari SF90; Ferrari LaFerrari
+dbscan,0,TRUE,1,0.02631578947368421,Benz GLE 450 2.5
+dbscan,1,FALSE,37,0.9736842105263158,Audi RS3; Audi RS4; Audi RS6; Audi R8; BMW M5; BMW M760Li; BMW M4; A45 AMG; C63 AMG; AMG GT BS; Civic Type R; Honda NSX; 911 Turbo S; Mclaren 570S; 911 Carrera 4S; 718 Boxter S; KTM X-BOW GT; AMG C63 S; Lotus Evora GT410; Jaguar F-Type SVR; Huraran EVO; Lamborgini Revuelto; Aventador SVJ; Lamborgini Gallardo; Ferrari F430; Ferrari 458; Ferrari 599; Ferrari 612; Ferrari 812; Ferrari 488 GTB; Ferrari Roma; Ferrari 296 GTB; Ferrari SF90; Ferrari LaFerrari; MINI Clubman JCW; BMW X5 xDrive40i; Benz GLE 450 3.0
+gmm,1,FALSE,13,0.34210526315789475,Audi RS3; Audi RS4; Audi RS6; BMW M5; BMW M760Li; BMW M4; A45 AMG; C63 AMG; Honda NSX; 718 Boxter S; KTM X-BOW GT; AMG C63 S; Lotus Evora GT410
+gmm,2,FALSE,20,0.5263157894736842,Audi R8; AMG GT BS; 911 Turbo S; Mclaren 570S; 911 Carrera 4S; Jaguar F-Type SVR; Huraran EVO; Lamborgini Revuelto; Aventador SVJ; Lamborgini Gallardo; Ferrari F430; Ferrari 458; Ferrari 599; Ferrari 612; Ferrari 812; Ferrari 488 GTB; Ferrari Roma; Ferrari 296 GTB; Ferrari SF90; Ferrari LaFerrari
+gmm,3,FALSE,5,0.13157894736842105,Civic Type R; MINI Clubman JCW; BMW X5 xDrive40i; Benz GLE 450 3.0; Benz GLE 450 2.5

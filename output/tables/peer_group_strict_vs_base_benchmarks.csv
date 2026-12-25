@@ -1,0 +1,3 @@
+peer_group,group_label,benchmark_model_non_strict,benchmark_model_strict,benchmark_is_own_non_strict,benchmark_is_own_strict,dist_to_centroid_non_strict,dist_to_centroid_strict
+PG35,Coupe · 四驱 · 高功率 · 重量轻,911 Carrera 4S,Porsche 911 RS 4.0 PDK 2015,TRUE,FALSE,0.5323982049762187,0.5215106933052572
+PG70,Hatchback · 前驱 · 低功率 · 重量中,Volvo V40 2.0 T3 Drive-E MT 2016,Opel Insignia 1.6 Turbo MT 2008,FALSE,FALSE,0.333501418147895,0.3405820654687668

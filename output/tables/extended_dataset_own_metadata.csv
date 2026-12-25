@@ -1,0 +1,39 @@
+Model,car_id,manufacturer,body_style,body_basis,drivetrain,form,level,category,model_line
+Audi RS3,own_01,Audi,Sedan,外部同名车系 Sedan 9 / Hatchback 2；按三厢版归 Sedan,AWD,all,B,Performance_Car,Audi RS3
+Audi RS4,own_02,Audi,Wagon,RS4 Avant 旅行版；外部 RS4 Wagon 8 为主,AWD,all,C,Performance_Car,Audi RS4
+Audi RS6,own_03,Audi,Wagon,RS6 Avant 旅行版；外部 RS6 Wagon 10 为主,AWD,all,C,Performance_Car,Audi RS6
+Audi R8,own_04,Audi,Coupe,外部 R8 Coupe 37 为主,AWD,all,S,Supercar,Audi R8
+BMW M5,own_05,BMW,Sedan,外部 M5 Sedan 56 为主,AWD,all,C,Performance_Car,BMW M5
+BMW M760Li,own_06,BMW,Sedan,7 Series 长轴轿车；外部 M760Li Sedan 8,AWD,all,D,Performance_Car,BMW M760Li
+BMW M4,own_07,BMW,Coupe,外部 M4 Coupe 59 为主,AWD,all,B,Performance_Car,BMW M4
+A45 AMG,own_08,Mercedes-Benz,Hatchback,A45 为五门掀背；外部关键词混入 CLA45/GLA45，不采用外部众数,AWD,all,A,Performance_Car,A45 AMG
+C63 AMG,own_09,Mercedes-Benz,Sedan,C63 四门轿车（4.0T V8）；外部 C63 Coupe/Sedan 均常见，按 Sedan 归,RWD,fr,B,Performance_Car,C63 AMG
+AMG GT BS,own_10,Mercedes-Benz,Coupe,AMG GT Black Series 双门跑车；外部 AMG GT Coupe 39 为主,RWD,fr,S,Supercar,AMG GT BS
+Civic Type R,own_11,Honda,Hatchback,FK8/FL5 五门掀背；外部 Civic Hatchback 71,FWD,ff,A,Performance_Car,Civic Type R
+Honda NSX,own_12,Honda,Coupe,外部 NSX Coupe 28 为主,AWD,all,S,Supercar,Honda NSX
+911 Turbo S,own_13,Porsche,Coupe,外部 911 Coupe 271 为主,AWD,all,S,Supercar,911 Turbo S
+Mclaren 570S,own_14,McLaren,Coupe,外部 570S Coupe 7 为主,RWD,fr,S,Supercar,Mclaren 570S
+911 Carrera 4S,own_15,Porsche,Coupe,外部 911 Coupe 为主,AWD,all,S,Supercar,911 Carrera 4S
+718 Boxter S,own_16,Porsche,Convertible,Boxster 为敞篷跑车（Convertible）,RWD,mr,S,Supercar,718 Boxter S
+KTM X-BOW GT,own_17,Ktm,Roadster,X-Bow 为开放式跑车；外部 Ktm X-Bow 2019 标签为 Roadster，可同级,RWD,mr,G,Supercar,KTM X-BOW GT
+AMG C63 S,own_18,Mercedes-Benz,Sedan,按 C63 四门轿车归类（外部 C63 Sedan 26 / Coupe 33）,AWD,all,B,Performance_Car,AMG C63 S
+Lotus Evora GT410,own_19,Lotus,Coupe,外部 Evora Coupe 15 为主,RWD,mr,S,Supercar,Lotus Evora GT410
+Jaguar F-Type SVR,own_20,Jaguar,Coupe,F-Type 有 Coupe/Convertible；SVR 按 Coupe 归类,AWD,all,S,Supercar,Jaguar F-Type SVR
+Huraran EVO,own_21,Lamborghini,Coupe,Huracan Coupe 24 为主（自有名拼写为 Huraran）,AWD,all,S,Supercar,Huraran EVO
+Lamborgini Revuelto,own_22,Lamborghini,Coupe,旗舰双门跑车 Coupe,AWD,all,S,Supercar,Lamborgini Revuelto
+Aventador SVJ,own_23,Lamborghini,Coupe,外部 Aventador Coupe 23 为主,AWD,all,S,Supercar,Aventador SVJ
+Lamborgini Gallardo,own_24,Lamborghini,Coupe,外部 Gallardo Coupe 22 为主,AWD,all,S,Supercar,Lamborgini Gallardo
+Ferrari F430,own_25,Ferrari,Coupe,外部 F430 Coupe 8 为主,RWD,mr,S,Supercar,Ferrari F430
+Ferrari 458,own_26,Ferrari,Coupe,外部 458 Coupe 10 为主,RWD,mr,S,Supercar,Ferrari 458
+Ferrari 599,own_27,Ferrari,Coupe,外部 599 Coupe 10 为主,RWD,fr,S,Supercar,Ferrari 599
+Ferrari 612,own_28,Ferrari,Coupe,612 Scaglietti 2+2 双门 GT（Coupe）,RWD,fr,S,Supercar,Ferrari 612
+Ferrari 812,own_29,Ferrari,Coupe,外部 812 Coupe 12 为主,RWD,fr,S,Supercar,Ferrari 812
+Ferrari 488 GTB,own_30,Ferrari,Coupe,外部 488 Coupe 8 为主,RWD,mr,S,Supercar,Ferrari 488 GTB
+Ferrari Roma,own_31,Ferrari,Coupe,Roma 双门 GT（Coupe）,RWD,fr,S,Supercar,Ferrari Roma
+Ferrari 296 GTB,own_32,Ferrari,Coupe,296 GTB 双门跑车 Coupe,RWD,mr,S,Supercar,Ferrari 296 GTB
+Ferrari SF90,own_33,Ferrari,Coupe,SF90 双门跑车 Coupe,AWD,all,S,Supercar,Ferrari SF90
+Ferrari LaFerrari,own_34,Ferrari,Coupe,LaFerrari 双门跑车 Coupe,RWD,mr,S,Supercar,Ferrari LaFerrari
+MINI Clubman JCW,own_35,Mini,Wagon,Clubman 为旅行/猎装；外部 Mini Clubman 标签 Sedan/Wagon 混杂，按 Wagon 归,AWD,all,A,Performance_Car,MINI Clubman JCW
+BMW X5 xDrive40i,own_36,BMW,SUV,X5 中大型 SUV；外部 X5 SUV 113 为主,AWD,all,C,Performance_Car,BMW X5 xDrive40i
+Benz GLE 450 3.0,own_37,Mercedes-Benz,SUV,GLE 中大型 SUV；外部 GLE SUV 74 为主,AWD,all,C,Performance_Car,Benz GLE 450 3.0
+Benz GLE 450 2.5,own_38,Mercedes-Benz,SUV,GLE 中大型 SUV；外部 GLE SUV 74 为主,AWD,all,C,Performance_Car,Benz GLE 450 2.5

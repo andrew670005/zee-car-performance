@@ -1,0 +1,27 @@
+metric,main,strict_lead_file,strict_expected,diff_main_to_strict,consistent,note
+extended keep_all 行数,5871,5860,5860,-11,TRUE,"strict = 当前主表剔除 fuel_flags 的 11 条；5,871 -> 5,860"
+merged keep_all 行数,5909,5898,5898,-11,TRUE,"38 own + 5,860 external = 5,898（主表 5,909 - 11）"
+extended latest_year 行数,4434,4423,4423,-11,TRUE,"11 条误标均是最新年款；4,434 -> 4,423"
+merged latest_year 行数,4472,4461,4461,-11,TRUE,"38 + 4,423 = 4,461（主表 4,472 - 11）"
+Model 数（keep_all）,5871,5860,5860,-11,TRUE,Model 全局唯一
+车系数（manufacturer+model）,4434,4423,4423,-11,TRUE,"4,434 -> 4,423（11 条误标分属 11 个车系）"
+制造商数（brand）,102,101,101,-1,TRUE,102 -> 101：Tesla 仅 1 条（Model S 2012）被剔；无其它品牌受影响
+品牌家族数,100,99,99,-1,TRUE,100 -> 99（Tesla 家族消失）
+新增品牌家族数（非自有）,88,87,87,-1,TRUE,88 -> 87（Tesla 原属新增家族）
+自有品牌家族覆盖数（/12）,12,12,12,0,TRUE,严格版仍 12/12 覆盖，不受影响
+自有 peer 车身组覆盖数（/6）,6,6,6,0,TRUE,6/6 全覆盖，不受影响
+SUV 数（external）,289,289,289,0,TRUE,289 -> 289，不变（11 条误标无 SUV）
+Crossover 数（external）,1087,1087,1087,0,TRUE,"1,087 -> 1,087，不变"
+SUV+Crossover 数（external）,1376,1376,1376,0,TRUE,"1,376 -> 1,376，不变"
+SUV+Crossover 数（merged，含 own 3 辆 SUV）,1379,1379,1379,0,TRUE,"1,379 -> 1,379，不变（与 lead 实测 1,379 一致）"
+SUV+Crossover 数（external latest_year）,1062,1062,1062,0,TRUE,"1,062 -> 1,062，不变"
+"SUV 数（latest_year, external）",171,171,171,0,TRUE,171 -> 171，不变
+自有 38 辆行数（merged）,38,38,38,0,TRUE,38 -> 38；严格剔除只针对外部 11 条误标
+"自有 SUV 的同级外部样本（external SUV+Crossover, keep_all）",1376,1376,1376,0,TRUE,"1,376 -> 1,376；3 辆自有 SUV 同级覆盖不受影响"
+剔除行数 = 11 且与 fuel_flags$car_id 完全一致,,11,11,,TRUE,"setdiff(main car_id, strict car_id) 与 fuel_flags 11 条一致"
+剔除的 Model = fuel_flags$Model（11 个）,,11,11,,TRUE,Tesla Model S 2012 / Bolt EV / i3 / i8 / NSX 2017 / ActiveHybrid 5 / Volvo T6-T8 / EQ Boost x3
+strict = 主表按 fuel_flags 剔除后的行序（lead 文件）,,1,1,,TRUE,Model 顺序与主表剔除 11 条后完全一致
+strict 合并表 = own 38 + strict external（lead 文件）,,1,1,,TRUE,Model 集合、own 38 与预期合并表一致
+11 条误标均为 latest_year 行,,11,11,,TRUE,"故 latest 版同样减少 11 行（4,434 -> 4,423）"
+strict 中已无 Tesla,,0,0,,TRUE,主表 Tesla 1 条（Model S 2012）被剔
+lead merged_strict own 38：原始 22 列与 load_our_cars() 一致,,1,1,,TRUE,own 38 全保留、原值未改、原顺序不变

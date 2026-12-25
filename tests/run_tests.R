@@ -302,6 +302,94 @@ if (file.exists(p)) {
   assert(grepl("ZEEWeightCore", h, fixed = TRUE), "含 JS 计算核心")
 } else cat("  [SKIP] weight_simulator.html 不存在\n")
 
+cat("\n=== 14. 扩展数据集（16）===\n")
+p <- file.path(CFG$paths$derived, "merged_cars_strict.csv")
+if (file.exists(p)) {
+  ms <- readr::read_csv(p, show_col_types = FALSE)
+  assert(nrow(ms) == 5898L, "严格合并表 5,898 行", sprintf("实际 %d", nrow(ms)))
+  assert(sum(ms$source == "own") == 38L, "自有 38 辆全部保留")
+  assert(all(ms$source %in% c("own", "external")), "source 仅 own/external")
+  assert(!anyDuplicated(ms$Model), "Model 全局唯一")
+  assert(all(!is.na(ms$hp) & !is.na(ms$torque) & !is.na(ms$maxsp) &
+             !is.na(ms$spup) & !is.na(ms$weight)), "核心 5 指标零 NA")
+  assert(sum(ms$body_style %in% c("SUV", "Crossover"), na.rm = TRUE) > 1000,
+         "含充足 SUV/Crossover 同级样本",
+         sprintf("%d 辆", sum(ms$body_style %in% c("SUV", "Crossover"), na.rm = TRUE)))
+  # 严格版不应含被误标为 Petrol 的电动车
+  assert(!any(grepl("Tesla Model S|Bolt EV|BMW i3|BMW i8", ms$Model, ignore.case = TRUE)),
+         "严格版已剔除误标为 Petrol 的电动/混动车")
+} else cat("  [SKIP] merged_cars_strict.csv 不存在\n")
+
+cat("\n=== 15. 同级分组与标杆车（17）===\n")
+f <- file.path(CFG$paths$tables, "peer_group_overview.csv")
+if (file.exists(f)) {
+  ov <- readr::read_csv(f, show_col_types = FALSE)
+  assert(ov$n_groups[1] >= 20L, "分组数合理", sprintf("%d 组", ov$n_groups[1]))
+  assert(ov$min_group_size[1] >= 15L, "每组 n >= 15",
+         sprintf("最小 %d", ov$min_group_size[1]))
+  assert(ov$n_benchmark_own[1] == 0L, "标杆车全部为外部车（strict 后）")
+} else cat("  [SKIP] peer_group_overview.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "peer_group_own_positions.csv")
+if (file.exists(f)) {
+  op <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(op) == 38L, "自有车定位 38 行")
+  assert(!anyNA(op$peer_group), "自有 38 辆全部有同级组")
+  assert(all(op$rel_pct >= 0 & op$rel_pct <= 100, na.rm = TRUE), "组内百分位在 [0,100]")
+  assert(all(is.finite(op$rel_index), na.rm = TRUE), "相对标杆指数无 Inf/NA")
+} else cat("  [SKIP] peer_group_own_positions.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "peer_group_benchmarks.csv")
+if (file.exists(f)) {
+  bm <- readr::read_csv(f, show_col_types = FALSE)
+  assert(!anyDuplicated(bm$peer_group), "每组恰好一辆标杆")
+  assert(all(bm$benchmark_is_own %in% c(FALSE, "FALSE")), "标杆均为外部车")
+} else cat("  [SKIP] peer_group_benchmarks.csv 不存在\n")
+
+cat("\n=== 16. 合并集评分与定位（18）===\n")
+f <- file.path(CFG$paths$tables, "merged_own_positioning.csv")
+if (file.exists(f)) {
+  mo <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(mo) == 38L, "合并集自有车定位 38 行")
+  assert(all(mo$rank >= 1 & mo$rank <= 5898, na.rm = TRUE), "合并排名在 [1,5898]")
+  assert(all(mo$score >= 0 & mo$score <= 100, na.rm = TRUE), "合并分数在 [0,100]")
+  if ("old_score" %in% names(mo)) {
+    cc <- suppressWarnings(cor(mo$old_score, mo$score, use = "complete.obs"))
+    assert(cc > 0.99, "新旧分数高度一致（Spearman/Pearson > 0.99）",
+           sprintf("r = %.4f", cc))
+  }
+} else cat("  [SKIP] merged_own_positioning.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "merged_grade_cuts.csv")
+if (file.exists(f)) {
+  gc2 <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(gc2) >= 2L, "含 38 辆与合并集两套切点")
+  assert(all(gc2$cut1 < gc2$cut2, na.rm = TRUE), "切点有序")
+} else cat("  [SKIP] merged_grade_cuts.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "merged_self_inclusion_summary.csv")
+if (file.exists(f)) {
+  si <- readr::read_csv(f, show_col_types = FALSE)
+  if ("max_abs" %in% names(si) && "metric" %in% names(si)) {
+    pct_rows <- si %>% filter(grepl("pct", metric, ignore.case = TRUE))
+    if (nrow(pct_rows) > 0) {
+      assert(max(pct_rows$max_abs, na.rm = TRUE) < 0.1,
+             "自指偏差可忽略（百分位差 < 0.1 pp）",
+             sprintf("最大 %.4f pp", max(pct_rows$max_abs, na.rm = TRUE)))
+    }
+  }
+} else cat("  [SKIP] merged_self_inclusion_summary.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "merged_suv_sensitivity.csv")
+if (file.exists(f)) {
+  sv <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(sv) >= 3L, "含自有 3 辆 SUV 的池敏感性")
+  if ("scenario" %in% names(sv)) {
+    assert(any(grepl("suv", sv$scenario, ignore.case = TRUE)),
+           "含 SUV 校准池对照场景")
+  }
+} else cat("  [SKIP] merged_suv_sensitivity.csv 不存在\n")
+
 cat("\n=== 结果 ===\n")
 cat(sprintf("通过 %d 项，失败 %d 项\n", pass, fail))
 if (fail > 0) quit(status = 1)

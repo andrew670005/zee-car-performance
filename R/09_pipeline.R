@@ -15,7 +15,8 @@ suppressPackageStartupMessages({
 })
 
 PIPELINE_STAGES <- c("data", "score", "robust", "cluster", "laptime", "ml", "viz",
-                     "pool_sens", "transfer", "legacy", "mi", "laptime_v2", "simulator")
+                     "pool_sens", "transfer", "legacy", "mi", "laptime_v2", "simulator",
+                     "extended", "peer", "merged")
 
 build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
   results <- list()
@@ -234,6 +235,61 @@ build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
         s
       })
       if (!is.null(sim)) results$simulator <- sim
+    }
+  }
+
+  # ---- 15. 扩展数据集（16）----
+  # 注意：严格燃油版 merged_cars_strict.csv 已由 extended-dataset 与 lead 生成并交叉校验（26/26）。
+  # 若该文件已存在，本阶段只加载并校验，不重复构建（构建约需数分钟且结果确定）。
+  merged_strict <- NULL
+  if ("extended" %in% stages) {
+    if (load_module("16_extended_dataset.R")) {
+      merged_strict <- try_stage("extended", {
+        p_strict <- file.path(CFG$paths$derived, "merged_cars_strict.csv")
+        if (file.exists(p_strict)) {
+          .logp("检测到已生成的严格燃油版合并表，直接加载：", p_strict)
+          m <- readr::read_csv(p_strict, show_col_types = FALSE)
+          m <- m %>% mutate(
+            form     = factor(form, levels = c("all", "fr", "mr", "ff")),
+            level    = factor(level, levels = c("A", "B", "C", "D", "S", "G"), ordered = TRUE),
+            category = factor(category, levels = c("Performance_Car", "Supercar"))
+          )
+          m
+        } else {
+          .logp("未找到严格版，重新构建扩展数据集…")
+          res16 <- build_extended_dataset(pool = "all", propulsion = "Petrol",
+                                          min_year = 2000L, dedupe = "keep_all",
+                                          min_hp = 150, verbose = verbose)
+          m <- merge_datasets(cars, res16$extended, verbose = verbose)
+          export_extended_dataset(res16, m, verbose = verbose)
+          m
+        }
+      })
+      if (!is.null(merged_strict)) results$merged_data <- merged_strict
+    }
+  }
+
+  # ---- 16. 同级分组与标杆车（17）----
+  if (!is.null(merged_strict) && "peer" %in% stages) {
+    if (load_module("17_peer_groups.R")) {
+      pg <- try_stage("peer", {
+        r <- run_peer_groups(merged_strict, min_n = 15L, verbose = verbose)
+        export_peer_groups(r, verbose = verbose)
+        r
+      })
+      if (!is.null(pg)) results$peer <- pg
+    }
+  }
+
+  # ---- 17. 合并数据集评分与定位（18）----
+  if (!is.null(merged_strict) && "merged" %in% stages) {
+    if (load_module("18_merged_scoring.R")) {
+      ms <- try_stage("merged", {
+        r <- run_merged_scoring(merged_strict, pool = CFG$benchmark$primary, verbose = verbose)
+        export_merged_scoring(r)
+        r
+      })
+      if (!is.null(ms)) results$merged_scoring <- ms
     }
   }
 

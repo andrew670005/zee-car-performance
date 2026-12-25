@@ -1,0 +1,21 @@
+rank,manufacturer,brand_family,is_own_brand,n_rows_keep_all,n_rows_latest,n_model_lines,n_suv,pct_share_latest,example_model_lines
+1,Volvo,Volvo,FALSE,261,209,209,33,4.71,Volvo V60 2.0 T8 Hybrid AT AWD | Volvo V60 2.0 T6 Hybrid AT AWD | Volvo S90 2.0 T6 Drive-E Geartronic AWD
+2,Volkswagen,Volkswagen,FALSE,209,160,160,42,3.61,Volkswagen Phaeton 6.0 L 4Motion AT | Volkswagen Phaeton 6.0 Tiptronic 4Motion L | Volkswagen Touareg 6.0 FSI AT
+3,Hyundai,Hyundai,FALSE,185,141,141,51,3.18,Hyundai Centennial 5.0 AT | Hyundai Equus 5.0 GDi AT | Hyundai Genesis 4.6 Shiftronic
+4,Chevrolet,Chevrolet,FALSE,139,124,124,56,2.8,Chevrolet Corvette ZR1 targa | Chevrolet Camaro ZL1 Convertible | Chevrolet Camaro ZL1 coupe
+5,Kia,Kia,FALSE,169,123,123,69,2.77,Kia Quoris 5.0 AT | Kia K900 5.0 AT AWD | Kia Stinger 3.3 AT AWD
+6,Ford,Ford,FALSE,174,118,118,66,2.66,Ford Mustang Shelby GT500 | Ford Mustang Shelby GT500 5.8 MT | Ford Mustang Shelby GT500 Convertible
+7,Nissan,Nissan,FALSE,163,107,107,60,2.41,Nissan GT-R 3.8 GR6 | Nissan GT-R | Nissan GT-R 3.8 T GR6 AWD
+8,Subaru,Subaru,FALSE,131,95,95,50,2.14,Subaru WRX STI | Subaru WRX STI 4-door | Subaru Impreza 2.5 E-AT 4WD
+9,Toyota,Toyota,FALSE,129,82,82,71,1.85,Toyota GR Supra | Toyota Sequoia | Toyota Sequoia 5.7 AT
+10,Cadillac,Cadillac,FALSE,83,80,80,18,1.8,Cadillac CT5-V Backwing | Cadillac CTS 6.2 AT | Cadillac CTS 6.2 MT
+11,Infiniti,Infiniti,FALSE,96,72,72,40,1.62,Infiniti Q50 | Infiniti QX80 | Infiniti FX-Series FX50 AT
+12,Opel,Opel,FALSE,82,68,68,6,1.53,Opel Insignia 2.8 V6 Turbo AT 4x4 | Opel Insignia 2.8 V6 Turbo MT 4x4 | Opel Astra 2.0 Turbo MT
+13,Lexus,Lexus,FALSE,97,67,67,30,1.51,Lexus GS 5.0 AT | Lexus LC 500 AT | Lexus RC 5.0 AT
+14,Mitsubishi,Mitsubishi,FALSE,91,61,61,62,1.38,Mitsubishi Lancer Evolution 2.0 TC-SST AWD | Mitsubishi Lancer Evolution X | Mitsubishi Lancer Evolution 2.0 AT AWD Turbo
+15,Mazda,Mazda,FALSE,82,59,59,30,1.33,Mazda CX-9 3.7 AT AWD | Mazda 6 3.7 AT | Mazda 3 2.3 T MT
+16,Land Rover,Land Rover,FALSE,72,54,54,69,1.22,Land Rover Range Rover Sport 5.0 SVR V8 Supercharged AT AWD | Land Rover Range Rover Sport Supercharged / SVR | Land Rover Range Rover Sport SVR
+17,Dodge,Dodge,FALSE,57,51,51,17,1.15,Dodge Challenger SRT Demon | Dodge Challenger SRT / SRT Hellcat | Dodge Durango SRT Hellcat
+18,Jeep,Jeep,FALSE,53,48,48,51,1.08,Jeep Grand Cherokee 6.2 Hemi AT AWD | Jeep GRAND CHEROKEE TRACKHAWK | Jeep Grand Cherokee SRT
+19,Alfa Romeo,Alfa Romeo,FALSE,51,44,44,6,0.99,Alfa Romeo Giulia 2.9 AT | Alfa Romeo Giulia 2.9 MT | Alfa Romeo Giulia Quadrifoglio
+20,Skoda,Skoda,FALSE,66,44,44,8,0.99,Skoda Superb 2.0 TSI DSG 4x4 | Skoda Superb 3.6 FSI DSG 4x4 | Skoda Superb 3.6 FSI V6 4x4 DSG

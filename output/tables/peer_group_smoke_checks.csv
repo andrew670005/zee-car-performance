@@ -1,0 +1,15 @@
+check,pass,detail
+assignment_no_na,TRUE,n=5898；peer_group NA=0
+group_size_ge_min_n,TRUE,min_n=15；实际组规模 15–340；中位 49.0
+all_own_38_grouped,TRUE,expected=38；data 内自有=38；own_positions=38；缺失=[]
+group_ids_consistent,TRUE,groups=83；data 组=83；diagnostics=83
+benchmarks_unique_one_per_group,TRUE,benchmarks=83；唯一组=83；唯一车=83
+benchmark_in_group,TRUE,belongs 83/83
+benchmark_is_nearest,TRUE,nearest 83/83；最大偏差 0.00e+00
+ratios_index_finite_positive,TRUE,非有限/非正值=0；relative n=5898 vs data n=5898
+benchmark_index_equals_100,TRUE,benchmark rows=83；max|rel_index-100|=0.00e+00
+own_positions_complete,TRUE,rows=38；rel_pct 范围 30.4–99.8
+niche_candidates_3_to_5_per_group,TRUE,groups 有候选=83/83；每组 3–4；含自有=0；含标杆=0
+cuts_valid,TRUE,"hp=(210.9, 324.9)；weight=(1536.9, 1769.9)；band 合计=TRUE"
+model_unique,TRUE,n=5898；唯一=5898
+relative_matches_data,TRUE,relative n=5898；data n=5898

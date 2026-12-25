@@ -1,0 +1,7 @@
+dimension,label,unit,direction,band_index,band_label,lower,upper,n,share,interval,method
+hp,最大功率,hp,higher,1,低功率,-Inf,210.87731284383557,1976,0.335,"(-Inf, upper]","empirical quantile (type=7), terciles"
+hp,最大功率,hp,higher,2,中功率,210.87731284383557,324.94956653563315,1963,0.3328,"(lower, upper]","empirical quantile (type=7), terciles"
+hp,最大功率,hp,higher,3,高功率,324.94956653563315,Inf,1959,0.3321,"(lower, upper]","empirical quantile (type=7), terciles"
+weight,整备质量,kg,lower,1,轻,-Inf,1536.907027271,1966,0.3333,"(-Inf, upper]","empirical quantile (type=7), terciles"
+weight,整备质量,kg,lower,2,中,1536.907027271,1769.91742774,1967,0.3335,"(lower, upper]","empirical quantile (type=7), terciles"
+weight,整备质量,kg,lower,3,重,1769.91742774,Inf,1965,0.3332,"(lower, upper]","empirical quantile (type=7), terciles"

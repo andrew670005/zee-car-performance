@@ -1,0 +1,6 @@
+component,weight,raw_ratio,directional_ratio,ratio_direction,interpretation
+hp,0.2,hp / hp_bench,hp / hp_bench,higher_better,1 = 与标杆持平，>1 更强
+torque,0.2,torque / torque_bench,torque / torque_bench,higher_better,1 = 与标杆持平，>1 更强
+maxsp,0.2,maxsp / maxsp_bench,maxsp / maxsp_bench,higher_better,1 = 与标杆持平，>1 更快
+spup,0.2,spup / spup_bench,spup_bench / spup,lower_better (raw),1 = 与标杆持平，>1 加速更快
+weight,0.2,weight / weight_bench,weight_bench / weight,lower_better (raw),1 = 与标杆持平，>1 更轻

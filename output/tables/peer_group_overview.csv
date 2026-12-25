@@ -1,0 +1,2 @@
+n_input,n_grouped,n_excluded,n_own,n_groups,min_n,min_group_size,median_group_size,max_group_size,hp_cutpoints,wt_cutpoints,silhouette_mean,eta2_total,mean_within_dist,n_seed_cells,n_seed_cells_below_min_n,n_strata,n_small_strata,n_band_merges,n_stratum_merges,n_benchmark_own,n_niche_candidates,rel_index_min,rel_index_median,rel_index_max,data_source
+5898,5898,0,38,83,15,15,49,340,210.9 | 324.9,1536.9 | 1769.9,-0.19075089853585261,0.7444536402500714,0.9327822393590512,139,64,22,4,52,4,0,320,68.6586259228563,100,185.2458647134428,user-supplied

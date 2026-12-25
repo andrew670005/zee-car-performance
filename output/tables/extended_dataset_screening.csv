@@ -1,0 +1,9 @@
+step_id,step,rule,n_before,n_removed,n_after,pct_removed,note
+input,原始外部库,load_external_cars()：标准化后的全部外部车辆,66210,0,66210,0,"66,210 行 x 17 列；engine_placement 另从原始 37 列按 car_id 回填"
+pool,基准池限定(pool=all),"不限定：使用全部 66,210 行",66210,0,66210,0,主口径；与 pool_perf 不同，不在本步施加 hp>=250 / 5 类车身限制
+fuel,仅燃油,propulsion %in% {Petrol},66210,10457,55753,15.79,排除 Diesel / Electric / Electric-Petrol / Electric-Diesel / 空值（跨动力总成不可比）
+core5,核心指标完整,5 个核心指标全部非空：hp/torque/maxsp/spup/weight,55753,35136,20617,63.02,一行可缺多项，故分项之和 >= 去重后剔除行数
+year,年份下限,year >= 2000,20617,7467,13150,36.22,与 perf 池的年份下限一致；更早年份的影响见 sensitivity 表
+body,乘用车车身,"body_style %in% {Coupe, Convertible, Hatchback, Sedan, Wagon, SUV, Crossover, Roadster, Targa}",13150,3982,9168,30.28,保留 9 类乘用车（含 SUV/Crossover/Roadster/Targa）；排除 Truck / Van / 空值 / 其它
+hp,功率下限,hp >= 150,9168,3297,5871,35.96,低门槛（非 perf 的 hp>=250）：保留普通乘用车与 SUV，扩大品牌/车型多样性
+strict_fuel,严格燃油复核（strict 版）,剔除 fuel_flags 中 action == 'removed_in_strict' 的 11 条源字段误标（EV/PHEV/HEV/轻混）,5871,11,5860,0.19,"主表保持 5,871 不动；严格燃油版 = 5,860（extended_cars_strict.csv / merged_cars_strict.csv）"

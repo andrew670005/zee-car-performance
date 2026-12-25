@@ -1,0 +1,10 @@
+drivetrain,engine_placement,form,n
+AWD,Front,all,2319
+FWD,Front,ff,1615
+RWD,Front,fr,1532
+RWD,Mid,mr,173
+AWD,Rear,all,84
+RWD,Rear,mr,78
+AWD,Mid,all,66
+(缺失),Front,(缺失),3
+(缺失),Mid,(缺失),1

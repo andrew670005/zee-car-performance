@@ -1,0 +1,8 @@
+rule_id,rule,n_affected,result,note
+R1,"Model = paste(manufacturer, model, year)",5871,"候选集 5,871 行；manuf+model+year 冲突组 0，冲突行 0；最终唯一 5,871",manufacturer+model+year 在本候选集天然唯一；无同年同车系重复配置
+R2,若仍重名，追加 body_style,0,实际触发 否（none）,冲突样例见 extended_dataset_dedupe_conflicts.csv（那里列的是同一车系多年款、latest_year 会合并的组）
+R3,若仍重名，追加 hp（1 位小数）,0,实际未触发,
+R4,若仍重名，追加序号 _1.._k,0,实际未触发,
+R5,keep_all：保留全部候选行（Model 已唯一）,5871,"保留 5,871 行；Model 唯一；含同一车系不同年款（近重复）",主表 extended_cars.csv / merged_cars.csv 使用 keep_all
+R6,latest_year：每个 manufacturer+model 只保留最新年款；同年并列取 hp 最大、再 car_id 最大,1437,"保留 4,434 行 / 4,434 个车系；剔除 1,437 行（24.5%）",每车系保留最新年款；通过 is_latest_year==TRUE 可筛出该版本（own 行恒为 TRUE）
+R7,合并时 own 38 与 external 的 Model 冲突检查,0,冲突 0 个（external Model 均带年份后缀）,合并后 Model 全局唯一

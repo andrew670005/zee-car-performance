@@ -1,0 +1,16 @@
+field,value
+name,相对标杆综合指数 rel_index
+formula,rel_index = 100 * exp( sum_i w_i * log(dir_ratio_i) ) = 100 * prod_i dir_ratio_i^w_i
+weights,hp=0.2000; torque=0.2000; maxsp=0.2000; spup=0.2000; weight=0.2000
+weight_basis,等权（每个核心指标 w_i = 1/5 = 0.2）
+weight_rationale,五个核心指标分别代表功率、扭矩、极速、加速、轻量化五个维度；方向统一后各比值 以标杆为 1，量纲一致，等权避免人为偏好；采用几何平均使指数对倍比变化对称 （1.5 倍与 1/1.5 倍互为倒数），且标杆恒为 100。
+direction,higher_is_better：>100 表示综合优于本组标杆；=100 与标杆持平；<100 劣于标杆
+range,"(0, +Inf)"
+benchmark_value,100
+arithmetic_sensitivity,rel_index_arith = 100 * mean_i(dir_ratio_i)（等权算术平均；仅作稳健性对照）
+relation_to_main_score,本指数是「组内相对标杆」的比值型口径，与主评分系统的「外部性能车池百分位加权综合分」 （score，0–100）是两套不同口径：前者只在同级组内以标杆为 100 做相对比较， 不依赖外部池，也不进入主评分；二者不应混用或相加。
+note_1,spup_ratio = spup / spup_bench 为原始比值，越小越好（<1 表示比标杆快）；
+note_2,weight_ratio = weight / weight_bench 为原始比值，越小越好（<1 表示比标杆轻）；
+note_3,方向统一时对二者取倒数（dir_spup、dir_weight），使所有分量越大越好。
+note_4,rel_pct 为 rel_index 的组内经验百分位（0–100，越高越好）；不同组之间的百分位不可直接比较。
+note_5,rel_rank 为组内名次（1 = 本组最高）；同分按 min 法并列。

@@ -1,0 +1,103 @@
+manufacturer,brand_family,is_own_brand,n_rows_keep_all,n_rows_latest,n_model_lines,n_suv,pct_share_latest,example_model_lines
+Mercedes-Benz,Mercedes-Benz,TRUE,666,558,558,87,12.58,Mercedes-Benz AMG GT 63 S 4Matic+ Speedshift MCT 9G | Mercedes-Benz CL-Class CL 65 AMG Speedshift 5G-Tronic | Mercedes-Benz G-Class G 65 AMG Speedshift Plus 7G-Tronic
+BMW,BMW,TRUE,653,441,441,116,9.95,BMW 5-series | BMW M5 4.4 Steptronic xDrive Competition | BMW M8 4.4 Competition Steptronic xDrive
+Audi,Audi,TRUE,553,370,370,52,8.34,Audi RS6 Avant performance | Audi RS6 Avant | Audi RS6 Avant GT
+Porsche,Porsche,TRUE,360,284,284,66,6.41,Porsche 911 3.8 AMT | Porsche 911 GT2 RS | Porsche 911 Turbo / Turbo S Coupe
+Volvo,Volvo,FALSE,261,209,209,33,4.71,Volvo V60 2.0 T8 Hybrid AT AWD | Volvo V60 2.0 T6 Hybrid AT AWD | Volvo S90 2.0 T6 Drive-E Geartronic AWD
+Volkswagen,Volkswagen,FALSE,209,160,160,42,3.61,Volkswagen Phaeton 6.0 L 4Motion AT | Volkswagen Phaeton 6.0 Tiptronic 4Motion L | Volkswagen Touareg 6.0 FSI AT
+Hyundai,Hyundai,FALSE,185,141,141,51,3.18,Hyundai Centennial 5.0 AT | Hyundai Equus 5.0 GDi AT | Hyundai Genesis 4.6 Shiftronic
+Chevrolet,Chevrolet,FALSE,139,124,124,56,2.8,Chevrolet Corvette ZR1 targa | Chevrolet Camaro ZL1 Convertible | Chevrolet Camaro ZL1 coupe
+Kia,Kia,FALSE,169,123,123,69,2.77,Kia Quoris 5.0 AT | Kia K900 5.0 AT AWD | Kia Stinger 3.3 AT AWD
+Ford,Ford,FALSE,174,118,118,66,2.66,Ford Mustang Shelby GT500 | Ford Mustang Shelby GT500 5.8 MT | Ford Mustang Shelby GT500 Convertible
+Nissan,Nissan,FALSE,163,107,107,60,2.41,Nissan GT-R 3.8 GR6 | Nissan GT-R | Nissan GT-R 3.8 T GR6 AWD
+Subaru,Subaru,FALSE,131,95,95,50,2.14,Subaru WRX STI | Subaru WRX STI 4-door | Subaru Impreza 2.5 E-AT 4WD
+Jaguar,Jaguar,TRUE,129,93,93,10,2.1,Jaguar XE 5.0 V8 SV AT AWD | Jaguar XE | Jaguar F-type R coupe
+Toyota,Toyota,FALSE,129,82,82,71,1.85,Toyota GR Supra | Toyota Sequoia | Toyota Sequoia 5.7 AT
+Cadillac,Cadillac,FALSE,83,80,80,18,1.8,Cadillac CT5-V Backwing | Cadillac CTS 6.2 AT | Cadillac CTS 6.2 MT
+Infiniti,Infiniti,FALSE,96,72,72,40,1.62,Infiniti Q50 | Infiniti QX80 | Infiniti FX-Series FX50 AT
+Opel,Opel,FALSE,82,68,68,6,1.53,Opel Insignia 2.8 V6 Turbo AT 4x4 | Opel Insignia 2.8 V6 Turbo MT 4x4 | Opel Astra 2.0 Turbo MT
+Honda,Honda,TRUE,126,67,67,38,1.51,Honda Civic Type R | Honda Legend 3.5 AT | Honda Legend 3.7 AT
+Lexus,Lexus,FALSE,97,67,67,30,1.51,Lexus GS 5.0 AT | Lexus LC 500 AT | Lexus RC 5.0 AT
+Mitsubishi,Mitsubishi,FALSE,91,61,61,62,1.38,Mitsubishi Lancer Evolution 2.0 TC-SST AWD | Mitsubishi Lancer Evolution X | Mitsubishi Lancer Evolution 2.0 AT AWD Turbo
+Mazda,Mazda,FALSE,82,59,59,30,1.33,Mazda CX-9 3.7 AT AWD | Mazda 6 3.7 AT | Mazda 3 2.3 T MT
+Land Rover,Land Rover,FALSE,72,54,54,69,1.22,Land Rover Range Rover Sport 5.0 SVR V8 Supercharged AT AWD | Land Rover Range Rover Sport Supercharged / SVR | Land Rover Range Rover Sport SVR
+Dodge,Dodge,FALSE,57,51,51,17,1.15,Dodge Challenger SRT Demon | Dodge Challenger SRT / SRT Hellcat | Dodge Durango SRT Hellcat
+Jeep,Jeep,FALSE,53,48,48,51,1.08,Jeep Grand Cherokee 6.2 Hemi AT AWD | Jeep GRAND CHEROKEE TRACKHAWK | Jeep Grand Cherokee SRT
+Ferrari,Ferrari,TRUE,52,45,45,1,1.01,Ferrari Dayto SP3 | Ferrari 12Cilindri | Ferrari 12Cilindri Spider
+Lamborghini,Lamborghini,TRUE,55,45,45,4,1.01,Lamborghini Centerio 6.5 AMT AWD | Lamborghini LP780-4 Ultimae Roadster | Lamborghini Aventador coupe
+Alfa Romeo,Alfa Romeo,FALSE,51,44,44,6,0.99,Alfa Romeo Giulia 2.9 AT | Alfa Romeo Giulia 2.9 MT | Alfa Romeo Giulia Quadrifoglio
+Skoda,Skoda,FALSE,66,44,44,8,0.99,Skoda Superb 2.0 TSI DSG 4x4 | Skoda Superb 3.6 FSI DSG 4x4 | Skoda Superb 3.6 FSI V6 4x4 DSG
+Mercedes-AMG,Mercedes-Benz,TRUE,50,43,43,4,0.97,Mercedes-AMG GT Black Series | Mercedes-AMG GT63 / GT63 S Sedan | Mercedes-AMG S 65 Cabriolet (A217)
+Aston Martin,Aston Martin,FALSE,51,42,42,3,0.95,Aston Martin DBS 5.2 V12 AT | Aston Martin DBX S | Aston Martin DBS Superleggera
+Renault,Renault,FALSE,60,41,41,9,0.92,Renault Apine A110 | Renault Megane RS Coupe | Renault Megane 2.0 Turbo RS 265 MT
+Bentley,Bentley,FALSE,54,39,39,8,0.88,Bentley Continental Supersports coupe | Bentley Continental GT Speed | Bentley Continental GT Speed Convertible
+Saab,Saab,FALSE,50,37,37,7,0.83,Saab 9-7X 5.3 AT | Saab 5-Sep 2.8 T AT | Saab 9-7X
+Chrysler,Chrysler,FALSE,43,36,36,5,0.81,Chrysler 300C Touring SRT8 | Chrysler 300C 6.1 AT SRT8 | Chrysler 300C SRT8
+Maserati,Maserati,FALSE,41,32,32,1,0.72,Maserati MC20 GT2 Stradale | Maserati MC20 Cielo | Maserati MCPura Cielo
+Peugeot,Peugeot,FALSE,49,32,32,10,0.72,Peugeot 308 1.6 GTi MT | Peugeot 308 | Peugeot 508 1.6 PureTech GT AT
+Mini,MINI,TRUE,38,30,30,4,0.68,Mini Cooper Clubman JCW | Mini Countryman | Mini Cooper 2.0 AT
+Alpina,Alpina,FALSE,27,27,27,0,0.61,Alpina B5 4.4 BITURBO SWITCH-TRONIC AT | Alpina B6 4.4 BITURBO SWITCH-TRONIC | Alpina B6 4.4 BITURBO SWITCH-TRONIC AWD
+Acura,Acura,FALSE,34,25,25,12,0.56,Acura NSX | Acura MDX Type S | Acura RLX
+Buick,Buick,FALSE,25,23,23,11,0.52,Buick Regal GS | Buick LaCrosse | Buick Rainier 4.2 AT
+Rolls-Royce,Rolls-Royce,FALSE,32,22,22,1,0.5,Rolls-Royce Wraith 6.6 AT | Rolls-Royce Wraith 6.6 AT Black Badge | Rolls-Royce Wraith
+SEAT,SEAT,FALSE,26,22,22,5,0.5,SEAT Leon 2.0 MT | SEAT Leon 2.0 TSI MT | SEAT Leon 2.0 TFSI MT
+Citroën,Citroën,FALSE,26,21,21,6,0.47,Citroën C6 3.0 AT | Citroën C5 2.9 AT | Citroën C5 2.9 MT
+McLaren,McLaren,TRUE,23,20,20,0,0.45,McLaren Elva | McLaren Sen | McLaren 765LT
+GMC,GMC,FALSE,17,15,15,17,0.34,GMC Sierra 2500HD | GMC Acadia | GMC Yukon 6.0 AT 4WD XL Deli 1500
+Lincoln,Lincoln,FALSE,17,15,15,14,0.34,Lincoln Aviator | Lincoln vigator | Lincoln MKT
+Genesis,Genesis,FALSE,18,14,14,0,0.32,Genesis G90 5.0 GDI AT AWD | Genesis G90 5.0 GDI L AT AWD | Genesis G90 5.0 L GDI AT AWD
+Pontiac,Pontiac,FALSE,15,14,14,1,0.32,Pontiac GTO 5.7 MT | Pontiac Grand Prix 5.3 AT | Pontiac Grand Prix 3.8 AT GTP
+Suzuki,Suzuki,FALSE,13,11,11,9,0.25,Suzuki XL7 | Suzuki Grand Vitara 3.2 AT | Suzuki Grand Vitara 2.7 AT
+Lotus,Lotus,TRUE,10,10,10,0,0.23,Lotus Evora | Lotus Emira | Lotus Evora 3.5 S IPS
+Mercury,Mercury,FALSE,9,9,9,0,0.2,Mercury Marauder 4.6 AT | Mercury Marauder | Mercury Marauder 4.6 MT
+SsangYong,SsangYong,FALSE,9,9,9,9,0.2,SsangYong Kyron 3.2 AT AWD | SsangYong Rexton 3.2 AT AWD | SsangYong Rexton 3.2 AT AWD RX 320
+Fiat,Fiat,FALSE,10,7,7,5,0.16,Fiat Freemont 3.6 AT AWD | Fiat 500X | Fiat Stilo 2.4 MT
+Lancia,Lancia,FALSE,6,6,6,0,0.14,Lancia Thesis 3.2 AT | Lancia Thesis 3.0 AT | Lancia Delta 1.8 Di Turbo-Jet AT
+MG,MG,FALSE,6,6,6,0,0.14,MG Xpower SV 4.6 MT | MG ZT 4.6 MT | MG ZS 2.5 MT
+Pagani,Pagani,FALSE,6,6,6,0,0.14,Pagani Utopia | Pagani Huayra Roadster | Pagani Huayra
+Scion,Scion,FALSE,6,6,6,0,0.14,Scion FR-S | Scion FR-S 2.0 AT | Scion FR-S 2.0 MT
+Ds,Ds,FALSE,5,5,5,1,0.11,Ds 4 1.6 THP MT | Ds 3 1.6 THP GT MT | Ds 3 1.6 THP MT
+Faw,Faw,FALSE,5,5,5,0,0.11,Faw Audi A6 4.2 FSI quattro AT | Faw Audi A6 3.2 FSI MT | Faw Audi A6 3.2 FSI quattro MT
+Morgan,Morgan,FALSE,7,5,5,0,0.11,Morgan Aero 8 | Morgan Aero 8 4.4 MT | Morgan Roadster 4 seater
+Saturn,Saturn,FALSE,5,5,5,2,0.11,Saturn VUE 3.5 AT Red Line AWD | Saturn Aura 3.6 AT | Saturn VUE 3.0 AT AWD
+TagAZ,TagAZ,FALSE,5,5,5,5,0.11,TagAZ Road Partner 3.2 AT 4WD | TagAZ Tager 3.2 AT 4WD | TagAZ Road Partner 2.3 MT 4WD
+Bugatti,Bugatti,FALSE,5,4,4,0,0.09,Bugatti Chiron 8.0 AMT AWD | Bugatti Chiron | Bugatti Veyron 16.4 Grand Sport
+Holden,Holden,FALSE,6,4,4,0,0.09,Holden Moro 5.7 MT | Holden Commodore Sedan | Holden Commodore Wagon
+Marussia,Marussia,FALSE,4,4,4,0,0.09,Marussia B1 2.8 T AT | Marussia B2 2.8 T AT | Marussia B1 3.5 AT
+Maybach,Maybach,FALSE,7,4,4,0,0.09,Maybach 57 6.0 AT | Maybach 62 6.0 AT | Maybach 57 5.5 AT
+Mercedes-Maybach,Mercedes-Benz,TRUE,4,4,4,2,0.09,Mercedes-Maybach G650 Laundaulet | Mercedes-Maybach SL680 | Mercedes-Maybach GLS600
+Wiesmann,Wiesmann,FALSE,6,4,4,0,0.09,Wiesmann MF5 Roadster | Wiesmann MF4-S Roadster | Wiesmann MF4 Roadster
+Bristol,Bristol,FALSE,3,3,3,0,0.07,Bristol Fighter 8.0 MT | Bristol Speedster 5.9 AT | Bristol Blenheim 5.9 AT
+Hummer,Hummer,FALSE,3,3,3,3,0.07,Hummer H3 5.3 AT | Hummer H3 3.5 AT | Hummer H3 3.5 MT
+Koenigsegg,Koenigsegg,FALSE,3,3,3,0,0.07,Koenigsegg One:1 | Koenigsegg CCR 4.7 MT | Koenigsegg CCX
+Vauxhall,Vauxhall,FALSE,3,3,3,0,0.07,Vauxhall Insignia VXR Supersport Sedan | Vauxhall Insignia VXR Supersport Touring Sports | Vauxhall Vectra Estate VXR
+Brilliance,Brilliance,FALSE,2,2,2,0,0.05,Brilliance M2 1.8 AT | Brilliance M3 1.8 T MT
+Caterham,Caterham,FALSE,2,2,2,0,0.05,Caterham Seven | Caterham CSR 2.3 MT
+Changan,Changan,FALSE,2,2,2,0,0.05,Changan Raeton 1.8 AT | Changan Raeton 1.8 MT
+Daewoo,Daewoo,FALSE,3,2,2,0,0.05,Daewoo G2X 2.0 AT | Daewoo Magnus 2.5 AT
+Isuzu,Isuzu,FALSE,2,2,2,2,0.05,Isuzu Axiom 3.5 AT 4WD | Isuzu Axiom
+Luxgen,Luxgen,FALSE,2,2,2,2,0.05,Luxgen 7 2.2 AT | Luxgen 7 2.2 AT 4WD
+Marlin,Marlin,FALSE,2,2,2,0,0.05,Marlin 5Exi 1.8 MT | Marlin 5Exi 2.0 MT
+Oldsmobile,Oldsmobile,FALSE,2,2,2,1,0.05,Oldsmobile Bravada 4.2 AT | Oldsmobile Aurora 3.5 AT
+Saleen,Saleen,FALSE,3,2,2,0,0.05,Saleen S7 | Saleen S7 7.0 MT
+Smart,Smart,FALSE,2,2,2,0,0.05,Smart Forfour 1.5 MT | Smart Roadster 1.4 AMT
+Spyker,Spyker,FALSE,2,2,2,0,0.05,Spyker C8 4.2 MT | Spyker C8 Spyder
+TVR,TVR,FALSE,2,2,2,0,0.05,TVR Tamora 3.6 MT | TVR Tuscan S Convertible
+Zotye,Zotye,FALSE,2,2,2,2,0.05,Zotye T600 2.0 AMT | Zotye T600 1.5 MT
+Alpine,Alpine,FALSE,1,1,1,0,0.02,Alpine A110 1.8 AMT
+Ariel,Ariel,FALSE,1,1,1,0,0.02,Ariel Atom
+Byd,Byd,FALSE,1,1,1,1,0.02,Byd S6 2.4 MT
+Daimler,Daimler,FALSE,1,1,1,0,0.02,Daimler Super Eight 4.2 AT
+Geely,Geely,FALSE,1,1,1,1,0.02,Geely Emgrand X7 2.4 AT
+Great Wall,Great Wall,FALSE,1,1,1,1,0.02,Great Wall Hover H3 2.0 Turbo MT AWD
+Haval,Haval,FALSE,1,1,1,1,0.02,Haval F7 2.0 AMT AWD
+Hawtai,Hawtai,FALSE,1,1,1,1,0.02,Hawtai Boliger 1.8 MT
+Invicta,Invicta,FALSE,1,1,1,0,0.02,Invicta S1 4.6 MT
+Ktm,KTM,TRUE,1,1,1,0,0.02,Ktm X-Bow
+Marcos,Marcos,FALSE,1,1,1,0,0.02,Marcos TS 2.5 MT
+Noble,Noble,FALSE,1,1,1,0,0.02,Noble M12 GTO 3.0 AT GTO-3R
+Panoz,Panoz,FALSE,1,1,1,0,0.02,Panoz Esperante 4.6 MT
+Qoros,Qoros,FALSE,1,1,1,1,0.02,Qoros 3 City SUV
+Ram,Ram,FALSE,1,1,1,0,0.02,Ram Power Wagon
+Tesla,Tesla,FALSE,1,1,1,0,0.02,Tesla Model S
+Tofas,Tofas,FALSE,1,1,1,0,0.02,Tofas Bravo 2.0 MT

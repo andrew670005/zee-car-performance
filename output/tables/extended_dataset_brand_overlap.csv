@@ -1,0 +1,13 @@
+brand_family,n_own_models,external_manufacturers,ext_rows_keep_all,ext_rows_latest,ext_model_lines,ext_suv_rows_keep_all,covered,note
+Ferrari,10,Ferrari,52,45,45,1,TRUE,
+Mercedes-Benz,6,Mercedes-AMG | Mercedes-Benz | Mercedes-Maybach,720,605,605,93,TRUE,另有 Mercedes-AMG / Mercedes-Maybach 子品牌，按品牌家族并入统计
+Audi,4,Audi,553,370,370,52,TRUE,
+BMW,4,BMW,653,441,441,116,TRUE,
+Lamborghini,4,Lamborghini,55,45,45,4,TRUE,
+Porsche,3,Porsche,360,284,284,66,TRUE,
+Honda,2,Honda,126,67,67,38,TRUE,
+Jaguar,1,Jaguar,129,93,93,10,TRUE,
+KTM,1,Ktm,1,1,1,0,TRUE,仅 1 条：Ktm X-Bow 2019 Roadster（可作 KTM X-BOW GT 的同级车）
+Lotus,1,Lotus,10,10,10,0,TRUE,
+MINI,1,Mini,38,30,30,4,TRUE,外部制造商标为 Mini；Mini Clubman 共 16 条（部分年份/车身缺失，最终入选 38 条 Mini 含其他车系）
+McLaren,1,McLaren,23,20,20,0,TRUE,

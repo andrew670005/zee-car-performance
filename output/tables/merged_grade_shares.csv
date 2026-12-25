@@ -1,0 +1,14 @@
+population,grade,n,share
+merged_all,Advanced,1217,0.20634113258731773
+merged_all,General,3605,0.6112241437775517
+merged_all,Superior,1076,0.18243472363513055
+old_38,Advanced,14,0.3684210526315789
+old_38,General,5,0.13157894736842105
+old_38,Superior,19,0.5
+own_new_grade,Advanced,6,0.15789473684210525
+own_new_grade,Superior,32,0.8421052631578947
+own_new_score_old_cuts,Advanced,14,0.3684210526315789
+own_new_score_old_cuts,General,5,0.13157894736842105
+own_new_score_old_cuts,Superior,19,0.5
+own_old_score_new_cuts,Advanced,6,0.15789473684210525
+own_old_score_new_cuts,Superior,32,0.8421052631578947

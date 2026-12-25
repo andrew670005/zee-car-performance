@@ -1,0 +1,38 @@
+metric,value
+n_input,5898
+n_grouped,5898
+n_excluded,0
+excluded_models,
+n_own,38
+n_own_expected,38
+own_missing,
+n_groups,83
+min_n,15
+min_group_size,15
+median_group_size,49
+max_group_size,340
+n_seed_cells,139
+n_seed_cells_below_min_n,64
+rows_in_small_cells,324
+n_strata,22
+n_small_strata,4
+n_band_merges,52
+n_stratum_merges,4
+n_groups_band_merged,35
+n_groups_stratum_merged,4
+hp_cutpoints,210.877; 324.950
+wt_cutpoints,1536.91; 1769.92
+silhouette_mean,-0.190751
+eta2_total,0.744454
+eta2_by_metric,0.761444; 0.729926; 0.683443; 0.752704; 0.794750
+mean_within_dist,0.932782
+mean_nearest_centroid_dist,0.28956
+n_benchmark_own,0
+n_groups_own,16
+n_own_in_own_benchmark_group,0
+data_source,user-supplied
+n_niche_candidates,320
+rel_index_min,68.6586
+rel_index_median,100
+rel_index_max,185.246
+n_own_benchmark_groups,0

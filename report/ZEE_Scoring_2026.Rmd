@@ -630,7 +630,163 @@ if (file.exists(p)) {
 }
 ```
 
-# 19. 局限与后续
+# 20. 扩展数据集（38 辆 → 5,898 辆）
+
+```{r extended, results='asis'}
+ver <- read_tbl("extended_dataset_versions.csv")
+if (!is.null(ver)) {
+  ver %>% select(any_of(c("version", "n_rows", "n_model_lines", "n_brands",
+                          "n_suv", "n_crossover", "hp_median", "year_median"))) %>%
+    ktab("表 25　扩展数据集各版本规模", digits = 0)
+}
+sm <- read_tbl("extended_dataset_summary.csv")
+if (!is.null(sm)) {
+  sm %>% select(any_of(c("dataset", "n_rows", "n_brands", "n_brand_families",
+                         "n_model_lines", "n_body_styles", "n_suv", "n_crossover",
+                         "n_own"))) %>%
+    ktab("表 26　扩展集构成", digits = 0)
+}
+```
+
+> **筛选链（主口径 `pool="all"`，仅燃油）**：
+> 66,210 → 仅 Petrol 55,753 → 5 核心指标完整 20,617 → `year>=2000` 13,150
+> → 乘用车 9 类车身 9,168 → `hp>=150` **5,871**。
+> 严格版再剔除 11 条被源字段误标为 Petrol 的电动/混动车 → **5,860**。
+>
+> **最终合并表**：38 自有 + 5,860 外部 = **5,898 行 × 37 列**（strict 版，为本报告采用）。
+>
+> **品牌覆盖**：自有 12 个品牌家族 **12/12 全覆盖**，新增 **88 个**品牌家族
+> （Volvo / Volkswagen / Hyundai / Chevrolet / Kia / Ford / Nissan / Subaru / Toyota 等）；
+> 代表新车系：Corvette ZR1、Camaro ZL1、Mustang Shelby GT500、GT-R、WRX STI、
+> GR Supra、Stinger、Giulia Quadrifoglio、Challenger SRT Demon、Grand Cherokee Trackhawk。
+>
+> **SUV 覆盖**：扩展集含 SUV 289 / Crossover 1,087 辆，**自有 3 辆 SUV 有充足同级样本**。
+>
+> **两个数据处理要点**：
+> 1. `form` 可区分 fr/mr——外部标准化表（17 列）没有发动机布局，
+>    但**原始 37 列有 `engine_placement`**，已按 `car_id` 回填；
+> 2. CSV 读回后 `form` 会变 character、外部的 `level`/`category`（全 NA）会被猜成 logical，
+>    需按 `extended_dataset_schema.csv` 重设 factor（该表已给出 `readr_type` 列与可直接复制的读取代码）。
+
+# 21. 同级分组与标杆车
+
+```{r peer, results='asis'}
+ov <- read_tbl("peer_group_overview.csv")
+if (!is.null(ov)) {
+  ov %>% select(any_of(c("n_input", "n_grouped", "n_own", "n_groups", "min_group_size",
+                         "median_group_size", "max_group_size", "hp_cutpoints", "wt_cutpoints",
+                         "silhouette_mean", "eta2_total", "n_band_merges", "n_stratum_merges",
+                         "n_benchmark_own", "n_niche_candidates"))) %>%
+    ktab("表 27　同级分组总览", digits = 3)
+}
+own_pos <- read_tbl("peer_group_own_positions.csv")
+if (!is.null(own_pos)) {
+  own_pos %>% arrange(desc(rel_pct)) %>%
+    select(any_of(c("Model", "peer_group", "peer_group_n", "rel_index", "rel_pct",
+                    "rel_rank", "benchmark_model"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 28　自有 38 辆在各自同级组内的位置（按组内百分位降序）", digits = 2)
+}
+```
+
+> **切点（数据驱动，等频三分位）**：功率 **210.9 / 324.9 hp**；重量 **1536.9 / 1769.9 kg**。
+> 不用绝对阈值，故对样本量变化稳健。
+>
+> **分组结果**：**83 组**，规模 15–340（中位 49）；10 组 n<20。
+> 139 个种子单元中 65 个不足 15，经 **52 次 band 合并 + 4 次 stratum 合并**后达标
+> （涉及 1,715 行 = 29.1%）。车身 9→6 类（Crossover→SUV、Roadster/Targa→Convertible）。
+>
+> **标杆车**：每组取标准化空间中**到类中心欧氏距离最近**的车；
+> **83 组标杆全部是外部车**（自有车成为标杆 = 0 组，strict 之后）。
+>
+> **相对标杆指数**（与主评分**不是同一口径**）：
+> `rel_index = 100 × Π dir_i^(1/5)`，其中 `dir_i` 为方向统一后的指标与标杆之比
+> （spup、weight 取倒数），**100 = 与标杆持平，越大越好**。
+>
+> **⚠️ 诚实限定：这只是"同类参照系"，不是"性能同质簇"**：
+> - 整体 silhouette = **−0.191**，仅 **9/83 组 >0**；eta² = 0.744（组间整体差异大，
+>   但相邻带/类型组大量重叠）；
+> - 29.1% 的行落在 band 合并的宽组里（最差的 PG79 由 7 个种子单元合成，组内 CV 0.270）；
+> - 品牌集中：PG77 Audi 88.9%、PG67 BMW 88.2%、PG48 Porsche 71.4%，
+>   标杆实际是"该品牌典型车"；
+> - 未考虑年份/价格/级别（自有车 year 全缺失）；
+> - 等权 `rel_index` 把相关的 hp/torque/maxsp 三维重复计权。
+>
+> **自有 38 辆**：分布在 **16 个组**；组内百分位 30.4–99.8（中位 81.65）。
+> 注意标杆是"最接近类中心的典型车"而非"最好车"，所以百分位高**不代表绝对排名高**。
+> SUV 三辆都在 PG26（n=299），组内名次 183/200/208——**组内中下**。
+
+# 22. 合并数据集评分与定位
+
+```{r merged, results='asis'}
+gc2 <- read_tbl("merged_grade_cuts.csv")
+if (!is.null(gc2)) {
+  gc2 %>% select(any_of(c("population", "n", "method", "cut1", "cut2", "sil_kmeans",
+                          "sil_quantile", "n_general", "n_advanced", "n_superior"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 29　分级切点与各档占比：38 辆 vs 合并集", digits = 3)
+}
+op <- read_tbl("merged_own_positioning.csv")
+if (!is.null(op)) {
+  op %>% arrange(rank) %>%
+    select(any_of(c("Model", "level", "old_score", "old_rank", "score", "rank",
+                    "rank_pct", "grade", "old_grade", "grade_changed"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 30　自有 38 辆：旧口径 vs 合并集口径", digits = 2)
+}
+suv <- read_tbl("merged_suv_sensitivity.csv")
+if (!is.null(suv)) {
+  suv %>% select(any_of(c("scenario", "basis", "n_pool", "n_pool_suv", "Model",
+                          "score", "pct_vs_pool"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 31　SUV 校准池敏感性（自有 3 辆 SUV）", digits = 2)
+}
+si <- read_tbl("merged_self_inclusion_summary.csv")
+if (!is.null(si)) {
+  si %>% mutate(across(where(is.numeric), ~ round(.x, 5))) %>%
+    ktab("表 32　自指偏差量化（池内车包含自身 vs 剔除自身）", digits = 5)
+}
+```
+
+> ### 核心结论
+>
+> **1) 分数与头部排序很稳**：新旧分数 Spearman **0.9976**、均值仅 +0.30、最大 3.0；
+> 前 5 名与前 10 名**集合不变**；自有内部同口径名次平均只动 0.47 位、最大 2 位。
+>
+> **2) 但"百分位/档位"结论明显改变，且这不是车变强了**：
+> 名次分母 38 → 5,898，叠加分级切点 54.4/78.1 → **31.1/57.1**，
+> 自有 38 辆从 5/14/19 变为 **0/6/32**（18 辆升档）。
+> **反事实检验：新分数套旧切点 = 旧档位（0 变）；旧分数套新切点 = 新档位（18 变）
+> ⟹ 档位变化 100% 来自切点，不是分数。**
+> 合并集 61.1% 落入 General，档位极不均衡——**旧标签与新标签不可互比**。
+>
+> **3) 合并并没有让方法更一致**：6 法 Spearman 最低从 **0.816 降到 0.591**、
+> 均值 0.931 → 0.846。大样本下 entropy/CRITIC 权重分化
+> （entropy 的 hp 权重 .251→**.611**、CRITIC 的 weight .297→**.371**）。
+>
+> **4) ⚠️ SUV 的低分是校准池错配，不是性能弱**：
+> `perf` 校准池 3,537 辆中 **SUV/Crossover = 0**。自有 3 辆 SUV 得分
+> 36.11 / 34.35 / 34.29（合并集 #2,004 / #2,103 / #2,106）；
+> 但若改用**含 SUV 的池**重算则得 **70.52 / 69.10 / 69.36**。
+> ⟹ **不能把它们的低分解读为性能弱，也不能把其 Advanced 档当作"升级"。**
+>
+> **5) 自指偏差可忽略**：池内车"包含自身 vs 剔除自身"的百分位差
+> 最大仅 **0.018 pp**、分数差最大 **0.0146**；池外车与自有车差值精确为 0。
+> 但 **59% 的扩展车本就不在 `perf` 池内**（纯外推），且 1/3 扩展车是 SUV/Crossover，
+> 使"合并集百分比"高度依赖扩展集构成。
+>
+> **6) 相对稳健性更好**：自有 38 辆嵌入合并集后，名次 95% CI 宽度占全场
+> **2.38%**（旧 38 辆口径为 13.51%），分级稳定度 0.985（旧 0.937），仅 3/38 跳档
+> （KTM、GLE 450 2.5、X5）；但绝对名次 CI 仍达 ±141 名。
+>
+> **7) 自有 38 辆整体显著偏高**：均值 74.44 vs 扩展集 33.15
+> （AUC 0.919、Cliff Δ 0.838、Wilcoxon p≈0）。名次 #12–#2,106 / 5,898，
+> 百分位 99.8–64.3；前 1%/5%/10% 分别 5/20/29 辆（富集 13.4×/10.6×/7.6×）。
+>
+> **建议双口径报告**：旧 38 辆分数/名次用于"固有性能排序"；
+> 合并集分数/百分位用于"在全市场中的位置"，但**档位只作描述且必须附切点与构成说明**。
+
+# 23. 局限与后续
 
 1. **⚠️ 完整 38 辆排名不稳健（最重要局限）**：跨基准池/权重基准，ρ 最低仅 0.48，Top10 重叠最低 40%，**第一名会变**。可以较有底气报告的只有"perf 池下 Top3 对权重基准不变"。详见第 13 节。
 2. **外部基准池非随机样本**：来源为媒体测试与百科汇编，偏向性能车；`perf` 池仅 3,537 辆（complete-case 后 2,637），p99 以上参照仅约 27–35 辆，**尾部小数位不宜过度解读**；`all` 池含历史车/摩托，且 36.7% 的 maxsp 恰为 250 km/h（疑似限速截断）。
@@ -641,6 +797,10 @@ if (file.exists(p)) {
 7. **`level` 为推断值**：仅 5 条历史记录可锚定，其余按车型级别推断，所有涉及 `level` 的统计只作描述性参考。
 8. **新 Top10 全为 Supercar**：grade 与 category 的 ARI 0.361，可能存在"超跑平台光晕"；category 本身不是性能真值。
 9. **权重仍含主观成分**：AHP 判断矩阵为文档化的默认值，可在 `R/03_scoring.R` 的 `AHP_DEFAULT` 覆盖；或直接用 `output/interactive/weight_simulator.html` 自行调整。
+10. **⚠️ SUV 校准池错配（重要）**：`perf` 校准池 **SUV/Crossover = 0**，自有 3 辆 SUV 的低分（34–36）是口径错配所致；改用含 SUV 的池重算为 69–71。详见第 22 节。
+11. **合并集的档位不可与旧档位互比**：切点从 54.4/78.1 变为 31.1/57.1，档位变化 **100% 来自切点而非分数**；合并集 61.1% 落入 General，档位极不均衡。
+12. **同级分组不是性能同质簇**：83 组的整体 silhouette = −0.191（仅 9/83 组 >0），29.1% 的行落在 band 合并的宽组；品牌集中度高（PG77 Audi 88.9%）。详见第 21 节。
+13. **扩展集 59% 不在 `perf` 校准池内**（纯外推），且 1/3 为 SUV/Crossover——"合并集百分比"高度依赖扩展集构成，不宜当作绝对市场位置。
 
 ```{r session, results='asis'}
 cat("\n## 运行环境\n\n```\n")

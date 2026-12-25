@@ -1,0 +1,3 @@
+pool,pool_definition,n_pool,n_petrol,n_core5,n_year,n_body,n_final,n_suv,n_suv_crossover,n_brands,n_model_lines
+all,"全部外部车辆（66,210 行）；本模块主口径",66210,55753,20617,13150,9168,5871,289,1376,102,4434
+perf,pool_perf：year>=2000 & hp>=250 & 5 类车身（不含 SUV/Crossover）,3537,3187,2385,2385,2385,2385,0,0,72,1865

@@ -1,0 +1,12 @@
+comparison,old_grade,new_grade,n,share
+cut_only_old_scores,Advanced,Advanced,1,0.02631578947368421
+cut_only_old_scores,Advanced,Superior,13,0.34210526315789475
+cut_only_old_scores,General,Advanced,5,0.13157894736842105
+cut_only_old_scores,Superior,Superior,19,0.5
+old_vs_new,Advanced,Advanced,1,0.02631578947368421
+old_vs_new,Advanced,Superior,13,0.34210526315789475
+old_vs_new,General,Advanced,5,0.13157894736842105
+old_vs_new,Superior,Superior,19,0.5
+score_only_old_cuts,Advanced,Advanced,14,0.3684210526315789
+score_only_old_cuts,General,General,5,0.13157894736842105
+score_only_old_cuts,Superior,Superior,19,0.5

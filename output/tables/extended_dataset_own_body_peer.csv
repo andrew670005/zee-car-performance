@@ -1,0 +1,7 @@
+body_group,own_n,own_body_styles,ext_keep_all_n,ext_latest_n,peer_ok,note
+Coupe,23,Coupe,872,673,TRUE,
+Sedan,5,Sedan,1739,1265,TRUE,
+SUV,3,SUV,1376,1062,TRUE,"自有 3 辆 SUV（X5 / GLE 450 x2）；外部 SUV 289 + Crossover 1,087；按同级大类 SUV+Crossover 共 1,376"
+Wagon,3,Wagon,458,330,TRUE,
+Convertible,2,Convertible | Roadster,876,682,TRUE,"自有 718 Boxster S（Convertible）+ KTM X-BOW GT（Roadster）；外部 Convertible+Roadster+Targa 共 1,052"
+Hatchback,2,Hatchback,550,422,TRUE,

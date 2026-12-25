@@ -1,0 +1,20 @@
+test,passed,detail
+合并集评分无 NA 分数,TRUE,"NA=0 / n=5898；score 范围 [1.51, 98.58]"
+合并集评分无 NA 百分位,TRUE,NA 单元格=0
+合并集分数与加权百分位闭合,TRUE,max |score - Σw·pct| < 1e-8
+排名连续（rank_seq 覆盖 1..N）,TRUE,N=5898；rank 唯一值=5425（并列用 ties.method='min'，存在跳号）；rank_seq 为确定性 1..N 连续序号
+rank 与 score 一致（ties.method='min'）,TRUE,"identical(rank, rank(-score, ties.method='min'))"
+自有 38 辆可由 source == 'own' 精确筛出,TRUE,score_tbl 中 own=38；own 表=38 行；Model 与旧口径完全一致
+合并集 Model 唯一,TRUE,n=5898，重复=0
+合并集分级三档均非空,TRUE,"General=3605, Advanced=1217, Superior=1076"
+自指偏差有界（|Δpct| ≤ 50/min(n_pool)）,TRUE,max|Δpct|=0.017966pp，max|Δscore|=0.014574，理论界=0.017966pp；池内=2376，池外/自有=0 差异
+自指偏差仅影响池内车辆,TRUE,池外车辆 max|Δpct|=0；own 中受影响=0
+新旧对照表 38 行齐全且关键字段无 NA,TRUE,行数=38；NA 关键字段=0；Model 不重复=TRUE
+新旧对照分数/名次分解闭合,TRUE,score 闭合误差=3.11e-14；rank 闭合误差=0.00e+00；max|Δpct|=0.00e+00
+合并集权重和为 1 且均为正,TRUE,"hp=0.2762, torque=0.1856, maxsp=0.1177, spup=0.2104, weight=0.2100"
+旧 38 辆口径与当前 scores.csv 一致,TRUE,max|Δscore|=1.42e-14（对照 38 辆）
+方法一致性 Spearman 矩阵完整（7×7，无 NA）,TRUE,7×7 对称；最小非对角=0.591
+合并集稳健性 CI 覆盖点估计（rank & score）,TRUE,iters=2000；rank CI 覆盖=100.0%，score CI 覆盖=100.0%；grade_stability 行数=5898
+稳健性只跑可行规模的 iters（试跑→正式）,TRUE,pilot=200 次 11.5s；正式=2000 次 36.7s；note=正式 iters = 2000（= CFG 默认），合并集全量可行；试跑 200 次 11.5s，正式 36.7s。
+同级组：可用时 38 辆齐全；缺失时干净降级,TRUE,peer_group 可用，38/38 有组内排名
+SUV 校准池限制已量化（perf 池 SUV=0；有替代池敏感性）,TRUE,自有 SUV=3；perf 池 SUV/Crossover=0；SUV 池敏感性 12 行

@@ -1,0 +1,4 @@
+k,hp_cutpoints,wt_cutpoints,hp_band_n,wt_band_n,hp_min_band_share,wt_min_band_share,seed_cells,seed_cells_below_min_n,rows_in_small_cells,selected
+2,258.3,1640.2,2951/2947,2960/2938,0.4997,0.4981,73,25,158,FALSE
+3,210.9 | 324.9,1536.9 | 1769.9,1976/1963/1959,1966/1967/1965,0.3321,0.3332,139,64,324,TRUE
+4,187.6 | 258.3 | 370.1,1490.1 | 1640.2 | 1866.6,1503/1448/1483/1464,1485/1475/1463/1475,0.2455,0.2481,213,112,638,FALSE

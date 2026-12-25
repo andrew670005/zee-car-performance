@@ -1,0 +1,102 @@
+section,key,value
+data,n_merged,5898
+data,n_own,38
+data,n_external,5860
+data,n_pool_members,2376
+data,share_pool_members,0.4028
+data,n_own_suv,3
+data,pool,perf
+data,weight_basis,minmax
+data,merged_source,caller_supplied
+data,seed,20260109
+timing,score_sec,1.86
+timing,old_baseline_sec,0.16
+timing,self_inclusion_sec,0.55
+timing,old_new_sec,0.22
+timing,agreement_sec,19.42
+timing,own_table_sec,0.52
+timing,robust_pilot_sec,11.51
+timing,robust_formal_sec,36.66
+timing,robust_old_sec,0.36
+memory,score_peak_mb,1077
+memory,robust_peak_mb,2814
+memory,final_used_mb,448
+weights,old,"hp=0.1915, torque=0.2168, maxsp=0.1497, spup=0.2159, weight=0.2261"
+weights,new,"hp=0.2762, torque=0.1856, maxsp=0.1177, spup=0.2104, weight=0.2100"
+grade,old_cuts,54.408 / 78.102
+grade,new_cuts,31.138 / 57.124
+grade,old_shares,"General=13.2%, Advanced=36.8%, Superior=50.0%"
+grade,merged_shares,"General=61.1%, Advanced=20.6%, Superior=18.2%"
+grade,own_new_shares,"General=0, Advanced=6, Superior=32"
+grade,own_old_shares,"General=5, Advanced=14, Superior=19"
+self_inclusion,n_in_pool,2376
+self_inclusion,n_out_of_pool_external,3484
+self_inclusion,bound_pp,0.017966
+self_inclusion,max_abs_delta_pct,0.017966
+self_inclusion,mean_abs_delta_pct_in_pool,0.007432
+self_inclusion,p95_abs_delta_pct_in_pool,0.014512
+self_inclusion,mean_abs_delta_pct_all,0.002994
+self_inclusion,max_abs_delta_score,0.014574
+self_inclusion,max_abs_delta_rank,11
+self_inclusion,n_rank_changed,788
+self_inclusion,n_own_rank_changed,8
+old_new,spearman_score,0.9976
+old_new,kendall_score,0.9744
+old_new,mean_abs_delta_score,0.8061
+old_new,max_abs_delta_score,3.0092
+old_new,mean_abs_delta_rank_raw,474.6
+old_new,max_abs_delta_rank_raw,2069
+old_new,mean_abs_delta_rank_like4like,0.474
+old_new,max_abs_delta_rank_like4like,2
+old_new,mean_abs_delta_rank_pct,41.649
+old_new,mean_delta_rank_denominator,474.6
+old_new,max_abs_pct_diff,0e+00
+old_new,n_grade_changed,18
+old_new,n_grade_changed_score_only,0
+old_new,n_grade_changed_cut_only,18
+distribution,own_mean,74.44
+distribution,own_median,78.87
+distribution,ext_mean,33.15
+distribution,ext_median,22.93
+distribution,old38_mean,74.15
+distribution,old38_median,78.57
+distribution,mean_diff_own_vs_ext,41.29
+distribution,median_diff_own_vs_ext,55.95
+distribution,auc_own_vs_ext,0.9190
+distribution,cliffs_delta_own_vs_ext,0.8380
+distribution,mean_diff_own_vs_pool,24.17
+distribution,median_diff_own_vs_pool,28.49
+distribution,wilcox_p_own_vs_ext,0e+00
+distribution,ks_p_own_vs_ext,7.78e-18
+agreement,old_min_spearman,0.8160
+agreement,old_mean_spearman,0.9314
+agreement,old_min_spearman_percentile_basis,0.5245
+agreement,merged_min_spearman,0.5913
+agreement,merged_mean_spearman,0.8458
+agreement,merged_median_spearman,0.8663
+robustness,iters,2000
+robustness,pilot_iters,200
+robustness,note,正式 iters = 2000（= CFG 默认），合并集全量可行；试跑 200 次 11.5s，正式 36.7s。
+robustness,merged_mean_grade_stability,0.9484
+robustness,merged_share_grade_flips,0.2272
+robustness,merged_median_rank_ci_width,598.0
+robustness,merged_median_rank_ci_width_pct,10.14
+robustness,merged_worst_loo_metric,weight
+robustness,own_mean_grade_stability,0.9848
+robustness,own_share_grade_flips,0.0789
+robustness,own_n_grade_flips,3
+robustness,own_median_rank_ci_width,140.5
+robustness,own_median_rank_ci_width_pct,2.38
+robustness,own_mean_abs_loo_rank_delta,105.0
+robustness,old_mean_grade_stability,0.9373
+robustness,old_share_grade_flips,0.2368
+robustness,old_n_grade_flips,9
+robustness,old_median_rank_ci_width,5.0
+robustness,old_median_rank_ci_width_pct,13.51
+robustness,old_mean_abs_loo_rank_delta,2.1
+suv,n_pool_suv,0
+suv,own_suv_main_scores,Benz GLE 450 3.0=36.11; Benz GLE 450 2.5=34.35; BMW X5 xDrive40i=34.29
+suv,own_suv_suvpool_scores,Benz GLE 450 3.0=70.52; Benz GLE 450 2.5=69.10; BMW X5 xDrive40i=69.36
+suv,n_ext_suv_crossover,1376
+peer,available,TRUE
+peer,note,已读取同级组结果：38/38 辆自有车有组内排名（组内按 rel_index 排名）。

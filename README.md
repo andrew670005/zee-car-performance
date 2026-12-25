@@ -28,10 +28,19 @@
 │   ├── 03_scoring.R       评分引擎（权重方法、PCA、TOPSIS、分级）★核心
 │   ├── 04_robustness.R    稳健性（Bootstrap / 权重扰动 / 留一指标 / 分级稳定性）
 │   ├── 05_clustering.R    多算法聚类 + k 选择 + 稳定性
-│   ├── 06_laptime.R       赛道圈速预测建模
+│   ├── 06_laptime.R       赛道圈速预测建模（v1）
 │   ├── 07_ml_grade.R      机器学习分级 + 外部标签验证
 │   ├── 08_viz.R           可视化对比框架
-│   └── 09_pipeline.R      流水线装配（run_all.R 与报告共用）
+│   ├── 09_pipeline.R      流水线装配（run_all.R 与报告共用）
+│   ├── 10_pool_sensitivity.R  基准池 × 权重基准敏感性（6 口径 + 留一车型）
+│   ├── 11_mi_brake.R      制动维度多重插补（mice + Rubin + 掩码实验）
+│   ├── 12_transfer_cluster.R  外部锚定聚类（池上聚类 + 38 辆投射）
+│   ├── 13_laptime_v2.R    圈速模型 v2（嵌套 CV + 特征工程 + stack）
+│   ├── 14_legacy_compare.R    旧版 PC1 精确复现与新旧对照
+│   ├── 15_weight_simulator.R  交互式权重模拟器（单文件 HTML）
+│   ├── 16_extended_dataset.R  扩展数据集构建与合并（38 → 5,898 辆）
+│   ├── 17_peer_groups.R   同级分组与标杆车（83 组 + 小众候选）
+│   └── 18_merged_scoring.R    合并集评分、自有车定位与稳健性
 ├── data/
 │   ├── raw/               自有原始数据（Car_performance.xlsx）
 │   ├── external/          第三方数据集（不纳入版本控制，见下）
@@ -103,10 +112,18 @@
 
 ## 已知局限
 
-- 外部基准池非随机样本（媒体测试与百科汇编），`perf` 池仅 3,537 辆，
-  p99 以上参照仅约 27–35 辆，**尾部小数位不宜过度解读**；
-- n=38 下**聚类不稳定**（无方法达到 bootstrap 平均 ARI ≥ 0.75），仅探索性使用；
-- AHP 判断矩阵为文档化的默认值，可在 `R/03_scoring.R` 的 `AHP_DEFAULT` 覆盖。
+- **完整 38 辆排名跨口径不稳健**：ρ 最低 0.48，Top10 重叠最低 40%，第一名会变；
+  可以较有底气报告的只有"perf 池下 Top3 对权重基准不变"；
+- **⚠️ SUV 校准池错配**：`perf` 校准池 SUV/Crossover = 0，自有 3 辆 SUV 的低分（34–36）
+  是口径错配；改用含 SUV 的池重算为 69–71；
+- **合并集档位不可与旧档位互比**：切点 54.4/78.1 → 31.1/57.1，
+  档位变化 **100% 来自切点而非分数**；
+- **同级分组不是性能同质簇**：83 组整体 silhouette = −0.191（仅 9/83 组 >0）；
+- 外部基准池非随机样本，`perf` 池仅 3,537 辆，p99 以上参照仅约 27–35 辆；
+- n=38 下**聚类不稳定**（无方法达到 bootstrap 平均 ARI ≥ 0.75）；
+- 制动维度缺失 15/38 且多重插补不可靠（超跑子群掩码 ρ=0.32），不纳入主口径；
+- 圈速精度有限且存在乐观偏差，必须用嵌套 CV 口径；
+- ML 外部验证存在强分布漂移（|SMD| 1.75–4.21），不参与排序。
 
 ---
 
@@ -120,3 +137,28 @@
 | `dplyr::count` | `mclust::count` | `unused arguments (...)` |
 
 新增代码请对 `margin()` / `count()` 显式加 `ggplot2::` / `dplyr::` 前缀。
+
+---
+
+## 数据读取陷阱
+
+`data/derived/*.csv` 用默认 `read_csv()` 读回后类型会变：
+`form` 变 character、外部车的 `level`/`category`（全 NA）会被猜成 logical。
+请按 `output/tables/extended_dataset_schema.csv` 的 `readr_type` 列读入：
+
+```r
+ext_col_types <- cols(
+  .default = col_character(),
+  year = col_integer(),
+  hp = col_double(), torque = col_double(), maxsp = col_double(),
+  spup = col_double(), weight = col_double(), disp_cc = col_double(),
+  form = col_factor(levels = c("all", "fr", "mr", "ff")),
+  level = col_factor(levels = c("A", "B", "C", "D", "S", "G"), ordered = TRUE),
+  category = col_factor(levels = c("Performance_Car", "Supercar"))
+)
+merged <- read_csv("data/derived/merged_cars_strict.csv",
+                   col_types = ext_col_types, na = c("", "NA"))
+```
+
+**合并数据集版本**：`merged_cars.csv`（5,909 行，含 11 条被源字段误标为 Petrol 的电动/混动车）
+与 `merged_cars_strict.csv`（5,898 行，**本项目采用**）。差异 0.19%，结论无实质变化。

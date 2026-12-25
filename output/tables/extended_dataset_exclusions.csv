@@ -1,0 +1,23 @@
+step_id,step,reason,n
+fuel,仅燃油,propulsion = Diesel,7339
+fuel,仅燃油,propulsion = Electric,1417
+fuel,仅燃油,propulsion = (缺失),946
+fuel,仅燃油,propulsion = Electric/Petrol,735
+fuel,仅燃油,propulsion = Electric/Diesel,20
+core5,5 个核心指标完整,缺失 hp 的行数,23076
+core5,5 个核心指标完整,缺失 torque 的行数,23178
+core5,5 个核心指标完整,缺失 maxsp 的行数,32280
+core5,5 个核心指标完整,缺失 spup 的行数,31621
+core5,5 个核心指标完整,缺失 weight 的行数,24541
+core5,5 个核心指标完整,至少缺 1 项的行数（去重）,35136
+year,年份下限,year < 2000,7431
+year,年份下限,year 缺失,36
+body,乘用车车身,body_style = (缺失),3121
+body,乘用车车身,body_style = Van,787
+body,乘用车车身,body_style = Truck,74
+hp,功率下限,hp < 150,3297
+strict_fuel,严格燃油复核（strict 版）,剔除误标：Mild hybrid (48V),3
+strict_fuel,严格燃油复核（strict 版）,剔除误标：PHEV,3
+strict_fuel,严格燃油复核（strict 版）,剔除误标：BEV,2
+strict_fuel,严格燃油复核（strict 版）,剔除误标：HEV,2
+strict_fuel,严格燃油复核（strict 版）,剔除误标：BEV/EREV,1

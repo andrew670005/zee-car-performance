@@ -1,0 +1,38 @@
+column,r_type,factor_levels,readr_type,description
+Model,character,,col_character(),"全局唯一主键；own 保留原 Model；external = paste(manufacturer, model, year)"
+source,character,,col_character(),数据来源：own / external（字符）
+car_id,character,,col_character(),own_01..own_38 / 外部原始 car_id
+manufacturer,character,,col_character(),品牌；外部原拼写；own 已回填并对齐外部拼写（Ktm / Mini / McLaren）
+model,character,,col_character(),外部基础车型名（含配置/年款描述）；own = 原 Model
+year,integer,,col_integer(),外部年款（2000-2027）；own 为 NA
+body_style,character,,col_character(),原始车身类型；external 为 9 类乘用车；own 为人工归类（依据见 own_metadata）
+drivetrain,character,,col_character(),AWD / RWD / FWD；external 的 4WD 已归一为 AWD；own 由 form 反推
+engine_placement,character,,col_character(),Front / Mid / Rear；external 由原始 37 列按 car_id 回填；own NA
+propulsion,character,,col_character(),external 全为 Petrol；own 为 NA（own 含混动超跑，未回填）
+disp_cc,numeric,,col_double(),排量 cc；external 来自 engine_displacement；own = disp；外部 212 条缺失
+disp,numeric,,col_double(),own 原始排量 cc；external 为 NA（自有专属列）
+cyl,numeric,,col_double(),own 气缸数；external NA
+turbo,numeric,,col_double(),own 涡轮增压器数量；external NA
+hp,numeric,,col_double(),最大功率（公制马力 PS；外部 = power_kw x 1.35962）；核心指标
+torque,numeric,,col_double(),最大扭矩 Nm；核心指标
+maxsp,numeric,,col_double(),最高车速 km/h；核心指标
+spup,numeric,,col_double(),0-100 km/h 加速时间 s；核心指标
+brake,numeric,,col_double(),own 制动规格；external NA
+bkmr,numeric,,col_double(),100-0 km/h 制动距离 m；own 原值（缺 15）；external 全 NA（制动口径不可比）
+weight,numeric,,col_double(),整备质量 kg；核心指标
+ratio,numeric,,col_double(),推重比 hp / weight，统一重算
+pwr_kw,numeric,,col_double(),最大功率 kW = hp x 0.745699872
+torque_kw,numeric,,col_double(),扭矩功率比 = torque / pwr_kw（Nm/kW）
+tran,numeric,,col_double(),own 挡位数；external NA
+fuel,numeric,,col_double(),own 综合油耗；external NA
+width,numeric,,col_double(),own 后轮轮胎宽度；external NA
+radius,numeric,,col_double(),own 最小转弯半径；external NA
+form,factor,all / fr / mr / ff,"col_factor(levels = c(""all"", ""fr"", ""mr"", ""ff""))",驱动形式 factor；levels = all/fr/mr/ff；external 由 drivetrain x engine_placement 推断（NA 4 条）
+level,ordered,A / B / C / D / S / G,"col_factor(levels = c(""A"", ""B"", ""C"", ""D"", ""S"", ""G""), ordered = TRUE)",ordered factor A<B<C<D<S<G；external 全 NA（不臆造）
+level_source,character,,col_character(),own 原值；external = external_no_label
+category,factor,Performance_Car / Supercar,"col_factor(levels = c(""Performance_Car"", ""Supercar""))",factor Performance_Car/Supercar；external 全 NA
+pool_all,logical,,col_logical(),外部基准池标记（原值）；own NA
+pool_perf,logical,,col_logical(),外部 perf 池标记（原值；hp>=250 & 5 类车身）；own NA
+pool_era,logical,,col_logical(),外部 era 池标记（原值）；own NA
+model_line,character,,col_character(),车系：external = manufacturer + model；own = 原 Model（已含品牌）
+is_latest_year,logical,,col_logical(),该行是否为其 model_line 的最新年款；own 恒 TRUE；筛 latest 版本用

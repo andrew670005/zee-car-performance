@@ -1,0 +1,34 @@
+file,n_rows,n_cols,description
+data/derived/extended_cars.csv,5871,37,当前主表（13:01 版；keep_all；本模块保持原样不重写；含 11 条源字段误标，严格分析请用 extended_cars_strict.csv）
+data/derived/merged_cars.csv,5909,37,当前主表合并表（13:01 版；38 own + 5871 external = 5909；保持原样不重写）
+data/derived/extended_cars_strict.csv,5860,37,"严格燃油版扩展集（lead 生成；本模块只读校验、不重写）：在当前主表 extended_cars.csv（5871 行）基础上剔除 extended_dataset_fuel_flags.csv 中 action='removed_in_strict' 的 11 条（8 条明确 EV/PHEV/HEV + 3 条 EQ Boost 48V 轻混）→ 5860 行（5871 - 11）；车系 4,434→4,423；品牌 102→101（Tesla 仅 1 条）；SUV 289 / Crossover 1,087 不变"
+data/derived/merged_cars_strict.csv,5898,37,"严格燃油版合并表（lead 生成；本模块只读校验、不重写）：38 own + 5860 external = 5898 行（主表 merged_cars.csv 5909 - 11）；关系 = 主表剔除 fuel_flags 的 11 条误标，own 38 全保留；SUV+Crossover 1,379 不变（自有 38 同级覆盖不受影响）"
+output/tables/extended_dataset_screening.csv,8,8,筛选逐步审计（原始→Petrol→核心完整→年份→车身→hp>=150→严格燃油复核 11 条）
+output/tables/extended_dataset_exclusions.csv,22,4,各步剔除原因分解（含严格版剔除的 11 条误标类型）
+output/tables/extended_dataset_pool_comparison.csv,2,12,extended_dataset 审计/覆盖表：pool_comparison
+output/tables/extended_dataset_sensitivity.csv,7,14,口径敏感性：不设 hp 门槛 / hp>=250 / 7 类车身 / pool_perf对照 / 严格燃油（8 条、11 条）
+output/tables/extended_dataset_versions.csv,4,26,版本对比：keep_all / latest_year / strict_keep_all / strict_latest_year
+output/tables/extended_dataset_dedupe_rules.csv,7,5,extended_dataset 审计/覆盖表：dedupe_rules
+output/tables/extended_dataset_dedupe_conflicts.csv,1036,13,extended_dataset 审计/覆盖表：dedupe_conflicts
+output/tables/extended_dataset_form_mapping.csv,9,4,extended_dataset 审计/覆盖表：form_mapping
+output/tables/extended_dataset_drivetrain_normalization.csv,5,3,extended_dataset 审计/覆盖表：drivetrain_normalization
+output/tables/extended_dataset_fuel_flags.csv,11,16,11 条源字段误标 EV/PHEV/HEV/48V 轻混清单；action=removed_in_strict（严格版剔除依据）
+output/tables/extended_dataset_missingness.csv,37,7,extended_dataset 审计/覆盖表：missingness
+output/tables/extended_dataset_schema.csv,37,5,37 列目标类型、factor 水平与 readr col_types 表达式（可直接用于 read_csv）
+output/tables/extended_dataset_summary.csv,9,28,own / external / merged × 主表 / 严格版 的规模与多样性汇总
+output/tables/extended_dataset_body_style.csv,9,7,extended_dataset 审计/覆盖表：body_style
+output/tables/extended_dataset_drivetrain.csv,4,4,extended_dataset 审计/覆盖表：drivetrain
+output/tables/extended_dataset_form.csv,5,4,extended_dataset 审计/覆盖表：form
+output/tables/extended_dataset_year.csv,28,3,extended_dataset 审计/覆盖表：year
+output/tables/extended_dataset_brands.csv,102,9,extended_dataset 审计/覆盖表：brands
+output/tables/extended_dataset_new_brands.csv,20,10,extended_dataset 审计/覆盖表：new_brands
+output/tables/extended_dataset_brand_overlap.csv,12,9,extended_dataset 审计/覆盖表：brand_overlap
+output/tables/extended_dataset_own_metadata.csv,38,10,extended_dataset 审计/覆盖表：own_metadata
+output/tables/extended_dataset_own_body_peer.csv,6,7,extended_dataset 审计/覆盖表：own_body_peer
+output/tables/extended_dataset_own_model_exact.csv,38,8,extended_dataset 审计/覆盖表：own_model_exact
+output/tables/extended_dataset_subset_recommendation.csv,4,20,extended_dataset 审计/覆盖表：subset_recommendation
+output/tables/extended_dataset_validation.csv,44,4,当前主表 44 项冒烟校验（全部通过）
+output/tables/extended_dataset_strict_crosscheck.csv,26,7,当前主表 vs 严格燃油版：逐指标差异 + lead strict 文件交叉校验（26/26 一致）
+output/tables/extended_dataset_latest_year.csv,4434,37,"当前主表 latest_year 版本扩展集（每个 manufacturer+model 最新年款；4,434 行；严格版请用 source/is_latest_year 自 strict 文件筛）"
+output/tables/extended_dataset_representative_500.csv,500,37,代表性优先抽样（From 主表 latest_year；每 body_group + 每品牌保底后随机补足；seed=20260109；非严格版；严格分析建议从 strict 文件按 is_latest_year 重新分层抽样）
+output/tables/extended_dataset_representative_1000.csv,1000,37,代表性优先抽样（From 主表 latest_year；每 body_group + 每品牌保底后随机补足；seed=20260109；非严格版；严格分析建议从 strict 文件按 is_latest_year 重新分层抽样）

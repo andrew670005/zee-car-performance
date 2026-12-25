@@ -1,0 +1,45 @@
+check_id,check,pass,detail
+T01,"keep_all 行数 = 5,871",TRUE,5871
+T02,"latest_year 行数 = 4,434",TRUE,4434
+T03,"merged(主) 行数 = 38 + 5,871 = 5,909",TRUE,5909
+T04,"merged latest 版本行数 = 38 + 4,434 = 4,472",TRUE,4472
+T05,keep_all Model 无重复且无空值,TRUE,"dup=0, na=0"
+T06,latest_year Model 无重复,TRUE,0
+T07,merged Model 全局唯一,TRUE,0
+T08,Model 构造 = manufacturer + model + year（0 冲突）,TRUE,base collision groups=0
+T09,扩展集 5 个核心指标无 NA,TRUE,"hp=0, torque=0, maxsp=0, spup=0, weight=0"
+T10,merged 5 个核心指标无 NA,TRUE,
+T11,source 仅 own / external，无 NA,TRUE,"external=5871, own=38"
+T12,source == 'own' 精确筛出 38 辆自有车,TRUE,n=38
+T13,自有 38 行原始 22 列取值与 load_our_cars() 完全一致,TRUE,不一致列：
+T14,自有 38 行保持原顺序、原 Model,TRUE,n=38
+T15,合并表新增 source / car_id 等列，列序符合 schema,TRUE,ncol=37
+T16,form factor 水平统一为 all/fr/mr/ff,TRUE,
+T17,扩展集 4 种 form 均出现,TRUE,"all=2469, fr=1532, mr=251, ff=1615"
+T18,level 为 ordered factor 且水平 A<B<C<D<S<G 一致,TRUE,
+T19,category factor 水平一致,TRUE,
+T20,扩展集 level / category 全 NA 且 level_source = external_no_label,TRUE,
+T21,扩展集 form 仅 NA 或 4 个合法水平,TRUE,
+T22,form NA 比例极低（仅 drivetrain/placement 缺失）,TRUE,form NA=4；drivetrain NA=4；engine_placement NA=0
+T23,扩展集仅 Petrol,TRUE,Petrol
+T24,扩展集 year >= 2000,TRUE,range=2000-2027
+T25,扩展集 body_style 全在 9 类乘用车白名单,TRUE,"Convertible,Coupe,Crossover,Hatchback,Roadster,Sedan,SUV,Targa,Wagon"
+T26,扩展集 hp >= 150（主口径）,TRUE,min hp=150.1
+T27,扩展集 ratio / pwr_kw / torque_kw 与公式一致（误差 < 1e-9）,TRUE,"0, 0, 0"
+T28,合并表 ratio / pwr_kw / torque_kw 一致（含自有）,TRUE,"0, 0, 0, 0, 0, 0"
+T29,扩展集自有专属列全 NA：disp/cyl/turbo/brake/tran/fuel/width/radius,TRUE,
+T30,扩展集 bkmr 全 NA（外部制动口径不可比）,TRUE,
+T31,扩展集 car_id 唯一且 100% 回填 engine_placement,TRUE,"n=5871, placement NA=0"
+T32,扩展集外部元信息列无空值：manufacturer/model/year/body_style/propulsion,TRUE,manufacturer NA=0
+T33,merged car_id 唯一（own_01..own_38 + 外部）,TRUE,0
+T34,pool 标记：外部非 NA、自有 NA,TRUE,
+T35,SUV 样本充足：keep_all >= 15 且 latest >= 15,TRUE,"keep_all=289, latest=171"
+T36,扩展集含 Crossover 且 SUV+Crossover 充足,TRUE,"Crossover=1087, SUV+Crossover=1376"
+T37,自有 12 个品牌家族全部被扩展集覆盖,TRUE,12 / 12
+T38,自有 38 辆的 peer 车身组在扩展集中均有样本（含 SUV=3 辆）,TRUE,"Coupe=872, Sedan=1739, SUV=1376, Wagon=458, Convertible=876, Hatchback=550"
+T39,自有 38 辆 body_style / drivetrain / manufacturer 全部回填且合法,TRUE,"Convertible=1, Coupe=23, Hatchback=2, Roadster=1, Sedan=5, SUV=3, Wagon=3"
+T40,latest_year 每个 model_line 恰 1 行，且为最新年款,TRUE,"n=4434, lines=4434"
+T41,keep_all 中 is_latest_year 行数 = latest_year 行数,TRUE,4434
+T42,"去重冲突样例表行数 = 多车型车系数；删除行数 = 5,871 - 4,434 = 1,437",TRUE,"conflict lines=1036 (expected 1036), removed=1437"
+T43,"合并后 own 行 is_latest_year 全 TRUE；latest 合并 = 4,472",TRUE,
+T44,扩展集行数等于审计 n_candidate；merged = own + external,TRUE,"n_candidate=5871, merged=5909"

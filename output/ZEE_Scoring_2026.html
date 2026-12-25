@@ -2857,7 +2857,7 @@ Superior 19 辆），切点由一维 k-means 确定（轮廓系数
 <h1>2. 数据与口径</h1>
 <div id="样本与旧报告一致性" class="section level2">
 <h2>2.1 样本与旧报告一致性</h2>
-<p>[12:51:44] 旧报告一致性自检：通过（Performance_Car=10/10,
+<p>[13:18:40] 旧报告一致性自检：通过（Performance_Car=10/10,
 Supercar=24/24, PCA n=20/20）</p>
 <table>
 <caption>表 1　样本构成与缺失情况</caption>
@@ -3011,7 +3011,7 @@ level 的统计（AUC、ARI）都只能作描述性参考。</p>
 </div>
 <div id="外部基准池与百分位标尺" class="section level1">
 <h1>3. 外部基准池与百分位标尺</h1>
-<p>[12:51:44] 外部库已从缓存读取：D:/赵泽弘作业/ZEE Car
+<p>[13:18:41] 外部库已从缓存读取：D:/赵泽弘作业/ZEE Car
 Performance/data/derived/external_cars.csv（66210 行 × 17 列）</p>
 <table>
 <caption>表 3　perf 池各指标可用样本量</caption>
@@ -7658,8 +7658,1824 @@ CDN，可离线双击打开）；</li>
 <p><strong>边界</strong>：权重全 0
 时不除零，保留上一次有效结果并提示；权重同比例缩放结果不变。</p>
 </div>
+<div id="扩展数据集38-辆-5898-辆" class="section level1">
+<h1>20. 扩展数据集（38 辆 → 5,898 辆）</h1>
+<table style="width:100%;">
+<caption>表 25　扩展数据集各版本规模</caption>
+<colgroup>
+<col width="21%" />
+<col width="7%" />
+<col width="15%" />
+<col width="10%" />
+<col width="6%" />
+<col width="13%" />
+<col width="11%" />
+<col width="13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">version</th>
+<th align="right">n_rows</th>
+<th align="right">n_model_lines</th>
+<th align="right">n_brands</th>
+<th align="right">n_suv</th>
+<th align="right">n_crossover</th>
+<th align="right">hp_median</th>
+<th align="right">year_median</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">keep_all</td>
+<td align="right">5871</td>
+<td align="right">4434</td>
+<td align="right">102</td>
+<td align="right">289</td>
+<td align="right">1087</td>
+<td align="right">255</td>
+<td align="right">2010</td>
+</tr>
+<tr class="even">
+<td align="left">latest_year</td>
+<td align="right">4434</td>
+<td align="right">4434</td>
+<td align="right">102</td>
+<td align="right">171</td>
+<td align="right">891</td>
+<td align="right">262</td>
+<td align="right">2011</td>
+</tr>
+<tr class="odd">
+<td align="left">strict_keep_all</td>
+<td align="right">5860</td>
+<td align="right">4423</td>
+<td align="right">101</td>
+<td align="right">289</td>
+<td align="right">1087</td>
+<td align="right">255</td>
+<td align="right">2010</td>
+</tr>
+<tr class="even">
+<td align="left">strict_latest_year</td>
+<td align="right">4423</td>
+<td align="right">4423</td>
+<td align="right">101</td>
+<td align="right">171</td>
+<td align="right">891</td>
+<td align="right">262</td>
+<td align="right">2011</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<caption>表 26　扩展集构成</caption>
+<colgroup>
+<col width="24%" />
+<col width="6%" />
+<col width="7%" />
+<col width="15%" />
+<col width="12%" />
+<col width="12%" />
+<col width="5%" />
+<col width="10%" />
+<col width="5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">dataset</th>
+<th align="right">n_rows</th>
+<th align="right">n_brands</th>
+<th align="right">n_brand_families</th>
+<th align="right">n_model_lines</th>
+<th align="right">n_body_styles</th>
+<th align="right">n_suv</th>
+<th align="right">n_crossover</th>
+<th align="right">n_own</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">own_38</td>
+<td align="right">38</td>
+<td align="right">12</td>
+<td align="right">12</td>
+<td align="right">38</td>
+<td align="right">7</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td align="right">38</td>
+</tr>
+<tr class="even">
+<td align="left">external_keep_all</td>
+<td align="right">5871</td>
+<td align="right">102</td>
+<td align="right">100</td>
+<td align="right">4434</td>
+<td align="right">9</td>
+<td align="right">289</td>
+<td align="right">1087</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">external_latest_year</td>
+<td align="right">4434</td>
+<td align="right">102</td>
+<td align="right">100</td>
+<td align="right">4434</td>
+<td align="right">9</td>
+<td align="right">171</td>
+<td align="right">891</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">merged_keep_all</td>
+<td align="right">5909</td>
+<td align="right">102</td>
+<td align="right">100</td>
+<td align="right">4469</td>
+<td align="right">9</td>
+<td align="right">292</td>
+<td align="right">1087</td>
+<td align="right">38</td>
+</tr>
+<tr class="odd">
+<td align="left">merged_latest_year</td>
+<td align="right">4472</td>
+<td align="right">102</td>
+<td align="right">100</td>
+<td align="right">4469</td>
+<td align="right">9</td>
+<td align="right">174</td>
+<td align="right">891</td>
+<td align="right">38</td>
+</tr>
+<tr class="even">
+<td align="left">external_strict_keep_all</td>
+<td align="right">5860</td>
+<td align="right">101</td>
+<td align="right">99</td>
+<td align="right">4423</td>
+<td align="right">9</td>
+<td align="right">289</td>
+<td align="right">1087</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">external_strict_latest_year</td>
+<td align="right">4423</td>
+<td align="right">101</td>
+<td align="right">99</td>
+<td align="right">4423</td>
+<td align="right">9</td>
+<td align="right">171</td>
+<td align="right">891</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">merged_strict_keep_all</td>
+<td align="right">5898</td>
+<td align="right">101</td>
+<td align="right">99</td>
+<td align="right">4458</td>
+<td align="right">9</td>
+<td align="right">292</td>
+<td align="right">1087</td>
+<td align="right">38</td>
+</tr>
+<tr class="odd">
+<td align="left">merged_strict_latest_year</td>
+<td align="right">4461</td>
+<td align="right">101</td>
+<td align="right">99</td>
+<td align="right">4458</td>
+<td align="right">9</td>
+<td align="right">174</td>
+<td align="right">891</td>
+<td align="right">38</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>筛选链（主口径 <code>pool=&quot;all&quot;</code>，仅燃油）</strong>：
+66,210 → 仅 Petrol 55,753 → 5 核心指标完整 20,617 →
+<code>year&gt;=2000</code> 13,150 → 乘用车 9 类车身 9,168 →
+<code>hp&gt;=150</code> <strong>5,871</strong>。 严格版再剔除 11
+条被源字段误标为 Petrol 的电动/混动车 → <strong>5,860</strong>。</p>
+<p><strong>最终合并表</strong>：38 自有 + 5,860 外部 = <strong>5,898 行
+× 37 列</strong>（strict 版，为本报告采用）。</p>
+<p><strong>品牌覆盖</strong>：自有 12 个品牌家族 <strong>12/12
+全覆盖</strong>，新增 <strong>88 个</strong>品牌家族 （Volvo /
+Volkswagen / Hyundai / Chevrolet / Kia / Ford / Nissan / Subaru / Toyota
+等）； 代表新车系：Corvette ZR1、Camaro ZL1、Mustang Shelby
+GT500、GT-R、WRX STI、 GR Supra、Stinger、Giulia
+Quadrifoglio、Challenger SRT Demon、Grand Cherokee Trackhawk。</p>
+<p><strong>SUV 覆盖</strong>：扩展集含 SUV 289 / Crossover 1,087
+辆，<strong>自有 3 辆 SUV 有充足同级样本</strong>。</p>
+<p><strong>两个数据处理要点</strong>： 1. <code>form</code> 可区分
+fr/mr——外部标准化表（17 列）没有发动机布局， 但<strong>原始 37 列有
+<code>engine_placement</code></strong>，已按 <code>car_id</code> 回填；
+2. CSV 读回后 <code>form</code> 会变 character、外部的
+<code>level</code>/<code>category</code>（全 NA）会被猜成 logical， 需按
+<code>extended_dataset_schema.csv</code> 重设 factor（该表已给出
+<code>readr_type</code> 列与可直接复制的读取代码）。</p>
+</blockquote>
+</div>
+<div id="同级分组与标杆车" class="section level1">
+<h1>21. 同级分组与标杆车</h1>
+<table style="width:100%;">
+<caption>表 27　同级分组总览</caption>
+<colgroup>
+<col width="3%" />
+<col width="4%" />
+<col width="2%" />
+<col width="4%" />
+<col width="7%" />
+<col width="8%" />
+<col width="7%" />
+<col width="8%" />
+<col width="9%" />
+<col width="7%" />
+<col width="5%" />
+<col width="6%" />
+<col width="7%" />
+<col width="7%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">n_input</th>
+<th align="right">n_grouped</th>
+<th align="right">n_own</th>
+<th align="right">n_groups</th>
+<th align="right">min_group_size</th>
+<th align="right">median_group_size</th>
+<th align="right">max_group_size</th>
+<th align="left">hp_cutpoints</th>
+<th align="left">wt_cutpoints</th>
+<th align="right">silhouette_mean</th>
+<th align="right">eta2_total</th>
+<th align="right">n_band_merges</th>
+<th align="right">n_stratum_merges</th>
+<th align="right">n_benchmark_own</th>
+<th align="right">n_niche_candidates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="right">5898</td>
+<td align="right">38</td>
+<td align="right">83</td>
+<td align="right">15</td>
+<td align="right">49</td>
+<td align="right">340</td>
+<td align="left">210.9 | 324.9</td>
+<td align="left">1536.9 | 1769.9</td>
+<td align="right">-0.191</td>
+<td align="right">0.744</td>
+<td align="right">52</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="right">320</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 28　自有 38
+辆在各自同级组内的位置（按组内百分位降序）</caption>
+<colgroup>
+<col width="16%" />
+<col width="9%" />
+<col width="10%" />
+<col width="8%" />
+<col width="6%" />
+<col width="7%" />
+<col width="41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">peer_group</th>
+<th align="right">peer_group_n</th>
+<th align="right">rel_index</th>
+<th align="right">rel_pct</th>
+<th align="right">rel_rank</th>
+<th align="left">benchmark_model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">AMG C63 S</td>
+<td align="left">PG07</td>
+<td align="right">227</td>
+<td align="right">135.20</td>
+<td align="right">99.78</td>
+<td align="right">1</td>
+<td align="left">Audi A8 4.0 TFSI L tiptronic quattro 2013</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari LaFerrari</td>
+<td align="left">PG42</td>
+<td align="right">132</td>
+<td align="right">137.34</td>
+<td align="right">99.62</td>
+<td align="right">1</td>
+<td align="left">Mercedes-Benz C63 Coupé AMG Black Series 2011</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari SF90</td>
+<td align="left">PG36</td>
+<td align="right">79</td>
+<td align="right">135.22</td>
+<td align="right">99.37</td>
+<td align="right">1</td>
+<td align="left">Nissan GT-R 3.8 Twin-Turbo AMT AWD 2007</td>
+</tr>
+<tr class="even">
+<td align="left">Aventador SVJ</td>
+<td align="left">PG35</td>
+<td align="right">25</td>
+<td align="right">124.14</td>
+<td align="right">98.00</td>
+<td align="right">1</td>
+<td align="left">Porsche 911 RS 4.0 PDK 2015</td>
+</tr>
+<tr class="odd">
+<td align="left">MINI Clubman JCW</td>
+<td align="left">PG76</td>
+<td align="right">61</td>
+<td align="right">115.52</td>
+<td align="right">97.54</td>
+<td align="right">2</td>
+<td align="left">Subaru Outback 3.6 E-5AT AWD 2012</td>
+</tr>
+<tr class="even">
+<td align="left">KTM X-BOW GT</td>
+<td align="left">PG53</td>
+<td align="right">89</td>
+<td align="right">125.78</td>
+<td align="right">97.19</td>
+<td align="right">3</td>
+<td align="left">Porsche Boxster S 3.2 MT 50 Years of the 550 2002</td>
+</tr>
+<tr class="odd">
+<td align="left">A45 AMG</td>
+<td align="left">PG65</td>
+<td align="right">17</td>
+<td align="right">106.72</td>
+<td align="right">97.06</td>
+<td align="right">1</td>
+<td align="left">Audi RS 3 Sportback 2015</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 812</td>
+<td align="left">PG42</td>
+<td align="right">132</td>
+<td align="right">123.21</td>
+<td align="right">96.59</td>
+<td align="right">5</td>
+<td align="left">Mercedes-Benz C63 Coupé AMG Black Series 2011</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M5</td>
+<td align="left">PG07</td>
+<td align="right">227</td>
+<td align="right">124.41</td>
+<td align="right">96.26</td>
+<td align="right">9</td>
+<td align="left">Audi A8 4.0 TFSI L tiptronic quattro 2013</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 296 GTB</td>
+<td align="left">PG41</td>
+<td align="right">120</td>
+<td align="right">133.17</td>
+<td align="right">95.42</td>
+<td align="right">6</td>
+<td align="left">BMW M4 3.0 DCT Drivelogic 2013</td>
+</tr>
+<tr class="odd">
+<td align="left">Lamborgini Revuelto</td>
+<td align="left">PG37</td>
+<td align="right">79</td>
+<td align="right">135.24</td>
+<td align="right">94.30</td>
+<td align="right">5</td>
+<td align="left">Dodge Charger Coupe 2026</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS3</td>
+<td align="left">PG06</td>
+<td align="right">42</td>
+<td align="right">111.22</td>
+<td align="right">94.05</td>
+<td align="right">3</td>
+<td align="left">Audi S4 2016</td>
+</tr>
+<tr class="odd">
+<td align="left">AMG GT BS</td>
+<td align="left">PG42</td>
+<td align="right">132</td>
+<td align="right">120.29</td>
+<td align="right">93.56</td>
+<td align="right">9</td>
+<td align="left">Mercedes-Benz C63 Coupé AMG Black Series 2011</td>
+</tr>
+<tr class="even">
+<td align="left">Civic Type R</td>
+<td align="left">PG71</td>
+<td align="right">69</td>
+<td align="right">114.32</td>
+<td align="right">93.48</td>
+<td align="right">5</td>
+<td align="left">Volkswagen Golf 2.0 TSI BlueMotion DSG 2012</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi RS6</td>
+<td align="left">PG78</td>
+<td align="right">63</td>
+<td align="right">123.03</td>
+<td align="right">92.86</td>
+<td align="right">5</td>
+<td align="left">Audi S6 4.0 TFSI S tronic quattro 2014</td>
+</tr>
+<tr class="even">
+<td align="left">C63 AMG</td>
+<td align="left">PG14</td>
+<td align="right">188</td>
+<td align="right">112.29</td>
+<td align="right">91.76</td>
+<td align="right">16</td>
+<td align="left">BMW 7 Series 750Li Steptronic 2012</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M760Li</td>
+<td align="left">PG07</td>
+<td align="right">227</td>
+<td align="right">119.41</td>
+<td align="right">89.65</td>
+<td align="right">24</td>
+<td align="left">Audi A8 4.0 TFSI L tiptronic quattro 2013</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari Roma</td>
+<td align="left">PG42</td>
+<td align="right">132</td>
+<td align="right">115.38</td>
+<td align="right">87.50</td>
+<td align="right">17</td>
+<td align="left">Mercedes-Benz C63 Coupé AMG Black Series 2011</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 488 GTB</td>
+<td align="left">PG41</td>
+<td align="right">120</td>
+<td align="right">118.60</td>
+<td align="right">82.92</td>
+<td align="right">21</td>
+<td align="left">BMW M4 3.0 DCT Drivelogic 2013</td>
+</tr>
+<tr class="even">
+<td align="left">911 Turbo S</td>
+<td align="left">PG36</td>
+<td align="right">79</td>
+<td align="right">110.71</td>
+<td align="right">80.38</td>
+<td align="right">16</td>
+<td align="left">Nissan GT-R 3.8 Twin-Turbo AMT AWD 2007</td>
+</tr>
+<tr class="odd">
+<td align="left">Huraran EVO</td>
+<td align="left">PG35</td>
+<td align="right">25</td>
+<td align="right">114.00</td>
+<td align="right">78.00</td>
+<td align="right">6</td>
+<td align="left">Porsche 911 RS 4.0 PDK 2015</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 599</td>
+<td align="left">PG42</td>
+<td align="right">132</td>
+<td align="right">107.38</td>
+<td align="right">73.11</td>
+<td align="right">36</td>
+<td align="left">Mercedes-Benz C63 Coupé AMG Black Series 2011</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi R8</td>
+<td align="left">PG36</td>
+<td align="right">79</td>
+<td align="right">106.93</td>
+<td align="right">71.52</td>
+<td align="right">23</td>
+<td align="left">Nissan GT-R 3.8 Twin-Turbo AMT AWD 2007</td>
+</tr>
+<tr class="even">
+<td align="left">Mclaren 570S</td>
+<td align="left">PG41</td>
+<td align="right">120</td>
+<td align="right">111.44</td>
+<td align="right">71.25</td>
+<td align="right">35</td>
+<td align="left">BMW M4 3.0 DCT Drivelogic 2013</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi RS4</td>
+<td align="left">PG78</td>
+<td align="right">63</td>
+<td align="right">110.56</td>
+<td align="right">70.63</td>
+<td align="right">19</td>
+<td align="left">Audi S6 4.0 TFSI S tronic quattro 2014</td>
+</tr>
+<tr class="even">
+<td align="left">Lamborgini Gallardo</td>
+<td align="left">PG35</td>
+<td align="right">25</td>
+<td align="right">107.00</td>
+<td align="right">70.00</td>
+<td align="right">8</td>
+<td align="left">Porsche 911 RS 4.0 PDK 2015</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 612</td>
+<td align="left">PG43</td>
+<td align="right">89</td>
+<td align="right">103.52</td>
+<td align="right">66.85</td>
+<td align="right">30</td>
+<td align="left">Dodge Challenger R/T 2019</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 458</td>
+<td align="left">PG41</td>
+<td align="right">120</td>
+<td align="right">109.40</td>
+<td align="right">66.25</td>
+<td align="right">41</td>
+<td align="left">BMW M4 3.0 DCT Drivelogic 2013</td>
+</tr>
+<tr class="odd">
+<td align="left">Jaguar F-Type SVR</td>
+<td align="left">PG36</td>
+<td align="right">79</td>
+<td align="right">104.32</td>
+<td align="right">63.92</td>
+<td align="right">29</td>
+<td align="left">Nissan GT-R 3.8 Twin-Turbo AMT AWD 2007</td>
+</tr>
+<tr class="even">
+<td align="left">BMW M4</td>
+<td align="left">PG37</td>
+<td align="right">79</td>
+<td align="right">102.98</td>
+<td align="right">63.92</td>
+<td align="right">29</td>
+<td align="left">Dodge Charger Coupe 2026</td>
+</tr>
+<tr class="odd">
+<td align="left">Honda NSX</td>
+<td align="left">PG36</td>
+<td align="right">79</td>
+<td align="right">103.36</td>
+<td align="right">60.13</td>
+<td align="right">32</td>
+<td align="left">Nissan GT-R 3.8 Twin-Turbo AMT AWD 2007</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari F430</td>
+<td align="left">PG41</td>
+<td align="right">120</td>
+<td align="right">99.50</td>
+<td align="right">53.75</td>
+<td align="right">56</td>
+<td align="left">BMW M4 3.0 DCT Drivelogic 2013</td>
+</tr>
+<tr class="odd">
+<td align="left">911 Carrera 4S</td>
+<td align="left">PG35</td>
+<td align="right">25</td>
+<td align="right">99.27</td>
+<td align="right">42.00</td>
+<td align="right">15</td>
+<td align="left">Porsche 911 RS 4.0 PDK 2015</td>
+</tr>
+<tr class="even">
+<td align="left">Benz GLE 450 3.0</td>
+<td align="left">PG26</td>
+<td align="right">299</td>
+<td align="right">92.95</td>
+<td align="right">38.96</td>
+<td align="right">183</td>
+<td align="left">BMW X6 50i xDrive AT 2012</td>
+</tr>
+<tr class="odd">
+<td align="left">718 Boxter S</td>
+<td align="left">PG56</td>
+<td align="right">87</td>
+<td align="right">89.72</td>
+<td align="right">35.06</td>
+<td align="right">57</td>
+<td align="left">Porsche 911 S 3.0 PDK 2018</td>
+</tr>
+<tr class="even">
+<td align="left">Benz GLE 450 2.5</td>
+<td align="left">PG26</td>
+<td align="right">299</td>
+<td align="right">91.38</td>
+<td align="right">33.28</td>
+<td align="right">200</td>
+<td align="left">BMW X6 50i xDrive AT 2012</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW X5 xDrive40i</td>
+<td align="left">PG26</td>
+<td align="right">299</td>
+<td align="right">90.95</td>
+<td align="right">30.60</td>
+<td align="right">208</td>
+<td align="left">BMW X6 50i xDrive AT 2012</td>
+</tr>
+<tr class="even">
+<td align="left">Lotus Evora GT410</td>
+<td align="left">PG41</td>
+<td align="right">120</td>
+<td align="right">88.95</td>
+<td align="right">30.42</td>
+<td align="right">84</td>
+<td align="left">BMW M4 3.0 DCT Drivelogic 2013</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>切点（数据驱动，等频三分位）</strong>：功率 <strong>210.9 /
+324.9 hp</strong>；重量 <strong>1536.9 / 1769.9 kg</strong>。
+不用绝对阈值，故对样本量变化稳健。</p>
+<p><strong>分组结果</strong>：<strong>83 组</strong>，规模 15–340（中位
+49）；10 组 n&lt;20。 139 个种子单元中 65 个不足 15，经 <strong>52 次
+band 合并 + 4 次 stratum 合并</strong>后达标 （涉及 1,715 行 =
+29.1%）。车身 9→6 类（Crossover→SUV、Roadster/Targa→Convertible）。</p>
+<p><strong>标杆车</strong>：每组取标准化空间中<strong>到类中心欧氏距离最近</strong>的车；
+<strong>83 组标杆全部是外部车</strong>（自有车成为标杆 = 0 组，strict
+之后）。</p>
+<p><strong>相对标杆指数</strong>（与主评分<strong>不是同一口径</strong>）：
+<code>rel_index = 100 × Π dir_i^(1/5)</code>，其中 <code>dir_i</code>
+为方向统一后的指标与标杆之比 （spup、weight 取倒数），<strong>100 =
+与标杆持平，越大越好</strong>。</p>
+<p><strong>⚠️ 诚实限定：这只是”同类参照系”，不是”性能同质簇”</strong>：
+- 整体 silhouette = <strong>−0.191</strong>，仅 <strong>9/83 组
+&gt;0</strong>；eta² = 0.744（组间整体差异大，
+但相邻带/类型组大量重叠）； - 29.1% 的行落在 band 合并的宽组里（最差的
+PG79 由 7 个种子单元合成，组内 CV 0.270）； - 品牌集中：PG77 Audi
+88.9%、PG67 BMW 88.2%、PG48 Porsche 71.4%， 标杆实际是”该品牌典型车”； -
+未考虑年份/价格/级别（自有车 year 全缺失）； - 等权
+<code>rel_index</code> 把相关的 hp/torque/maxsp 三维重复计权。</p>
+<p><strong>自有 38 辆</strong>：分布在 <strong>16
+个组</strong>；组内百分位 30.4–99.8（中位 81.65）。
+注意标杆是”最接近类中心的典型车”而非”最好车”，所以百分位高<strong>不代表绝对排名高</strong>。
+SUV 三辆都在 PG26（n=299），组内名次
+183/200/208——<strong>组内中下</strong>。</p>
+</blockquote>
+</div>
+<div id="合并数据集评分与定位" class="section level1">
+<h1>22. 合并数据集评分与定位</h1>
+<table>
+<caption>表 29　分级切点与各档占比：38 辆 vs 合并集</caption>
+<colgroup>
+<col width="11%" />
+<col width="5%" />
+<col width="10%" />
+<col width="7%" />
+<col width="7%" />
+<col width="11%" />
+<col width="13%" />
+<col width="10%" />
+<col width="11%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">population</th>
+<th align="right">n</th>
+<th align="left">method</th>
+<th align="right">cut1</th>
+<th align="right">cut2</th>
+<th align="right">sil_kmeans</th>
+<th align="right">sil_quantile</th>
+<th align="right">n_general</th>
+<th align="right">n_advanced</th>
+<th align="right">n_superior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">old_38</td>
+<td align="right">38</td>
+<td align="left">kmeans_1d</td>
+<td align="right">54.408</td>
+<td align="right">78.102</td>
+<td align="right">0.614</td>
+<td align="right">0.409</td>
+<td align="right">5</td>
+<td align="right">14</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">merged_all</td>
+<td align="right">5898</td>
+<td align="left">kmeans_1d</td>
+<td align="right">31.138</td>
+<td align="right">57.124</td>
+<td align="right">0.649</td>
+<td align="right">0.450</td>
+<td align="right">3605</td>
+<td align="right">1217</td>
+<td align="right">1076</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 30　自有 38 辆：旧口径 vs 合并集口径</caption>
+<colgroup>
+<col width="20%" />
+<col width="6%" />
+<col width="10%" />
+<col width="9%" />
+<col width="6%" />
+<col width="5%" />
+<col width="9%" />
+<col width="9%" />
+<col width="10%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">level</th>
+<th align="right">old_score</th>
+<th align="right">old_rank</th>
+<th align="right">score</th>
+<th align="right">rank</th>
+<th align="right">rank_pct</th>
+<th align="left">grade</th>
+<th align="left">old_grade</th>
+<th align="left">grade_changed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Ferrari 296 GTB</td>
+<td align="left">S</td>
+<td align="right">96.21</td>
+<td align="right">1</td>
+<td align="right">96.44</td>
+<td align="right">12</td>
+<td align="right">99.81</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 488 GTB</td>
+<td align="left">S</td>
+<td align="right">93.26</td>
+<td align="right">2</td>
+<td align="right">93.49</td>
+<td align="right">30</td>
+<td align="right">99.51</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Aventador SVJ</td>
+<td align="left">S</td>
+<td align="right">92.91</td>
+<td align="right">3</td>
+<td align="right">93.40</td>
+<td align="right">31</td>
+<td align="right">99.49</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari LaFerrari</td>
+<td align="left">S</td>
+<td align="right">90.78</td>
+<td align="right">4</td>
+<td align="right">91.36</td>
+<td align="right">44</td>
+<td align="right">99.27</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari SF90</td>
+<td align="left">S</td>
+<td align="right">90.29</td>
+<td align="right">5</td>
+<td align="right">91.00</td>
+<td align="right">49</td>
+<td align="right">99.19</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Huraran EVO</td>
+<td align="left">S</td>
+<td align="right">88.86</td>
+<td align="right">7</td>
+<td align="right">89.68</td>
+<td align="right">66</td>
+<td align="right">98.90</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari Roma</td>
+<td align="left">S</td>
+<td align="right">88.96</td>
+<td align="right">6</td>
+<td align="right">89.16</td>
+<td align="right">74</td>
+<td align="right">98.76</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 812</td>
+<td align="left">S</td>
+<td align="right">88.16</td>
+<td align="right">9</td>
+<td align="right">89.05</td>
+<td align="right">75</td>
+<td align="right">98.75</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Mclaren 570S</td>
+<td align="left">S</td>
+<td align="right">88.27</td>
+<td align="right">8</td>
+<td align="right">88.30</td>
+<td align="right">81</td>
+<td align="right">98.64</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">AMG GT BS</td>
+<td align="left">S</td>
+<td align="right">86.80</td>
+<td align="right">10</td>
+<td align="right">87.63</td>
+<td align="right">85</td>
+<td align="right">98.58</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 458</td>
+<td align="left">S</td>
+<td align="right">86.67</td>
+<td align="right">11</td>
+<td align="right">87.30</td>
+<td align="right">90</td>
+<td align="right">98.49</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Lamborgini Revuelto</td>
+<td align="left">S</td>
+<td align="right">86.26</td>
+<td align="right">12</td>
+<td align="right">87.28</td>
+<td align="right">91</td>
+<td align="right">98.47</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Lamborgini Gallardo</td>
+<td align="left">S</td>
+<td align="right">85.29</td>
+<td align="right">13</td>
+<td align="right">85.68</td>
+<td align="right">113</td>
+<td align="right">98.10</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">911 Turbo S</td>
+<td align="left">S</td>
+<td align="right">84.90</td>
+<td align="right">14</td>
+<td align="right">85.03</td>
+<td align="right">117</td>
+<td align="right">98.03</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi R8</td>
+<td align="left">S</td>
+<td align="right">81.47</td>
+<td align="right">15</td>
+<td align="right">82.49</td>
+<td align="right">166</td>
+<td align="right">97.20</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">AMG C63 S</td>
+<td align="left">B</td>
+<td align="right">80.21</td>
+<td align="right">16</td>
+<td align="right">81.69</td>
+<td align="right">185</td>
+<td align="right">96.88</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 599</td>
+<td align="left">S</td>
+<td align="right">79.71</td>
+<td align="right">18</td>
+<td align="right">80.70</td>
+<td align="right">204</td>
+<td align="right">96.56</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari F430</td>
+<td align="left">S</td>
+<td align="right">79.84</td>
+<td align="right">17</td>
+<td align="right">79.98</td>
+<td align="right">219</td>
+<td align="right">96.30</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Jaguar F-Type SVR</td>
+<td align="left">S</td>
+<td align="right">79.58</td>
+<td align="right">19</td>
+<td align="right">79.95</td>
+<td align="right">220</td>
+<td align="right">96.29</td>
+<td align="left">Superior</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Honda NSX</td>
+<td align="left">S</td>
+<td align="right">76.88</td>
+<td align="right">21</td>
+<td align="right">77.80</td>
+<td align="right">278</td>
+<td align="right">95.30</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">911 Carrera 4S</td>
+<td align="left">S</td>
+<td align="right">77.57</td>
+<td align="right">20</td>
+<td align="right">76.88</td>
+<td align="right">301</td>
+<td align="right">94.91</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">BMW M5</td>
+<td align="left">C</td>
+<td align="right">74.52</td>
+<td align="right">22</td>
+<td align="right">76.03</td>
+<td align="right">322</td>
+<td align="right">94.56</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M4</td>
+<td align="left">B</td>
+<td align="right">74.33</td>
+<td align="right">23</td>
+<td align="right">74.83</td>
+<td align="right">356</td>
+<td align="right">93.98</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS6</td>
+<td align="left">C</td>
+<td align="right">70.78</td>
+<td align="right">24</td>
+<td align="right">72.21</td>
+<td align="right">423</td>
+<td align="right">92.84</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M760Li</td>
+<td align="left">D</td>
+<td align="right">69.37</td>
+<td align="right">25</td>
+<td align="right">70.94</td>
+<td align="right">452</td>
+<td align="right">92.35</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">C63 AMG</td>
+<td align="left">B</td>
+<td align="right">69.13</td>
+<td align="right">26</td>
+<td align="right">69.59</td>
+<td align="right">477</td>
+<td align="right">91.93</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 612</td>
+<td align="left">S</td>
+<td align="right">68.73</td>
+<td align="right">28</td>
+<td align="right">69.56</td>
+<td align="right">480</td>
+<td align="right">91.88</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Lotus Evora GT410</td>
+<td align="left">S</td>
+<td align="right">68.63</td>
+<td align="right">29</td>
+<td align="right">68.38</td>
+<td align="right">537</td>
+<td align="right">90.91</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi RS3</td>
+<td align="left">B</td>
+<td align="right">69.03</td>
+<td align="right">27</td>
+<td align="right">68.13</td>
+<td align="right">548</td>
+<td align="right">90.72</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS4</td>
+<td align="left">C</td>
+<td align="right">66.00</td>
+<td align="right">31</td>
+<td align="right">66.01</td>
+<td align="right">641</td>
+<td align="right">89.15</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">A45 AMG</td>
+<td align="left">A</td>
+<td align="right">64.98</td>
+<td align="right">32</td>
+<td align="right">64.97</td>
+<td align="right">686</td>
+<td align="right">88.38</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">718 Boxter S</td>
+<td align="left">S</td>
+<td align="right">66.20</td>
+<td align="right">30</td>
+<td align="right">64.77</td>
+<td align="right">697</td>
+<td align="right">88.20</td>
+<td align="left">Superior</td>
+<td align="left">Advanced</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">KTM X-BOW GT</td>
+<td align="left">G</td>
+<td align="right">56.08</td>
+<td align="right">33</td>
+<td align="right">55.68</td>
+<td align="right">1146</td>
+<td align="right">80.58</td>
+<td align="left">Advanced</td>
+<td align="left">Advanced</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Civic Type R</td>
+<td align="left">A</td>
+<td align="right">51.13</td>
+<td align="right">34</td>
+<td align="right">48.12</td>
+<td align="right">1478</td>
+<td align="right">74.95</td>
+<td align="left">Advanced</td>
+<td align="left">General</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">MINI Clubman JCW</td>
+<td align="left">A</td>
+<td align="right">43.53</td>
+<td align="right">35</td>
+<td align="right">40.53</td>
+<td align="right">1787</td>
+<td align="right">69.71</td>
+<td align="left">Advanced</td>
+<td align="left">General</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">Benz GLE 450 3.0</td>
+<td align="left">C</td>
+<td align="right">35.15</td>
+<td align="right">36</td>
+<td align="right">36.11</td>
+<td align="right">2004</td>
+<td align="right">66.03</td>
+<td align="left">Advanced</td>
+<td align="left">General</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">Benz GLE 450 2.5</td>
+<td align="left">C</td>
+<td align="right">33.33</td>
+<td align="right">38</td>
+<td align="right">34.35</td>
+<td align="right">2103</td>
+<td align="right">64.35</td>
+<td align="left">Advanced</td>
+<td align="left">General</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">BMW X5 xDrive40i</td>
+<td align="left">C</td>
+<td align="right">33.72</td>
+<td align="right">37</td>
+<td align="right">34.29</td>
+<td align="right">2106</td>
+<td align="right">64.30</td>
+<td align="left">Advanced</td>
+<td align="left">General</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 31　SUV 校准池敏感性（自有 3 辆 SUV）</caption>
+<colgroup>
+<col width="24%" />
+<col width="35%" />
+<col width="5%" />
+<col width="8%" />
+<col width="12%" />
+<col width="4%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scenario</th>
+<th align="left">basis</th>
+<th align="right">n_pool</th>
+<th align="right">n_pool_suv</th>
+<th align="left">Model</th>
+<th align="right">score</th>
+<th align="right">pct_vs_pool</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">primary_perf_pool</td>
+<td align="left">main_score(calibrated_vs_full_perf_pool_n3537)</td>
+<td align="right">2376</td>
+<td align="right">0</td>
+<td align="left">Benz GLE 450 3.0</td>
+<td align="right">36.11</td>
+<td align="right">29.38</td>
+</tr>
+<tr class="even">
+<td align="left">primary_perf_pool</td>
+<td align="left">main_score(calibrated_vs_full_perf_pool_n3537)</td>
+<td align="right">2376</td>
+<td align="right">0</td>
+<td align="left">Benz GLE 450 2.5</td>
+<td align="right">34.35</td>
+<td align="right">25.76</td>
+</tr>
+<tr class="odd">
+<td align="left">primary_perf_pool</td>
+<td align="left">main_score(calibrated_vs_full_perf_pool_n3537)</td>
+<td align="right">2376</td>
+<td align="right">0</td>
+<td align="left">BMW X5 xDrive40i</td>
+<td align="right">34.29</td>
+<td align="right">25.72</td>
+</tr>
+<tr class="even">
+<td align="left">extended_external_all</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">5860</td>
+<td align="right">1376</td>
+<td align="left">Benz GLE 450 3.0</td>
+<td align="right">58.66</td>
+<td align="right">64.64</td>
+</tr>
+<tr class="odd">
+<td align="left">extended_external_all</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">5860</td>
+<td align="right">1376</td>
+<td align="left">Benz GLE 450 2.5</td>
+<td align="right">57.43</td>
+<td align="right">63.17</td>
+</tr>
+<tr class="even">
+<td align="left">extended_external_all</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">5860</td>
+<td align="right">1376</td>
+<td align="left">BMW X5 xDrive40i</td>
+<td align="right">57.47</td>
+<td align="right">63.21</td>
+</tr>
+<tr class="odd">
+<td align="left">extended_external_suv_crossover</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">1376</td>
+<td align="right">1376</td>
+<td align="left">Benz GLE 450 3.0</td>
+<td align="right">70.52</td>
+<td align="right">85.10</td>
+</tr>
+<tr class="even">
+<td align="left">extended_external_suv_crossover</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">1376</td>
+<td align="right">1376</td>
+<td align="left">Benz GLE 450 2.5</td>
+<td align="right">69.10</td>
+<td align="right">83.28</td>
+</tr>
+<tr class="odd">
+<td align="left">extended_external_suv_crossover</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">1376</td>
+<td align="right">1376</td>
+<td align="left">BMW X5 xDrive40i</td>
+<td align="right">69.36</td>
+<td align="right">83.58</td>
+</tr>
+<tr class="even">
+<td align="left">extended_external_non_suv</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">4484</td>
+<td align="right">0</td>
+<td align="left">Benz GLE 450 3.0</td>
+<td align="right">55.02</td>
+<td align="right">59.50</td>
+</tr>
+<tr class="odd">
+<td align="left">extended_external_non_suv</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">4484</td>
+<td align="right">0</td>
+<td align="left">Benz GLE 450 2.5</td>
+<td align="right">53.85</td>
+<td align="right">57.02</td>
+</tr>
+<tr class="even">
+<td align="left">extended_external_non_suv</td>
+<td align="left">alt_pool_recomputed</td>
+<td align="right">4484</td>
+<td align="right">0</td>
+<td align="left">BMW X5 xDrive40i</td>
+<td align="right">53.83</td>
+<td align="right">57.00</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 32　自指偏差量化（池内车包含自身 vs 剔除自身）</caption>
+<colgroup>
+<col width="20%" />
+<col width="10%" />
+<col width="5%" />
+<col width="8%" />
+<col width="10%" />
+<col width="7%" />
+<col width="7%" />
+<col width="8%" />
+<col width="11%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scope</th>
+<th align="left">metric</th>
+<th align="right">n</th>
+<th align="right">mean_abs</th>
+<th align="right">median_abs</th>
+<th align="right">p95_abs</th>
+<th align="right">p99_abs</th>
+<th align="right">max_abs</th>
+<th align="right">mean_signed</th>
+<th align="right">n_nonzero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">in_pool_external</td>
+<td align="left">pct_all</td>
+<td align="right">11880</td>
+<td align="right">0.00743</td>
+<td align="right">0.00754</td>
+<td align="right">0.01451</td>
+<td align="right">0.01681</td>
+<td align="right">0.01797</td>
+<td align="right">0.00006</td>
+<td align="right">11880</td>
+</tr>
+<tr class="even">
+<td align="left">in_pool_external</td>
+<td align="left">pct_hp</td>
+<td align="right">2376</td>
+<td align="right">0.00697</td>
+<td align="right">0.00689</td>
+<td align="right">0.01333</td>
+<td align="right">0.01395</td>
+<td align="right">0.01410</td>
+<td align="right">0.00034</td>
+<td align="right">2376</td>
+</tr>
+<tr class="odd">
+<td align="left">in_pool_external</td>
+<td align="left">pct_torque</td>
+<td align="right">2376</td>
+<td align="right">0.00707</td>
+<td align="right">0.00722</td>
+<td align="right">0.01357</td>
+<td align="right">0.01415</td>
+<td align="right">0.01437</td>
+<td align="right">-0.00029</td>
+<td align="right">2376</td>
+</tr>
+<tr class="even">
+<td align="left">in_pool_external</td>
+<td align="left">pct_maxsp</td>
+<td align="right">2376</td>
+<td align="right">0.00816</td>
+<td align="right">0.00945</td>
+<td align="right">0.01681</td>
+<td align="right">0.01776</td>
+<td align="right">0.01797</td>
+<td align="right">0.00018</td>
+<td align="right">2376</td>
+</tr>
+<tr class="odd">
+<td align="left">in_pool_external</td>
+<td align="left">pct_spup</td>
+<td align="right">2376</td>
+<td align="right">0.00767</td>
+<td align="right">0.00754</td>
+<td align="right">0.01447</td>
+<td align="right">0.01512</td>
+<td align="right">0.01531</td>
+<td align="right">-0.00058</td>
+<td align="right">2376</td>
+</tr>
+<tr class="even">
+<td align="left">in_pool_external</td>
+<td align="left">pct_weight</td>
+<td align="right">2376</td>
+<td align="right">0.00729</td>
+<td align="right">0.00726</td>
+<td align="right">0.01397</td>
+<td align="right">0.01451</td>
+<td align="right">0.01466</td>
+<td align="right">0.00064</td>
+<td align="right">2376</td>
+</tr>
+<tr class="odd">
+<td align="left">in_pool_external</td>
+<td align="left">score</td>
+<td align="right">2376</td>
+<td align="right">0.00215</td>
+<td align="right">0.00000</td>
+<td align="right">0.00948</td>
+<td align="right">0.01100</td>
+<td align="right">0.01344</td>
+<td align="right">0.00038</td>
+<td align="right">1067</td>
+</tr>
+<tr class="even">
+<td align="left">in_pool_external</td>
+<td align="left">rank</td>
+<td align="right">2376</td>
+<td align="right">0.19781</td>
+<td align="right">0.00000</td>
+<td align="right">1.00000</td>
+<td align="right">4.00000</td>
+<td align="right">11.00000</td>
+<td align="right">-0.00337</td>
+<td align="right">302</td>
+</tr>
+<tr class="odd">
+<td align="left">out_of_pool_external</td>
+<td align="left">pct_all</td>
+<td align="right">17420</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">out_of_pool_external</td>
+<td align="left">pct_hp</td>
+<td align="right">3484</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">out_of_pool_external</td>
+<td align="left">pct_torque</td>
+<td align="right">3484</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">out_of_pool_external</td>
+<td align="left">pct_maxsp</td>
+<td align="right">3484</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">out_of_pool_external</td>
+<td align="left">pct_spup</td>
+<td align="right">3484</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">out_of_pool_external</td>
+<td align="left">pct_weight</td>
+<td align="right">3484</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">out_of_pool_external</td>
+<td align="left">score</td>
+<td align="right">3484</td>
+<td align="right">0.00190</td>
+<td align="right">0.00000</td>
+<td align="right">0.00878</td>
+<td align="right">0.01151</td>
+<td align="right">0.01290</td>
+<td align="right">-0.00034</td>
+<td align="right">1275</td>
+</tr>
+<tr class="even">
+<td align="left">out_of_pool_external</td>
+<td align="left">rank</td>
+<td align="right">3484</td>
+<td align="right">0.20436</td>
+<td align="right">0.00000</td>
+<td align="right">1.00000</td>
+<td align="right">3.00000</td>
+<td align="right">9.00000</td>
+<td align="right">0.00402</td>
+<td align="right">485</td>
+</tr>
+<tr class="odd">
+<td align="left">own</td>
+<td align="left">pct_all</td>
+<td align="right">190</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">own</td>
+<td align="left">pct_hp</td>
+<td align="right">38</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">own</td>
+<td align="left">pct_torque</td>
+<td align="right">38</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">own</td>
+<td align="left">pct_maxsp</td>
+<td align="right">38</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">own</td>
+<td align="left">pct_spup</td>
+<td align="right">38</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">own</td>
+<td align="left">pct_weight</td>
+<td align="right">38</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">own</td>
+<td align="left">score</td>
+<td align="right">38</td>
+<td align="right">0.01215</td>
+<td align="right">0.01338</td>
+<td align="right">0.01433</td>
+<td align="right">0.01453</td>
+<td align="right">0.01457</td>
+<td align="right">0.01215</td>
+<td align="right">34</td>
+</tr>
+<tr class="even">
+<td align="left">own</td>
+<td align="left">rank</td>
+<td align="right">38</td>
+<td align="right">0.02632</td>
+<td align="right">0.00000</td>
+<td align="right">0.00000</td>
+<td align="right">0.63000</td>
+<td align="right">1.00000</td>
+<td align="right">0.02632</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">all_merged</td>
+<td align="left">pct_all</td>
+<td align="right">29490</td>
+<td align="right">0.00299</td>
+<td align="right">0.00000</td>
+<td align="right">0.01324</td>
+<td align="right">0.01563</td>
+<td align="right">0.01797</td>
+<td align="right">0.00002</td>
+<td align="right">11880</td>
+</tr>
+<tr class="even">
+<td align="left">all_merged</td>
+<td align="left">pct_hp</td>
+<td align="right">5898</td>
+<td align="right">0.00281</td>
+<td align="right">0.00000</td>
+<td align="right">0.01225</td>
+<td align="right">0.01364</td>
+<td align="right">0.01410</td>
+<td align="right">0.00014</td>
+<td align="right">2376</td>
+</tr>
+<tr class="odd">
+<td align="left">all_merged</td>
+<td align="left">pct_torque</td>
+<td align="right">5898</td>
+<td align="right">0.00285</td>
+<td align="right">0.00000</td>
+<td align="right">0.01247</td>
+<td align="right">0.01395</td>
+<td align="right">0.01437</td>
+<td align="right">-0.00012</td>
+<td align="right">2376</td>
+</tr>
+<tr class="even">
+<td align="left">all_merged</td>
+<td align="left">pct_maxsp</td>
+<td align="right">5898</td>
+<td align="right">0.00329</td>
+<td align="right">0.00000</td>
+<td align="right">0.01563</td>
+<td align="right">0.01742</td>
+<td align="right">0.01797</td>
+<td align="right">0.00007</td>
+<td align="right">2376</td>
+</tr>
+<tr class="odd">
+<td align="left">all_merged</td>
+<td align="left">pct_spup</td>
+<td align="right">5898</td>
+<td align="right">0.00309</td>
+<td align="right">0.00000</td>
+<td align="right">0.01346</td>
+<td align="right">0.01489</td>
+<td align="right">0.01531</td>
+<td align="right">-0.00023</td>
+<td align="right">2376</td>
+</tr>
+<tr class="even">
+<td align="left">all_merged</td>
+<td align="left">pct_weight</td>
+<td align="right">5898</td>
+<td align="right">0.00294</td>
+<td align="right">0.00000</td>
+<td align="right">0.01288</td>
+<td align="right">0.01430</td>
+<td align="right">0.01466</td>
+<td align="right">0.00026</td>
+<td align="right">2376</td>
+</tr>
+<tr class="odd">
+<td align="left">all_merged</td>
+<td align="left">score</td>
+<td align="right">5898</td>
+<td align="right">0.00207</td>
+<td align="right">0.00000</td>
+<td align="right">0.00922</td>
+<td align="right">0.01211</td>
+<td align="right">0.01457</td>
+<td align="right">0.00003</td>
+<td align="right">2376</td>
+</tr>
+<tr class="even">
+<td align="left">all_merged</td>
+<td align="left">rank</td>
+<td align="right">5898</td>
+<td align="right">0.20058</td>
+<td align="right">0.00000</td>
+<td align="right">1.00000</td>
+<td align="right">3.00000</td>
+<td align="right">11.00000</td>
+<td align="right">0.00119</td>
+<td align="right">788</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="核心结论">核心结论</h3>
+<p><strong>1) 分数与头部排序很稳</strong>：新旧分数 Spearman
+<strong>0.9976</strong>、均值仅 +0.30、最大 3.0； 前 5 名与前 10
+名<strong>集合不变</strong>；自有内部同口径名次平均只动 0.47 位、最大 2
+位。</p>
+<p><strong>2) 但”百分位/档位”结论明显改变，且这不是车变强了</strong>：
+名次分母 38 → 5,898，叠加分级切点 54.4/78.1 →
+<strong>31.1/57.1</strong>， 自有 38 辆从 5/14/19 变为
+<strong>0/6/32</strong>（18 辆升档）。
+<strong>反事实检验：新分数套旧切点 = 旧档位（0 变）；旧分数套新切点 =
+新档位（18 变） ⟹ 档位变化 100% 来自切点，不是分数。</strong> 合并集
+61.1% 落入
+General，档位极不均衡——<strong>旧标签与新标签不可互比</strong>。</p>
+<p><strong>3) 合并并没有让方法更一致</strong>：6 法 Spearman 最低从
+<strong>0.816 降到 0.591</strong>、 均值 0.931 → 0.846。大样本下
+entropy/CRITIC 权重分化 （entropy 的 hp 权重
+.251→<strong>.611</strong>、CRITIC 的 weight
+.297→<strong>.371</strong>）。</p>
+<p><strong>4) ⚠️ SUV 的低分是校准池错配，不是性能弱</strong>：
+<code>perf</code> 校准池 3,537 辆中 <strong>SUV/Crossover =
+0</strong>。自有 3 辆 SUV 得分 36.11 / 34.35 / 34.29（合并集 #2,004 /
+#2,103 / #2,106）； 但若改用<strong>含 SUV 的池</strong>重算则得
+<strong>70.52 / 69.10 / 69.36</strong>。 ⟹
+<strong>不能把它们的低分解读为性能弱，也不能把其 Advanced
+档当作”升级”。</strong></p>
+<p><strong>5) 自指偏差可忽略</strong>：池内车”包含自身 vs
+剔除自身”的百分位差 最大仅 <strong>0.018 pp</strong>、分数差最大
+<strong>0.0146</strong>；池外车与自有车差值精确为 0。 但 <strong>59%
+的扩展车本就不在 <code>perf</code> 池内</strong>（纯外推），且 1/3
+扩展车是 SUV/Crossover， 使”合并集百分比”高度依赖扩展集构成。</p>
+<p><strong>6) 相对稳健性更好</strong>：自有 38 辆嵌入合并集后，名次 95%
+CI 宽度占全场 <strong>2.38%</strong>（旧 38 辆口径为
+13.51%），分级稳定度 0.985（旧 0.937），仅 3/38 跳档 （KTM、GLE 450
+2.5、X5）；但绝对名次 CI 仍达 ±141 名。</p>
+<p><strong>7) 自有 38 辆整体显著偏高</strong>：均值 74.44 vs 扩展集
+33.15 （AUC 0.919、Cliff Δ 0.838、Wilcoxon p≈0）。名次 #12–#2,106 /
+5,898， 百分位 99.8–64.3；前 1%/5%/10% 分别 5/20/29 辆（富集
+13.4×/10.6×/7.6×）。</p>
+<p><strong>建议双口径报告</strong>：旧 38
+辆分数/名次用于”固有性能排序”；
+合并集分数/百分位用于”在全市场中的位置”，但<strong>档位只作描述且必须附切点与构成说明</strong>。</p>
+</blockquote>
+</div>
 <div id="局限与后续" class="section level1">
-<h1>19. 局限与后续</h1>
+<h1>23. 局限与后续</h1>
 <ol style="list-style-type: decimal">
 <li><strong>⚠️ 完整 38
 辆排名不稳健（最重要局限）</strong>：跨基准池/权重基准，ρ 最低仅
@@ -7692,6 +9508,19 @@ CDN，可离线双击打开）；</li>
 判断矩阵为文档化的默认值，可在 <code>R/03_scoring.R</code> 的
 <code>AHP_DEFAULT</code> 覆盖；或直接用
 <code>output/interactive/weight_simulator.html</code> 自行调整。</li>
+<li><strong>⚠️ SUV 校准池错配（重要）</strong>：<code>perf</code> 校准池
+<strong>SUV/Crossover = 0</strong>，自有 3 辆 SUV
+的低分（34–36）是口径错配所致；改用含 SUV 的池重算为 69–71。详见第 22
+节。</li>
+<li><strong>合并集的档位不可与旧档位互比</strong>：切点从 54.4/78.1 变为
+31.1/57.1，档位变化 <strong>100% 来自切点而非分数</strong>；合并集 61.1%
+落入 General，档位极不均衡。</li>
+<li><strong>同级分组不是性能同质簇</strong>：83 组的整体 silhouette =
+−0.191（仅 9/83 组 &gt;0），29.1% 的行落在 band
+合并的宽组；品牌集中度高（PG77 Audi 88.9%）。详见第 21 节。</li>
+<li><strong>扩展集 59% 不在 <code>perf</code>
+校准池内</strong>（纯外推），且 1/3 为
+SUV/Crossover——“合并集百分比”高度依赖扩展集构成，不宜当作绝对市场位置。</li>
 </ol>
 <div id="运行环境" class="section level2">
 <h2>运行环境</h2>

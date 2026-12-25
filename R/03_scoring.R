@@ -423,7 +423,12 @@ compute_scores <- function(cars, pool = CFG$benchmark$primary,
   attr(out, "grade_cuts")   <- gc
   attr(out, "pca")          <- pca_res
   attr(out, "pool_info")    <- list(pool = pool, pool_n = pm$pool_n)
-  attr(out, "percentile_matrix") <- P
+  # 注意：out 已按 rank 升序排列，而 P 保持**原始 cars 行序**。
+  # 这里显式记录 P 的行序，避免下游误把 attr 与 out 的行混用（实测错位误差达 39.65）。
+  # 04_robustness.R 依赖"P 为 cars 行序"这一约定，故 attr 本身不改动；
+  # 需要按 score_tbl 行序对齐时请用 aligned_percentile_matrix()。
+  attr(out, "percentile_matrix")       <- P
+  attr(out, "percentile_matrix_order") <- cars$Model
   out
 }
 
@@ -447,7 +452,34 @@ method_agreement <- function(score_tbl) {
 }
 
 # ---------------------------------------------------------------------
-# 7. 导出
+# 8. 百分位矩阵对齐辅助（**下游务必使用**）
+# ---------------------------------------------------------------------
+# 背景（重要，2026-12-25 实测确认）：
+#   compute_scores() 的输出按 rank 升序排列，而
+#   attr(score_tbl, "percentile_matrix") 保持**原始 cars 行序**。
+#   直接把 attr 与 score_tbl 的行混用会严重错位：
+#   实测 score 最大误差 39.65，排名完全不一致。
+#   04_robustness.R 依赖"attr 为 cars 行序"这一约定，故 attr 本身保持不变，
+#   由本函数提供按 score_tbl 行序对齐的矩阵。
+aligned_percentile_matrix <- function(score_tbl) {
+  cols <- paste0("pct_", CFG$core_metrics)
+  if (all(cols %in% names(score_tbl))) {
+    # 最稳妥：直接用 score_tbl 自带的 pct_* 列（已按 Model 对齐）
+    return(score_tbl[, cols])
+  }
+  P   <- attr(score_tbl, "percentile_matrix")
+  ord <- attr(score_tbl, "percentile_matrix_order")
+  if (is.null(P))   stop("score_tbl 既无 pct_* 列，也无 percentile_matrix 属性")
+  if (is.null(ord)) stop("缺少 percentile_matrix_order 属性，无法安全对齐")
+  idx <- match(score_tbl$Model, ord)
+  if (anyNA(idx)) stop("百分位矩阵与评分表车型不匹配")
+  out <- P[idx, , drop = FALSE]
+  names(out) <- paste0("pct_", names(out))
+  out
+}
+
+# ---------------------------------------------------------------------
+# 9. 导出
 # ---------------------------------------------------------------------
 export_scores <- function(score_tbl, path = file.path(CFG$paths$tables, "scores.csv")) {
   readr::write_csv(score_tbl, path, na = "")

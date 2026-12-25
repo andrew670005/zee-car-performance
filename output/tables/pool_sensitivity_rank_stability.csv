@@ -1,0 +1,39 @@
+Model,category,level,primary_rank,primary_score,primary_grade,rank_min,rank_max,rank_range,rank_mean,rank_sd,best_spec,worst_spec,best_pool,worst_pool,mean_abs_delta_primary,max_abs_delta_primary,n_specs_shift_ge3,pool_range_minmax,pool_range_percentile,basis_range_all,basis_range_perf,basis_range_era,sensitivity_rank
+Ferrari 296 GTB,Supercar,S,1,96.21496334089024,Superior,1,8,7,3.6666666666666665,3.2041639575194445,perf_minmax,all_percentile,perf,all,2.6666666666666665,7,3,3,7,4,0,6,20
+Ferrari 488 GTB,Supercar,S,2,93.26149940952276,Superior,2,10,8,5.333333333333333,3.559026084010437,perf_minmax,all_percentile,perf,all,3.3333333333333335,8,3,4,8,4,0,6,19
+Aventador SVJ,Supercar,S,3,92.9056435448201,Superior,3,11,8,6.666666666666667,3.723797345005051,perf_minmax,all_percentile,perf,all,3.6666666666666665,8,3,6,8,2,0,6,18
+Ferrari LaFerrari,Supercar,S,4,90.77718688174461,Superior,4,15,11,10.5,4.03732584763727,perf_minmax,all_percentile,perf,all,6.5,11,5,8,6,3,5,5,11
+Ferrari SF90,Supercar,S,5,90.28834670268067,Superior,5,18,13,12,4.69041575982343,perf_minmax,all_percentile,perf,all,7,13,5,8,8,5,5,6,8
+Ferrari Roma,Supercar,S,6,88.96103202315189,Superior,6,13,7,9.666666666666666,2.7325202042558927,perf_minmax,all_percentile,perf,all,3.6666666666666665,7,3,5,5,2,2,4,21
+Huraran EVO,Supercar,S,7,88.8607648894216,Superior,5,8,3,6.666666666666667,1.0327955589886444,perf_percentile,era_percentile,perf,era,0.6666666666666666,2,0,1,3,0,2,2,33
+Mclaren 570S,Supercar,S,8,88.26924355603984,Superior,1,8,7,3.1666666666666665,2.562550812504343,all_minmax,perf_minmax,all,perf,4.833333333333333,7,5,7,2,1,4,0,25
+Ferrari 812,Supercar,S,9,88.15917031007224,Superior,9,16,7,12.833333333333334,2.6394443859772205,perf_minmax,all_percentile,perf,all,3.8333333333333335,7,4,5,5,2,2,3,22
+AMG GT BS,Supercar,S,10,86.80432508796645,Superior,10,21,11,15.333333333333334,4.131182235954578,perf_minmax,all_percentile,perf,all,5.333333333333333,11,5,6,8,5,3,6,10
+Ferrari 458,Supercar,S,11,86.66838429953188,Superior,5,11,6,6.666666666666667,2.250925735484551,all_minmax,perf_minmax,all,perf,4.333333333333333,6,5,6,1,1,5,2,26
+Lamborgini Revuelto,Supercar,S,12,86.26415292153048,Superior,12,25,13,18.166666666666668,5.269408568963567,perf_minmax,all_percentile,perf,all,6.166666666666667,13,4,8,10,5,3,9,5
+Lamborgini Gallardo,Supercar,S,13,85.29173918587799,Superior,2,13,11,5.666666666666667,3.9832984656772417,all_minmax,perf_minmax,all,perf,7.333333333333333,11,5,11,4,2,6,2,12
+911 Turbo S,Supercar,S,14,84.89924565258328,Superior,14,19,5,16.166666666666668,2.136976056643281,perf_minmax,all_percentile,perf,all,2.1666666666666665,5,3,3,5,2,0,3,29
+Audi R8,Supercar,S,15,81.46501330833775,Superior,15,20,5,17.833333333333332,2.136976056643281,perf_minmax,all_percentile,perf,all,2.8333333333333335,5,3,4,4,1,1,3,30
+AMG C63 S,Performance_Car,B,16,80.20852661009519,Superior,16,29,13,22.5,4.847679857416329,perf_minmax,all_percentile,perf,all,6.5,13,5,7,9,6,4,7,6
+Ferrari F430,Supercar,S,17,79.8449922185163,Superior,4,17,13,9.5,4.847679857416329,era_percentile,perf_minmax,era,perf,7.5,13,5,9,8,3,5,7,7
+Ferrari 599,Supercar,S,18,79.70995214684973,Superior,18,22,4,20.333333333333332,1.8618986725025255,perf_minmax,all_percentile,perf,all,2.3333333333333335,4,4,3,4,1,0,1,32
+Jaguar F-Type SVR,Supercar,S,19,79.57711478067156,Superior,19,24,5,21.666666666666668,2.250925735484551,perf_minmax,all_percentile,perf,all,2.6666666666666665,5,4,3,5,2,0,2,28
+911 Carrera 4S,Supercar,S,20,77.56932277775596,Advanced,13,20,7,16.166666666666668,2.6394443859772205,era_percentile,perf_minmax,era,perf,3.8333333333333335,7,4,5,4,1,3,5,23
+Honda NSX,Supercar,S,21,76.88109906212479,Advanced,21,27,6,23.833333333333332,2.228601953392904,perf_minmax,all_percentile,perf,all,2.8333333333333335,6,3,4,5,2,1,2,27
+BMW M5,Performance_Car,C,22,74.52008172634724,Advanced,22,33,11,28,4.147288270665544,perf_minmax,all_percentile,perf,all,6,11,5,7,7,4,4,6,9
+BMW M4,Performance_Car,B,23,74.32599678481964,Advanced,23,28,5,25.833333333333332,1.9407902170679516,perf_minmax,all_percentile,perf,all,2.8333333333333335,5,3,3,3,2,2,3,31
+Audi RS6,Performance_Car,C,24,70.78495943295952,Advanced,24,34,10,31.166666666666668,3.8166302763912916,perf_minmax,all_percentile,perf,all,7.166666666666667,10,5,9,2,1,8,4,14
+BMW M760Li,Performance_Car,D,25,69.3714860470514,Advanced,25,35,10,32.5,3.7815340802378077,perf_minmax,all_percentile,perf,all,7.5,10,5,9,2,1,8,2,15
+C63 AMG,Performance_Car,B,26,69.1293169067724,Advanced,26,33,7,30,2.6076809620810595,perf_minmax,era_percentile,perf,era,4,7,4,5,3,1,4,5,24
+Audi RS3,Performance_Car,B,27,69.02916252792633,Advanced,17,27,10,23.333333333333332,3.8297084310253524,all_percentile,perf_minmax,all,perf,3.6666666666666665,10,4,3,7,7,3,6,13
+Ferrari 612,Supercar,S,28,68.73096786675613,Advanced,28,30,2,29.166666666666668,0.983192080250175,perf_minmax,all_minmax,perf,all,1.1666666666666667,2,0,2,2,0,0,1,34
+Lotus Evora GT410,Supercar,S,29,68.63096296973079,Advanced,3,29,26,14.166666666666666,9.786044485218053,all_percentile,perf_minmax,all,perf,14.833333333333334,26,5,19,18,7,8,10,2
+718 Boxter S,Supercar,S,30,66.1965467335323,Advanced,9,30,21,19.166666666666668,8.084965470963168,all_percentile,perf_minmax,all,perf,10.833333333333334,21,5,12,14,9,7,13,4
+Audi RS4,Performance_Car,C,31,66.003504598184,Advanced,31,32,1,31.333333333333332,0.5163977794943222,all_percentile,all_minmax,all,all,0.3333333333333333,1,0,1,0,1,0,1,35
+A45 AMG,Performance_Car,A,32,64.97996029215466,Advanced,23,32,9,27.833333333333332,3.3115957885386114,all_percentile,perf_minmax,all,perf,4.166666666666667,9,4,4,4,5,5,5,17
+KTM X-BOW GT,Supercar,G,33,56.07981652203176,Advanced,1,33,32,14.333333333333334,14.62418088874268,all_percentile,perf_minmax,all,perf,18.666666666666668,32,5,30,28,2,4,18,1
+Civic Type R,Performance_Car,A,34,51.12765003408713,General,12,34,22,26.333333333333332,9.688481133111972,all_percentile,perf_minmax,all,perf,7.666666666666667,22,3,7,22,15,0,17,3
+MINI Clubman JCW,Performance_Car,A,35,43.52566453598273,General,26,35,9,32.5,3.987480407475377,all_percentile,all_minmax,all,all,2.5,9,2,0,9,9,0,6,16
+Benz GLE 450 3.0,Performance_Car,C,36,35.15354832338491,General,36,37,1,36.333333333333336,0.5163977794943222,all_minmax,all_percentile,all,all,0.3333333333333333,1,0,0,1,1,0,1,36
+BMW X5 xDrive40i,Performance_Car,C,37,33.715625947375685,General,36,37,1,36.666666666666664,0.5163977794943222,all_percentile,all_minmax,all,all,0.3333333333333333,1,0,0,1,1,0,1,37
+Benz GLE 450 2.5,Performance_Car,C,38,33.33418058861818,General,38,38,0,38,0,all_minmax,all_minmax,all,all,0,0,0,0,0,0,0,0,38

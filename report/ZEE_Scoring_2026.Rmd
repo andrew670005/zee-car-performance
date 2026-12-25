@@ -54,6 +54,11 @@ show_fig <- function(name, caption = NULL) {
     cat("<p><em>（图未生成：", name, "）</em></p>", sep = "")
 }
 
+read_tbl <- function(name) {
+  p <- file.path(CFG$paths$tables, name)
+  if (file.exists(p)) readr::read_csv(p, show_col_types = FALSE) else NULL
+}
+
 ktab <- function(x, caption, digits = 2) {
   if (is.null(x) || nrow(x) == 0) {
     cat("<p><em>（无数据）</em></p>")
@@ -387,14 +392,255 @@ for (f in c("fig02_radar.png", "fig03_parallel.png", "fig04_corr.png",
 cat("\n\n交互式输出：`output/interactive/compare.html`、`output/interactive/ranking.html`\n")
 ```
 
-# 12. 局限与后续
+# 13. 基准池 × 权重基准敏感性（**最重要的一节**）
 
-1. **外部基准池非随机样本**：来源为媒体测试与百科汇编，偏向性能车；`perf` 池仅 3,537 辆，p99 以上参照仅约 27–35 辆，**尾部小数位不宜过度解读**。
-2. **制动维度未跨库校准**：外部为 100–0 mph/英尺，与自有 100–0 km/h/米口径不可比，故 `bkmr` 只在内部比较（23 辆有值）。
-3. **level 为推断值**：仅 5 条历史记录可锚定，其余按平台推断。
-4. **聚类不稳定**：n=38 下无方法达到稳定标准，仅探索性使用。
-5. **圈速与 ML 均存在外推**：不进入综合分。
-6. **权重仍含主观成分**：AHP 判断矩阵为文档化的默认值，可在 `R/03_scoring.R` 的 `AHP_DEFAULT` 覆盖。
+```{r pool-sens, results='asis'}
+ag <- read_tbl("pool_sensitivity_agreement.csv")
+if (!is.null(ag)) {
+  vs <- ag
+  if ("comparison" %in% names(vs)) {
+    v2 <- vs %>% filter(grepl("primary", as.character(comparison), ignore.case = TRUE))
+    if (nrow(v2) > 0) vs <- v2
+  }
+  vs %>% select(any_of(c("spec_a", "spec_b", "pool_a", "basis_a", "n", "spearman", "kendall",
+                         "mean_abs_delta_rank", "max_abs_delta_rank", "n_shift_ge3",
+                         "top3_overlap", "top5_overlap", "top10_overlap", "cohen_kappa"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 15　替代口径 vs 主口径（perf × minmax）", digits = 3)
+}
+```
+
+> ### ⚠️ 核心结论：完整的 38 辆排名**并不稳健**
+>
+> - 只有 `perf × percentile`（ρ=0.941）和 `era × minmax`（ρ=0.912）与主口径 ρ>0.9，
+>   但二者仍有 **19 / 17 辆车名次变动 ≥3 位**、Top10 仅 8/10；
+> - 其余 3 个口径 ρ 仅 0.48–0.73，Top10 重叠 40%–50%，κ=0.17–0.57；
+> - **第一名会变**：主口径 / perf×percentile / era×minmax 是 Ferrari 296 GTB；
+>   `all × minmax` 是 Mclaren 570S；`all × percentile` 与 `era × percentile` 是 **KTM X-BOW GT**；
+> - **可以较有底气写的只有**：perf 池下 Top3 对权重基准不变（3/3）。
+>
+> **机制**：`all` 池（66,210 辆）把 hp/torque/maxsp/spup 全部压进 80–100 的饱和带
+> （sd 仅 3.9–5.7pp），而 weight 百分位横跨 3.8–96.8（sd 21.1）。
+> 于是 `all × minmax` 中 weight 只占 22.6% 权重，却贡献 **56.2% 的加权离散度**——
+> "池更大、步长更细"不等于"区分度更高"，反而让排名被 weight 实际主导。
+>
+> **留一车型（LOO-car）**：38 次剔除重算，自身平均 |Δ名次| 中位 **0.55**、最大 **1.14**；
+> 剔除自身后其余 37 辆平均 |Δ名次| 中位 0.54、最大 1.00，Spearman 最低 0.997。
+> **没有单辆车撬动排名——不确定性来自口径设计，不是某辆样本车。**
+
+```{r pool-sens-sens, results='asis'}
+rs <- read_tbl("pool_sensitivity_rank_stability.csv")
+if (!is.null(rs) && "rank_range" %in% names(rs)) {
+  rs %>% arrange(desc(rank_range)) %>% head(8) %>%
+    select(any_of(c("Model", "primary_rank", "rank_min", "rank_max", "rank_range",
+                    "rank_sd", "mean_abs_delta_primary", "best_spec", "worst_spec"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 16　跨 6 口径名次波动最大的 8 辆车", digits = 2)
+}
+```
+
+# 14. 外部锚定聚类
+
+```{r transfer, results='asis'}
+stt <- read_tbl("transfer_cluster_stability.csv")
+if (!is.null(stt)) {
+  stt %>% select(any_of(c("scope", "target", "method", "k", "iters", "mean_ari", "sd_ari",
+                          "min_ari", "mean_recovery", "n_cars_below_0.9"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 17　外部锚定 vs 内部聚类的稳定性对照", digits = 3)
+}
+cmp <- read_tbl("transfer_cluster_comparison.csv")
+if (!is.null(cmp)) {
+  cmp %>% select(any_of(c("anchor", "comparison", "comparison_type", "n", "ari"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 18　外部锚定簇与内部聚类 / 外部标签的 ARI", digits = 3)
+}
+```
+
+> **稳定性确实大幅提升，但"稳定性是借来的"**：
+> 池上 k=2 的 bootstrap ARI **0.970**，38 辆投影 **0.966**，
+> 远高于内部三法的 0.476 / 0.630 / 0.322。
+> 但这说明的是"**给定池的 k=2 划分，标签可重复**"，
+> **不说明 n=38 自身存在稳定簇**——池质心稳是因为 n=2637 且 2 簇边界少，
+> 而 38 辆几乎全在池的高性能尾部（mean z_hp=+1.12）。
+>
+> **解释力反而更低**：外部锚定 vs category ARI 仅 0.145、vs grade 0.328，
+> 明显不及内部 GMM（vs grade **0.731**）。它只给出粗粒度的"低/高性能"二分，
+> **不能还原 3 档 grade 或 A–G level**。
+>
+> **五准则仍不一致**（池上 `{2,2,4,6,3}`，k=2 仅 2/5 相对多数）——
+> 大 n 并未让准则一致，只是把矛盾从"5 票集中"变成"分散在 2/3/4/6"。
+>
+> **10/38 辆归属不明确**：5 辆池外边缘（KTM、Revuelto、296 GTB、SF90、LaFerrari）
+> + 5 辆归属不确定（A45 AMG、Audi RS3、Lotus、718、F430）。
+>
+> **池构成警示**：complete-case 剔除 900 辆（25.4%），且保留池中 **36.7% 的 maxsp 恰为 250 km/h**
+> （疑似限速截断），池的构成与 maxsp 口径需谨慎解读。
+
+# 15. 旧版对照：旧 PC1 到底在奖励什么
+
+```{r legacy, results='asis'}
+rep <- read_tbl("legacy_compare_reproduction.csv")
+if (!is.null(rep)) {
+  r2 <- rep
+  if ("is_old_top10" %in% names(r2)) {
+    r3 <- r2 %>% filter(as.character(is_old_top10) %in% c("TRUE", "1", "T"))
+    if (nrow(r3) > 0) r2 <- r3
+  }
+  r2 %>% select(any_of(c("Model", "old_report_rank", "old_report_value", "reproduced_pc1",
+                         "reproduced_rank", "abs_error", "rank_match", "sign_flipped"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 6))) %>%
+    ktab("表 19　旧报告 Top10 复现对照", digits = 6)
+}
+dg <- read_tbl("legacy_compare_diagnosis.csv")
+if (!is.null(dg)) {
+  dg %>% select(any_of(c("section", "metric", "value", "loading", "loading_on_raw",
+                         "implied_weight_signed_pct", "variance_contribution_pct",
+                         "eigenvalue", "cumulative_pct"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 20　旧 PC1 诊断：载荷、解释方差、隐含权重", digits = 3)
+}
+dr <- read_tbl("legacy_compare_dropped.csv")
+if (!is.null(dr)) {
+  dr %>% arrange(new_rank_global) %>%
+    select(any_of(c("new_rank_global", "Model", "category", "level", "hp", "weight",
+                    "spup", "new_score", "new_grade", "new_top10", "new_top20"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 21　旧法丢弃的 15 辆车在新方法中的排名")
+}
+```
+
+> **复现成功**：旧 Top10 的 10 个 PC1 值逐条命中，最大绝对误差 **4.6e-08**（仅来自旧表 7 位小数舍入）；
+> 旧 KMeans 精确复现（6/10/4、between_SS 55.353%、ARI 0.2297）。
+>
+> **旧 PC1 的方向错误（这是 BMW M760Li 排第 3 的真正原因）**：
+> 载荷（方向翻正后）hp +.959、torque +.873、maxsp +.749、spup_score +.707、
+> **brake_score −.124**、**weight_score −.741**。
+> 换算回原始指标：**weight +.740、bkmr +.124 ⟹ 旧 PC1 在奖励"车重"和"长刹车距离"**。
+> "6 项等权"完全不成立：隐含权重 hp 23.1% / torque 21.0% / maxsp 18.0% / spup 17.0% /
+> **weight −17.8%** / brake −3.0%。
+> PC1 解释 55.13%，而 **PC2（23.75%）才主要由 brake/weight/spup 构成**——旧报告丢掉的正是"制动/轻量化"维度。
+>
+> **覆盖率的代价**：旧法丢弃的 15 辆车（bkmr 缺失）在新方法中排名
+> **1,2,3,4,5,6,7,9,11,12,13,17,18,28,38**——**8/15 进新 Top10、13/15 进新 Top20**，
+> 其中包括**新榜首 Ferrari 296 GTB**。
+>
+> **BMW M760Li 的正确口径**：旧第 3 → 新最终分 **第 25/38**（同池 20 辆口径为第 12）。
+> 全池名次差 = 同池名次差 − "新分更高的旧不可见车数"，
+> M760Li −22 = −9 −13：**最大变化一半以上来自"扩容"，不能全算成重加权**。
+> （注：`s_topsis` 与 `s_ahp` 两列给它的排名是 33，报告正文不应写成"最终 score 3→33"。）
+>
+> **新旧相关**：20 辆口径 Spearman 0.750 / Kendall 0.568；23 辆口径 0.928 / 0.787。
+>
+> **代价（诚实说明）**：新最终 `score` **完全不含 bkmr**（15 辆缺失），制动不再受惩罚；
+> 旧法至少"算过制动"，只是方向错了。新 Top10 全部是 Supercar，
+> grade 与 category 的 ARI 0.361，可能存在"超跑平台光晕"——category 本身不是性能真值。
+
+# 16. 制动维度多重插补
+
+```{r mi, results='asis'}
+mk <- read_tbl("mi_brake_masking.csv")
+if (!is.null(mk)) {
+  m2 <- mk
+  if ("fold" %in% names(m2)) {
+    ov <- m2 %>% filter(as.character(fold) %in% c("overall", "all", "pooled", "summary"))
+    if (nrow(ov) > 0) m2 <- ov
+  }
+  m2 %>% select(any_of(c("scheme", "scope", "n_masked", "n_obs_train", "m", "RMSE", "MAE",
+                         "spearman", "coverage_90", "mean_ci_width_90"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 22　掩码实验：插补可靠性检验", digits = 3)
+}
+pl <- read_tbl("mi_brake_pooled.csv")
+if (!is.null(pl) && "s_full_fmi" %in% names(pl)) {
+  pl %>% arrange(desc(s_full_fmi)) %>% head(10) %>%
+    select(any_of(c("Model", "is_observed", "bkmr_mean", "s_full_est", "s_full_se",
+                    "s_full_ci_low", "s_full_ci_high", "s_full_fmi", "s_full_riv"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 23　插补车 FMI 最高的 10 辆（Rubin 合并）", digits = 3)
+}
+```
+
+> **结论：插补不可靠，制动维度不值得纳入主口径。**
+>
+> - 缺失 15/38（39.5%），其中 **14/15 是超跑**（超跑缺失率 58.3%，性能车仅 7.1%）；
+> - 随机 8 辆掩码 ρ=0.66、RMSE 2.23 m（≈0.8 个观测 SD）、90% 覆盖率 0.79（偏窄）；
+> - **实际缺失子群（超跑）掩码 ρ 仅 0.32 < 0.5**；全部超跑掩码 ρ=−0.31；
+> - 15 辆插补车的 **FMI 0.70–0.94**（中位 0.793）、RIV 2.21–13.55——
+>   其分数不确定性绝大部分来自插补本身；
+> - MI 后 `s_full` 与主口径 Spearman 0.940，但最大名次变动 **9 位**（911 Carrera 4S 20→11）。
+>
+> **建议**：主口径 `score` 保持不变（不含制动）；`s_full` 仅作敏感性参考列，
+> 优先报告 23 辆观测 bkmr 的 `s_full`。bkmr 与主口径 score 的 Spearman=−0.42，
+> 确有独立信息——**未来若补齐超跑观测（当前缺 14/24），值得重新评估**。
+
+# 17. 圈速模型 v2 对照
+
+```{r laptime-v2, results='asis'}
+m2 <- read_tbl("laptime_v2_comparison.csv")
+if (!is.null(m2)) {
+  m2 %>% select(any_of(c("target_label", "n", "v1_nonnested_rmse", "v1_nested_rmse",
+                         "v2_nested_rmse", "v1_nonnested_r2", "v1_nested_r2", "v2_nested_r2",
+                         "v2_nested_coverage_90",
+                         "delta_v2_vs_v1_nested_rmse", "delta_v2_vs_v1_nested_rmse_pct"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 24　v1 vs v2 圈速模型（重点看嵌套 CV 外层指标）", digits = 3)
+}
+```
+
+> **诚实结论：v2 不值得替换 v1。**
+>
+> 以相同嵌套标准比较，v2 stack 仅比 v1 复评好 **1.2% / 0.8% / 0.5% RMSE**，
+> 配对 bootstrap 的 95% CI **全部含 0**，差异不显著。
+> 相对 v1 报告的**非嵌套**值，v2 反而在 Nürburgring（+1.2%）与 Lightning（+2.6%）更差。
+>
+> **v1 报告值存在乐观偏差**（模型选择与评估共用同一 CV）：
+> 同口径嵌套复评后 RMSE 变差 +0.53 / +0.01 / +0.16 s，
+> R² 从 0.626/0.553/0.797 降为 **0.607/0.551/0.785**。
+> **报告中引用圈速精度时必须用嵌套口径。**
+>
+> **特征工程无稳健收益**：ratio 只在 Nürburgring 有用，在 Lightning 反而有害
+> （5.46 vs 5.30）；对数/交互项仅 Top Gear 约 −1%。
+> stack 相对嵌套 best-single 显著更好，但主要是**降低内层选模型噪声**，
+> 不稳定地压过最好的单模型。
+>
+> **极端值**：G55 AMG（685.5 s）实际值 vs v2 预测 510.6 s，误差 −174.9 s——
+> **模型对极端慢车基本没有预测能力**；剔除它后 Nürburgring R² 0.617→0.800。
+> **回填总体是帮忙的**（Lightning 约 −5.6% RMSE），但完全救不了 G55。
+>
+> **38 辆风险标记与 v1 完全相同**：`reliability_flag` 11 辆
+> （严格 range 外推 0 辆、未回填实测范围外推 8 辆、新颖度 9 辆）；
+> Lightning 区间覆盖率仍不足（0.858 < 名义 0.90）。
+
+# 18. 交互式权重模拟器
+
+```{r simulator, results='asis'}
+p <- file.path(CFG$paths$output, "interactive", "weight_simulator.html")
+if (file.exists(p)) {
+  cat(sprintf("**文件**：`output/interactive/weight_simulator.html`（%.1f KB，单文件、零外部依赖）\n\n",
+              file.size(p) / 1024))
+  cat("- 5 个权重滑块 + 数字框，实时归一化；5 个预设（等权/熵权/CRITIC/AHP/当前集成）；\n")
+  cat("- 原生 SVG 条形图 + 原生 JavaScript（未用 plotly，无 CDN，可离线双击打开）；\n")
+  cat("- 明细表含名次差 ▲▼；3 个 Blob 导出（权重 JSON/CSV、排名 CSV）。\n\n")
+  cat("**正确性校验**：R 端与浏览器无头执行的 JS 端对比，20 组随机权重 + 3 组已知权重，\n")
+  cat("最大绝对误差 **4.26e-14**，名次不一致 **0**；24/24 项检查通过。\n\n")
+  cat("**边界**：权重全 0 时不除零，保留上一次有效结果并提示；权重同比例缩放结果不变。\n")
+} else {
+  cat("> 权重模拟器未生成。\n")
+}
+```
+
+# 19. 局限与后续
+
+1. **⚠️ 完整 38 辆排名不稳健（最重要局限）**：跨基准池/权重基准，ρ 最低仅 0.48，Top10 重叠最低 40%，**第一名会变**。可以较有底气报告的只有"perf 池下 Top3 对权重基准不变"。详见第 13 节。
+2. **外部基准池非随机样本**：来源为媒体测试与百科汇编，偏向性能车；`perf` 池仅 3,537 辆（complete-case 后 2,637），p99 以上参照仅约 27–35 辆，**尾部小数位不宜过度解读**；`all` 池含历史车/摩托，且 36.7% 的 maxsp 恰为 250 km/h（疑似限速截断）。
+3. **制动维度未纳入主口径**：外部为 100–0 mph/英尺，自有为 100–0 km/h/米，口径不可比；且自有 bkmr 缺失 15/38（14 辆是超跑），多重插补可靠性不足（超跑子群掩码 ρ=0.32）。详见第 16 节。
+4. **聚类不稳定**：n=38 下无方法达到 bootstrap 平均 ARI ≥ 0.75；外部锚定虽把投影 ARI 提到 0.966，但那是"借来的"稳定性，且解释力反而低于内部 GMM。详见第 8、14 节。
+5. **圈速精度有限且存在乐观偏差**：必须用嵌套 CV 口径（R² 0.607/0.551/0.785）；模型对极端慢车无预测能力；11/38 辆被标记为高风险。详见第 9、17 节。
+6. **ML 外部验证存在强分布漂移**：|SMD| 1.75–4.21，38 辆车的跑车概率全部饱和，**几乎无区分度**，不参与排序。
+7. **`level` 为推断值**：仅 5 条历史记录可锚定，其余按车型级别推断，所有涉及 `level` 的统计只作描述性参考。
+8. **新 Top10 全为 Supercar**：grade 与 category 的 ARI 0.361，可能存在"超跑平台光晕"；category 本身不是性能真值。
+9. **权重仍含主观成分**：AHP 判断矩阵为文档化的默认值，可在 `R/03_scoring.R` 的 `AHP_DEFAULT` 覆盖；或直接用 `output/interactive/weight_simulator.html` 自行调整。
 
 ```{r session, results='asis'}
 cat("\n## 运行环境\n\n```\n")

@@ -1,0 +1,31 @@
+spec,pool,basis,spec_label,is_primary,rank,Model,score,grade,rank_primary,delta_rank
+all_minmax,all,minmax,all × minmax,FALSE,1,Mclaren 570S,89.77550227610108,Superior,8,-7
+all_minmax,all,minmax,all × minmax,FALSE,2,Lamborgini Gallardo,89.05249548721832,Superior,13,-11
+all_minmax,all,minmax,all × minmax,FALSE,3,KTM X-BOW GT,89.03158732162692,Superior,33,-30
+all_minmax,all,minmax,all × minmax,FALSE,4,Ferrari 296 GTB,88.59592125480636,Superior,1,3
+all_minmax,all,minmax,all × minmax,FALSE,5,Ferrari 458,88.1284921630195,Superior,11,-6
+all_percentile,all,percentile,all × percentile,FALSE,1,KTM X-BOW GT,92.61464575496467,Superior,33,-32
+all_percentile,all,percentile,all × percentile,FALSE,2,Mclaren 570S,79.9892360392158,Superior,8,-6
+all_percentile,all,percentile,all × percentile,FALSE,3,Lotus Evora GT410,79.79712971290942,Superior,29,-26
+all_percentile,all,percentile,all × percentile,FALSE,4,Lamborgini Gallardo,79.61984527844476,Superior,13,-9
+all_percentile,all,percentile,all × percentile,FALSE,5,Ferrari F430,78.35139780443875,Superior,17,-12
+perf_minmax,perf,minmax,perf × minmax,TRUE,1,Ferrari 296 GTB,96.21496334089024,Superior,1,0
+perf_minmax,perf,minmax,perf × minmax,TRUE,2,Ferrari 488 GTB,93.26149940952276,Superior,2,0
+perf_minmax,perf,minmax,perf × minmax,TRUE,3,Aventador SVJ,92.9056435448201,Superior,3,0
+perf_minmax,perf,minmax,perf × minmax,TRUE,4,Ferrari LaFerrari,90.77718688174461,Superior,4,0
+perf_minmax,perf,minmax,perf × minmax,TRUE,5,Ferrari SF90,90.28834670268067,Superior,5,0
+perf_percentile,perf,percentile,perf × percentile,FALSE,1,Ferrari 296 GTB,95.40111789987893,Superior,1,0
+perf_percentile,perf,percentile,perf × percentile,FALSE,2,Ferrari 488 GTB,92.9537384783147,Superior,2,0
+perf_percentile,perf,percentile,perf × percentile,FALSE,3,Aventador SVJ,92.0552456492503,Superior,3,0
+perf_percentile,perf,percentile,perf × percentile,FALSE,4,Mclaren 570S,90.38164591449737,Superior,8,-4
+perf_percentile,perf,percentile,perf × percentile,FALSE,5,Huraran EVO,90.20350243052232,Superior,7,-2
+era_minmax,era,minmax,era × minmax,FALSE,1,Ferrari 296 GTB,91.30587120228161,Superior,1,0
+era_minmax,era,minmax,era × minmax,FALSE,2,Mclaren 570S,90.0163747169245,Superior,8,-6
+era_minmax,era,minmax,era × minmax,FALSE,3,Ferrari 488 GTB,89.80522222198297,Superior,2,1
+era_minmax,era,minmax,era × minmax,FALSE,4,Aventador SVJ,88.83811744205317,Superior,3,1
+era_minmax,era,minmax,era × minmax,FALSE,5,Lamborgini Gallardo,88.63712930089001,Superior,13,-8
+era_percentile,era,percentile,era × percentile,FALSE,1,KTM X-BOW GT,88.41003839711223,Superior,33,-32
+era_percentile,era,percentile,era × percentile,FALSE,2,Mclaren 570S,86.58480704912452,Superior,8,-6
+era_percentile,era,percentile,era × percentile,FALSE,3,Lamborgini Gallardo,85.70903323943037,Superior,13,-10
+era_percentile,era,percentile,era × percentile,FALSE,4,Ferrari F430,83.95384472569778,Superior,17,-13
+era_percentile,era,percentile,era × percentile,FALSE,5,Ferrari 458,83.70546276046984,Superior,11,-6

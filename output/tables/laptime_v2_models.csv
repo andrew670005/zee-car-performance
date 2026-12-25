@@ -1,0 +1,16 @@
+target,target_label,family,variant,feature_set,key,weight,n_train
+nurburgring_lap_sec,Nurburgring,randomForest,RF_mtry3,base,RF_mtry3|base,0.3222,129
+nurburgring_lap_sec,Nurburgring,ranger,ranger_mtry3,log,ranger_mtry3|log,0,129
+nurburgring_lap_sec,Nurburgring,gbm,GBM_d2,ratio,GBM_d2|ratio,0.2818,129
+nurburgring_lap_sec,Nurburgring,GAM,GAM_k4,full,GAM_k4|full,0.3398,129
+nurburgring_lap_sec,Nurburgring,LM,LM,base,LM|base,0.0562,129
+top_gear_lap_sec,Top Gear,randomForest,RF_mtry2,log,RF_mtry2|log,0.5302,213
+top_gear_lap_sec,Top Gear,ranger,ranger_mtry2,log,ranger_mtry2|log,0,213
+top_gear_lap_sec,Top Gear,gbm,GBM_d2,base,GBM_d2|base,0.0789,213
+top_gear_lap_sec,Top Gear,GAM,GAM_k4,log,GAM_k4|log,0,213
+top_gear_lap_sec,Top Gear,LM,LM,full,LM|full,0.3908,213
+lightning_lap_sec,Lightning Lap,randomForest,RF_mtry2,ratio,RF_mtry2|ratio,0.0878,148
+lightning_lap_sec,Lightning Lap,ranger,ranger_mtry2,ratio,ranger_mtry2|ratio,0,148
+lightning_lap_sec,Lightning Lap,gbm,GBM_d2,base,GBM_d2|base,0,148
+lightning_lap_sec,Lightning Lap,GAM,GAM_k4,full,GAM_k4|full,0.8467,148
+lightning_lap_sec,Lightning Lap,LM,LM,base,LM|base,0.0654,148

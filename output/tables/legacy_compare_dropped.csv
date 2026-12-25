@@ -1,0 +1,16 @@
+new_rank_global,rank_among_dropped,Model,category,level,hp,torque,maxsp,spup,weight,bkmr,new_score,new_grade,new_top10,new_top20,in_old34,legacy_status
+1,1,Ferrari 296 GTB,Supercar,S,830,1055,330,2.9,1470,,96.21496334089024,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+2,2,Ferrari 488 GTB,Supercar,S,670,760,330,3,1475,,93.26149940952276,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+3,3,Aventador SVJ,Supercar,S,770,720,350,2.8,1525,,92.9056435448201,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+4,4,Ferrari LaFerrari,Supercar,S,963,1000,350,3,1650,,90.77718688174461,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+5,5,Ferrari SF90,Supercar,S,1000,900,340,2.5,1670,,90.28834670268067,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+6,6,Ferrari Roma,Supercar,S,620,760,320,3.4,1556,,88.96103202315189,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+7,7,Huraran EVO,Supercar,S,640,600,325,2.9,1450,,88.8607648894216,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+9,8,Ferrari 812,Supercar,S,800,718,340,3,1645,,88.15917031007224,Superior,TRUE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+11,9,Ferrari 458,Supercar,S,605,540,325,3,1395,,86.66838429953188,Superior,FALSE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+12,10,Lamborgini Revuelto,Supercar,S,1016,807,350,2.5,1772,,86.26415292153048,Superior,FALSE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+13,11,Lamborgini Gallardo,Supercar,S,570,540,320,3.4,1340,,85.29173918587799,Superior,FALSE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+17,12,Ferrari F430,Supercar,S,510,470,320,3.6,1350,,79.8449922185163,Superior,FALSE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+18,13,Ferrari 599,Supercar,S,620,608,330,3.7,1690,,79.70995214684973,Superior,FALSE,TRUE,TRUE,bkmr 缺失 → 旧 PCA 排除
+28,14,Ferrari 612,Supercar,S,540,588,320,4.2,1840,,68.73096786675613,Advanced,FALSE,FALSE,TRUE,bkmr 缺失 → 旧 PCA 排除
+38,15,Benz GLE 450 2.5,Performance_Car,C,367,500,250,6.25,2369,,33.33418058861818,General,FALSE,FALSE,FALSE,bkmr 缺失 → 旧 PCA 排除

@@ -11,7 +11,7 @@
 
 <meta name="author" content="Zhao Zehong" />
 
-<meta name="date" content="2026-12-24" />
+<meta name="date" content="2026-12-25" />
 
 <title>ZEE Car Performance — 车辆综合性能评分系统</title>
 
@@ -2780,7 +2780,7 @@ border-radius: 0px;
 <h3 class="subtitle">外部百分位校准 · 多方法集成权重 · 稳健性检验 ·
 多算法扩展</h3>
 <h4 class="author">Zhao Zehong</h4>
-<h4 class="date">2026-12-24</h4>
+<h4 class="date">2026-12-25</h4>
 
 </div>
 
@@ -2857,7 +2857,7 @@ Superior 19 辆），切点由一维 k-means 确定（轮廓系数
 <h1>2. 数据与口径</h1>
 <div id="样本与旧报告一致性" class="section level2">
 <h2>2.1 样本与旧报告一致性</h2>
-<p>[23:15:21] 旧报告一致性自检：通过（Performance_Car=10/10,
+<p>[12:51:44] 旧报告一致性自检：通过（Performance_Car=10/10,
 Supercar=24/24, PCA n=20/20）</p>
 <table>
 <caption>表 1　样本构成与缺失情况</caption>
@@ -3011,7 +3011,7 @@ level 的统计（AUC、ARI）都只能作描述性参考。</p>
 </div>
 <div id="外部基准池与百分位标尺" class="section level1">
 <h1>3. 外部基准池与百分位标尺</h1>
-<p>[23:15:21] 外部库已从缓存读取：D:/赵泽弘作业/ZEE Car
+<p>[12:51:44] 外部库已从缓存读取：D:/赵泽弘作业/ZEE Car
 Performance/data/derived/external_cars.csv（66210 行 × 17 列）</p>
 <table>
 <caption>表 3　perf 池各指标可用样本量</caption>
@@ -4779,23 +4779,2919 @@ xDrive40i、Benz GLE 450 3.0、Benz GLE 450 2.5</p>
 “knit_image_paths” “knit_asis”</p>
 <p>交互式输出：<code>output/interactive/compare.html</code>、<code>output/interactive/ranking.html</code></p>
 </div>
+<div id="基准池-权重基准敏感性最重要的一节" class="section level1">
+<h1>13. 基准池 × 权重基准敏感性（<strong>最重要的一节</strong>）</h1>
+<table>
+<caption>表 15　替代口径 vs 主口径（perf × minmax）</caption>
+<colgroup>
+<col width="7%" />
+<col width="9%" />
+<col width="4%" />
+<col width="4%" />
+<col width="1%" />
+<col width="5%" />
+<col width="4%" />
+<col width="12%" />
+<col width="11%" />
+<col width="7%" />
+<col width="7%" />
+<col width="7%" />
+<col width="8%" />
+<col width="7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">spec_a</th>
+<th align="left">spec_b</th>
+<th align="left">pool_a</th>
+<th align="left">basis_a</th>
+<th align="right">n</th>
+<th align="right">spearman</th>
+<th align="right">kendall</th>
+<th align="right">mean_abs_delta_rank</th>
+<th align="right">max_abs_delta_rank</th>
+<th align="right">n_shift_ge3</th>
+<th align="right">top3_overlap</th>
+<th align="right">top5_overlap</th>
+<th align="right">top10_overlap</th>
+<th align="right">cohen_kappa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">perf_minmax</td>
+<td align="left">all_minmax</td>
+<td align="left">perf</td>
+<td align="left">minmax</td>
+<td align="right">38</td>
+<td align="right">0.728</td>
+<td align="right">0.593</td>
+<td align="right">5.947</td>
+<td align="right">30</td>
+<td align="right">31</td>
+<td align="right">0.000</td>
+<td align="right">0.2</td>
+<td align="right">0.5</td>
+<td align="right">0.567</td>
+</tr>
+<tr class="even">
+<td align="left">perf_minmax</td>
+<td align="left">all_percentile</td>
+<td align="left">perf</td>
+<td align="left">minmax</td>
+<td align="right">38</td>
+<td align="right">0.480</td>
+<td align="right">0.374</td>
+<td align="right">8.842</td>
+<td align="right">32</td>
+<td align="right">32</td>
+<td align="right">0.000</td>
+<td align="right">0.0</td>
+<td align="right">0.4</td>
+<td align="right">0.169</td>
+</tr>
+<tr class="odd">
+<td align="left">perf_minmax</td>
+<td align="left">perf_percentile</td>
+<td align="left">perf</td>
+<td align="left">minmax</td>
+<td align="right">38</td>
+<td align="right">0.941</td>
+<td align="right">0.807</td>
+<td align="right">2.737</td>
+<td align="right">8</td>
+<td align="right">19</td>
+<td align="right">1.000</td>
+<td align="right">0.6</td>
+<td align="right">0.8</td>
+<td align="right">0.823</td>
+</tr>
+<tr class="even">
+<td align="left">perf_minmax</td>
+<td align="left">era_minmax</td>
+<td align="left">perf</td>
+<td align="left">minmax</td>
+<td align="right">38</td>
+<td align="right">0.912</td>
+<td align="right">0.778</td>
+<td align="right">3.211</td>
+<td align="right">14</td>
+<td align="right">17</td>
+<td align="right">0.667</td>
+<td align="right">0.6</td>
+<td align="right">0.8</td>
+<td align="right">0.782</td>
+</tr>
+<tr class="odd">
+<td align="left">perf_minmax</td>
+<td align="left">era_percentile</td>
+<td align="left">perf</td>
+<td align="left">minmax</td>
+<td align="right">38</td>
+<td align="right">0.570</td>
+<td align="right">0.445</td>
+<td align="right">8.000</td>
+<td align="right">32</td>
+<td align="right">32</td>
+<td align="right">0.000</td>
+<td align="right">0.0</td>
+<td align="right">0.5</td>
+<td align="right">0.233</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="核心结论完整的-38-辆排名并不稳健">⚠️ 核心结论：完整的 38
+辆排名<strong>并不稳健</strong></h3>
+<ul>
+<li>只有 <code>perf × percentile</code>（ρ=0.941）和
+<code>era × minmax</code>（ρ=0.912）与主口径 ρ&gt;0.9， 但二者仍有
+<strong>19 / 17 辆车名次变动 ≥3 位</strong>、Top10 仅 8/10；</li>
+<li>其余 3 个口径 ρ 仅 0.48–0.73，Top10 重叠 40%–50%，κ=0.17–0.57；</li>
+<li><strong>第一名会变</strong>：主口径 / perf×percentile / era×minmax
+是 Ferrari 296 GTB； <code>all × minmax</code> 是 Mclaren
+570S；<code>all × percentile</code> 与 <code>era × percentile</code> 是
+<strong>KTM X-BOW GT</strong>；</li>
+<li><strong>可以较有底气写的只有</strong>：perf 池下 Top3
+对权重基准不变（3/3）。</li>
+</ul>
+<p><strong>机制</strong>：<code>all</code> 池（66,210 辆）把
+hp/torque/maxsp/spup 全部压进 80–100 的饱和带 （sd 仅 3.9–5.7pp），而
+weight 百分位横跨 3.8–96.8（sd 21.1）。 于是 <code>all × minmax</code>
+中 weight 只占 22.6% 权重，却贡献 <strong>56.2% 的加权离散度</strong>——
+“池更大、步长更细”不等于”区分度更高”，反而让排名被 weight 实际主导。</p>
+<p><strong>留一车型（LOO-car）</strong>：38 次剔除重算，自身平均 |Δ名次|
+中位 <strong>0.55</strong>、最大 <strong>1.14</strong>； 剔除自身后其余
+37 辆平均 |Δ名次| 中位 0.54、最大 1.00，Spearman 最低 0.997。
+<strong>没有单辆车撬动排名——不确定性来自口径设计，不是某辆样本车。</strong></p>
+</blockquote>
+<table>
+<caption>表 16　跨 6 口径名次波动最大的 8 辆车</caption>
+<colgroup>
+<col width="16%" />
+<col width="10%" />
+<col width="7%" />
+<col width="7%" />
+<col width="8%" />
+<col width="6%" />
+<col width="18%" />
+<col width="12%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="right">primary_rank</th>
+<th align="right">rank_min</th>
+<th align="right">rank_max</th>
+<th align="right">rank_range</th>
+<th align="right">rank_sd</th>
+<th align="right">mean_abs_delta_primary</th>
+<th align="left">best_spec</th>
+<th align="left">worst_spec</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">KTM X-BOW GT</td>
+<td align="right">33</td>
+<td align="right">1</td>
+<td align="right">33</td>
+<td align="right">32</td>
+<td align="right">14.62</td>
+<td align="right">18.67</td>
+<td align="left">all_percentile</td>
+<td align="left">perf_minmax</td>
+</tr>
+<tr class="even">
+<td align="left">Lotus Evora GT410</td>
+<td align="right">29</td>
+<td align="right">3</td>
+<td align="right">29</td>
+<td align="right">26</td>
+<td align="right">9.79</td>
+<td align="right">14.83</td>
+<td align="left">all_percentile</td>
+<td align="left">perf_minmax</td>
+</tr>
+<tr class="odd">
+<td align="left">Civic Type R</td>
+<td align="right">34</td>
+<td align="right">12</td>
+<td align="right">34</td>
+<td align="right">22</td>
+<td align="right">9.69</td>
+<td align="right">7.67</td>
+<td align="left">all_percentile</td>
+<td align="left">perf_minmax</td>
+</tr>
+<tr class="even">
+<td align="left">718 Boxter S</td>
+<td align="right">30</td>
+<td align="right">9</td>
+<td align="right">30</td>
+<td align="right">21</td>
+<td align="right">8.08</td>
+<td align="right">10.83</td>
+<td align="left">all_percentile</td>
+<td align="left">perf_minmax</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari SF90</td>
+<td align="right">5</td>
+<td align="right">5</td>
+<td align="right">18</td>
+<td align="right">13</td>
+<td align="right">4.69</td>
+<td align="right">7.00</td>
+<td align="left">perf_minmax</td>
+<td align="left">all_percentile</td>
+</tr>
+<tr class="even">
+<td align="left">Lamborgini Revuelto</td>
+<td align="right">12</td>
+<td align="right">12</td>
+<td align="right">25</td>
+<td align="right">13</td>
+<td align="right">5.27</td>
+<td align="right">6.17</td>
+<td align="left">perf_minmax</td>
+<td align="left">all_percentile</td>
+</tr>
+<tr class="odd">
+<td align="left">AMG C63 S</td>
+<td align="right">16</td>
+<td align="right">16</td>
+<td align="right">29</td>
+<td align="right">13</td>
+<td align="right">4.85</td>
+<td align="right">6.50</td>
+<td align="left">perf_minmax</td>
+<td align="left">all_percentile</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari F430</td>
+<td align="right">17</td>
+<td align="right">4</td>
+<td align="right">17</td>
+<td align="right">13</td>
+<td align="right">4.85</td>
+<td align="right">7.50</td>
+<td align="left">era_percentile</td>
+<td align="left">perf_minmax</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="外部锚定聚类" class="section level1">
+<h1>14. 外部锚定聚类</h1>
+<table>
+<caption>表 17　外部锚定 vs 内部聚类的稳定性对照</caption>
+<colgroup>
+<col width="18%" />
+<col width="14%" />
+<col width="11%" />
+<col width="2%" />
+<col width="5%" />
+<col width="7%" />
+<col width="6%" />
+<col width="6%" />
+<col width="12%" />
+<col width="14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scope</th>
+<th align="left">target</th>
+<th align="left">method</th>
+<th align="right">k</th>
+<th align="right">iters</th>
+<th align="right">mean_ari</th>
+<th align="right">sd_ari</th>
+<th align="right">min_ari</th>
+<th align="right">mean_recovery</th>
+<th align="right">n_cars_below_0.9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">2</td>
+<td align="right">200</td>
+<td align="right">0.970</td>
+<td align="right">0.023</td>
+<td align="right">0.907</td>
+<td align="right">1.000</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">3</td>
+<td align="right">200</td>
+<td align="right">0.952</td>
+<td align="right">0.032</td>
+<td align="right">0.852</td>
+<td align="right">1.000</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">4</td>
+<td align="right">200</td>
+<td align="right">0.789</td>
+<td align="right">0.191</td>
+<td align="right">0.354</td>
+<td align="right">0.701</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">5</td>
+<td align="right">200</td>
+<td align="right">0.769</td>
+<td align="right">0.181</td>
+<td align="right">0.379</td>
+<td align="right">0.712</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">6</td>
+<td align="right">200</td>
+<td align="right">0.881</td>
+<td align="right">0.095</td>
+<td align="right">0.511</td>
+<td align="right">0.925</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">7</td>
+<td align="right">200</td>
+<td align="right">0.856</td>
+<td align="right">0.138</td>
+<td align="right">0.419</td>
+<td align="right">0.886</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pool_bootstrap</td>
+<td align="left">pool_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">8</td>
+<td align="right">200</td>
+<td align="right">0.823</td>
+<td align="right">0.109</td>
+<td align="right">0.563</td>
+<td align="right">0.844</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">projection_38cars</td>
+<td align="left">38car_assignment</td>
+<td align="left">kmeans</td>
+<td align="right">2</td>
+<td align="right">200</td>
+<td align="right">0.966</td>
+<td align="right">0.053</td>
+<td align="right">0.885</td>
+<td align="right">0.992</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">projection_38cars</td>
+<td align="left">38car_assignment</td>
+<td align="left">kmeans</td>
+<td align="right">3</td>
+<td align="right">200</td>
+<td align="right">0.911</td>
+<td align="right">0.084</td>
+<td align="right">0.576</td>
+<td align="right">0.967</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">internal_reference_05</td>
+<td align="left">internal_kmeans</td>
+<td align="left">kmeans</td>
+<td align="right">3</td>
+<td align="right">500</td>
+<td align="right">0.476</td>
+<td align="right">0.261</td>
+<td align="right">-0.020</td>
+<td align="right">0.377</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_reference_05</td>
+<td align="left">internal_hclust</td>
+<td align="left">hierarchical</td>
+<td align="right">3</td>
+<td align="right">500</td>
+<td align="right">0.630</td>
+<td align="right">0.257</td>
+<td align="right">-0.016</td>
+<td align="right">0.497</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">internal_reference_05</td>
+<td align="left">internal_gmm</td>
+<td align="left">gmm</td>
+<td align="right">3</td>
+<td align="right">500</td>
+<td align="right">0.322</td>
+<td align="right">0.180</td>
+<td align="right">-0.059</td>
+<td align="right">0.171</td>
+<td align="right">NA</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 18　外部锚定簇与内部聚类 / 外部标签的 ARI</caption>
+<thead>
+<tr class="header">
+<th align="left">anchor</th>
+<th align="left">comparison</th>
+<th align="left">comparison_type</th>
+<th align="right">n</th>
+<th align="right">ari</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">internal_kmeans</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.220</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">internal_hclust</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.628</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">internal_gmm</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.363</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.145</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.280</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.328</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_gmm_k2</td>
+<td align="left">internal_kmeans</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.170</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_gmm_k2</td>
+<td align="left">internal_hclust</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.151</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_gmm_k2</td>
+<td align="left">internal_gmm</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.176</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_gmm_k2</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.128</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_gmm_k2</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.160</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_gmm_k2</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.170</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">internal_kmeans</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.205</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">internal_hclust</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.459</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">internal_gmm</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.411</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.255</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.442</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.361</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_gmm_k3</td>
+<td align="left">internal_kmeans</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.239</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_gmm_k3</td>
+<td align="left">internal_hclust</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.544</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_gmm_k3</td>
+<td align="left">internal_gmm</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.171</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_gmm_k3</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.107</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_gmm_k3</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.208</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_gmm_k3</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.155</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_kmeans_k3</td>
+<td align="left">internal_hclust</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.205</td>
+</tr>
+<tr class="even">
+<td align="left">internal_kmeans_k3</td>
+<td align="left">internal_gmm</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.206</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_kmeans_k3</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.113</td>
+</tr>
+<tr class="even">
+<td align="left">internal_kmeans_k3</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.142</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_kmeans_k3</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.274</td>
+</tr>
+<tr class="even">
+<td align="left">internal_hclust_k3</td>
+<td align="left">internal_kmeans</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.205</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_hclust_k3</td>
+<td align="left">internal_gmm</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.258</td>
+</tr>
+<tr class="even">
+<td align="left">internal_hclust_k3</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.092</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_hclust_k3</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.151</td>
+</tr>
+<tr class="even">
+<td align="left">internal_hclust_k3</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.234</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_gmm_k3</td>
+<td align="left">internal_kmeans</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.206</td>
+</tr>
+<tr class="even">
+<td align="left">internal_gmm_k3</td>
+<td align="left">internal_hclust</td>
+<td align="left">internal_partition</td>
+<td align="right">38</td>
+<td align="right">0.258</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_gmm_k3</td>
+<td align="left">category</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.546</td>
+</tr>
+<tr class="even">
+<td align="left">internal_gmm_k3</td>
+<td align="left">level</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.574</td>
+</tr>
+<tr class="odd">
+<td align="left">internal_gmm_k3</td>
+<td align="left">grade</td>
+<td align="left">descriptive_label</td>
+<td align="right">38</td>
+<td align="right">0.731</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">transfer_variant</td>
+<td align="right">38</td>
+<td align="right">0.774</td>
+</tr>
+<tr class="odd">
+<td align="left">transfer_kmeans_k2</td>
+<td align="left">transfer_gmm_k2</td>
+<td align="left">transfer_variant</td>
+<td align="right">38</td>
+<td align="right">0.333</td>
+</tr>
+<tr class="even">
+<td align="left">transfer_kmeans_k3</td>
+<td align="left">transfer_gmm_k3</td>
+<td align="left">transfer_variant</td>
+<td align="right">38</td>
+<td align="right">0.268</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>稳定性确实大幅提升，但”稳定性是借来的”</strong>： 池上 k=2 的
+bootstrap ARI <strong>0.970</strong>，38 辆投影 <strong>0.966</strong>，
+远高于内部三法的 0.476 / 0.630 / 0.322。 但这说明的是”<strong>给定池的
+k=2 划分，标签可重复</strong>”， <strong>不说明 n=38
+自身存在稳定簇</strong>——池质心稳是因为 n=2637 且 2 簇边界少， 而 38
+辆几乎全在池的高性能尾部（mean z_hp=+1.12）。</p>
+<p><strong>解释力反而更低</strong>：外部锚定 vs category ARI 仅
+0.145、vs grade 0.328， 明显不及内部 GMM（vs grade
+<strong>0.731</strong>）。它只给出粗粒度的”低/高性能”二分，
+<strong>不能还原 3 档 grade 或 A–G level</strong>。</p>
+<p><strong>五准则仍不一致</strong>（池上 <code>{2,2,4,6,3}</code>，k=2
+仅 2/5 相对多数）—— 大 n 并未让准则一致，只是把矛盾从”5
+票集中”变成”分散在 2/3/4/6”。</p>
+<p><strong>10/38 辆归属不明确</strong>：5 辆池外边缘（KTM、Revuelto、296
+GTB、SF90、LaFerrari） + 5 辆归属不确定（A45 AMG、Audi
+RS3、Lotus、718、F430）。</p>
+<p><strong>池构成警示</strong>：complete-case 剔除 900
+辆（25.4%），且保留池中 <strong>36.7% 的 maxsp 恰为 250 km/h</strong>
+（疑似限速截断），池的构成与 maxsp 口径需谨慎解读。</p>
+</blockquote>
+</div>
+<div id="旧版对照旧-pc1-到底在奖励什么" class="section level1">
+<h1>15. 旧版对照：旧 PC1 到底在奖励什么</h1>
+<table>
+<caption>表 19　旧报告 Top10 复现对照</caption>
+<colgroup>
+<col width="15%" />
+<col width="13%" />
+<col width="14%" />
+<col width="12%" />
+<col width="13%" />
+<col width="8%" />
+<col width="9%" />
+<col width="11%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="right">old_report_rank</th>
+<th align="right">old_report_value</th>
+<th align="right">reproduced_pc1</th>
+<th align="right">reproduced_rank</th>
+<th align="right">abs_error</th>
+<th align="left">rank_match</th>
+<th align="left">sign_flipped</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">AMG GT BS</td>
+<td align="right">1</td>
+<td align="right">2.240933</td>
+<td align="right">2.240933</td>
+<td align="right">1</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">AMG C63 S</td>
+<td align="right">2</td>
+<td align="right">1.988062</td>
+<td align="right">1.988062</td>
+<td align="right">2</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M760Li</td>
+<td align="right">3</td>
+<td align="right">1.929845</td>
+<td align="right">1.929845</td>
+<td align="right">3</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS6</td>
+<td align="right">4</td>
+<td align="right">1.844506</td>
+<td align="right">1.844506</td>
+<td align="right">4</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">911 Turbo S</td>
+<td align="right">5</td>
+<td align="right">1.502163</td>
+<td align="right">1.502163</td>
+<td align="right">5</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">BMW M5</td>
+<td align="right">6</td>
+<td align="right">1.362719</td>
+<td align="right">1.362719</td>
+<td align="right">6</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi R8</td>
+<td align="right">7</td>
+<td align="right">1.323682</td>
+<td align="right">1.323682</td>
+<td align="right">7</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Jaguar F-Type SVR</td>
+<td align="right">8</td>
+<td align="right">0.929743</td>
+<td align="right">0.929743</td>
+<td align="right">8</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Honda NSX</td>
+<td align="right">9</td>
+<td align="right">0.803181</td>
+<td align="right">0.803181</td>
+<td align="right">9</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Mclaren 570S</td>
+<td align="right">10</td>
+<td align="right">0.735730</td>
+<td align="right">0.735730</td>
+<td align="right">10</td>
+<td align="right">0.000000</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">AMG GT BS</td>
+<td align="right">1</td>
+<td align="right">2.240933</td>
+<td align="right">2.782156</td>
+<td align="right">1</td>
+<td align="right">0.541223</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">AMG C63 S</td>
+<td align="right">2</td>
+<td align="right">1.988062</td>
+<td align="right">2.134503</td>
+<td align="right">2</td>
+<td align="right">0.146440</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M760Li</td>
+<td align="right">3</td>
+<td align="right">1.929845</td>
+<td align="right">1.233480</td>
+<td align="right">9</td>
+<td align="right">0.696366</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS6</td>
+<td align="right">4</td>
+<td align="right">1.844506</td>
+<td align="right">1.381431</td>
+<td align="right">8</td>
+<td align="right">0.463075</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">911 Turbo S</td>
+<td align="right">5</td>
+<td align="right">1.502163</td>
+<td align="right">2.019096</td>
+<td align="right">3</td>
+<td align="right">0.516934</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">BMW M5</td>
+<td align="right">6</td>
+<td align="right">1.362719</td>
+<td align="right">1.724866</td>
+<td align="right">4</td>
+<td align="right">0.362147</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi R8</td>
+<td align="right">7</td>
+<td align="right">1.323682</td>
+<td align="right">1.425753</td>
+<td align="right">5</td>
+<td align="right">0.102071</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Jaguar F-Type SVR</td>
+<td align="right">8</td>
+<td align="right">0.929743</td>
+<td align="right">1.395576</td>
+<td align="right">6</td>
+<td align="right">0.465832</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">Honda NSX</td>
+<td align="right">9</td>
+<td align="right">0.803181</td>
+<td align="right">1.212218</td>
+<td align="right">10</td>
+<td align="right">0.409037</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">Mclaren 570S</td>
+<td align="right">10</td>
+<td align="right">0.735730</td>
+<td align="right">1.387932</td>
+<td align="right">7</td>
+<td align="right">0.652202</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<caption>表 20　旧 PC1 诊断：载荷、解释方差、隐含权重</caption>
+<colgroup>
+<col width="13%" />
+<col width="19%" />
+<col width="4%" />
+<col width="5%" />
+<col width="9%" />
+<col width="16%" />
+<col width="16%" />
+<col width="6%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">section</th>
+<th align="left">metric</th>
+<th align="right">value</th>
+<th align="right">loading</th>
+<th align="right">loading_on_raw</th>
+<th align="right">implied_weight_signed_pct</th>
+<th align="right">variance_contribution_pct</th>
+<th align="right">eigenvalue</th>
+<th align="right">cumulative_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">sign_check</td>
+<td align="left">raw_hp_loading</td>
+<td align="right">0.959</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">sign_check</td>
+<td align="left">mean_power_loading_before_flip</td>
+<td align="right">0.822</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">sign_check</td>
+<td align="left">cor_with_new_s_equal</td>
+<td align="right">0.755</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">sign_check</td>
+<td align="left">flip_applied</td>
+<td align="right">0.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">sign_check</td>
+<td align="left">old_report_sign_correct</td>
+<td align="right">1.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc1_loading</td>
+<td align="left">hp</td>
+<td align="right">0.959</td>
+<td align="right">0.959</td>
+<td align="right">0.959</td>
+<td align="right">23.103</td>
+<td align="right">27.832</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc1_loading</td>
+<td align="left">torque</td>
+<td align="right">0.873</td>
+<td align="right">0.873</td>
+<td align="right">0.873</td>
+<td align="right">21.031</td>
+<td align="right">23.064</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc1_loading</td>
+<td align="left">maxsp</td>
+<td align="right">0.749</td>
+<td align="right">0.749</td>
+<td align="right">0.749</td>
+<td align="right">18.029</td>
+<td align="right">16.949</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc1_loading</td>
+<td align="left">spup_score</td>
+<td align="right">0.707</td>
+<td align="right">0.707</td>
+<td align="right">-0.707</td>
+<td align="right">17.025</td>
+<td align="right">15.114</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc1_loading</td>
+<td align="left">brake_score</td>
+<td align="right">-0.124</td>
+<td align="right">-0.124</td>
+<td align="right">0.124</td>
+<td align="right">-2.983</td>
+<td align="right">0.464</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc1_loading</td>
+<td align="left">weight_score</td>
+<td align="right">-0.740</td>
+<td align="right">-0.740</td>
+<td align="right">0.740</td>
+<td align="right">-17.829</td>
+<td align="right">16.576</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc2_loading</td>
+<td align="left">hp</td>
+<td align="right">0.109</td>
+<td align="right">0.109</td>
+<td align="right">0.109</td>
+<td align="right">NA</td>
+<td align="right">0.833</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc2_loading</td>
+<td align="left">torque</td>
+<td align="right">-0.136</td>
+<td align="right">-0.136</td>
+<td align="right">-0.136</td>
+<td align="right">NA</td>
+<td align="right">1.297</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc2_loading</td>
+<td align="left">maxsp</td>
+<td align="right">0.238</td>
+<td align="right">0.238</td>
+<td align="right">0.238</td>
+<td align="right">NA</td>
+<td align="right">3.961</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc2_loading</td>
+<td align="left">spup_score</td>
+<td align="right">0.507</td>
+<td align="right">0.507</td>
+<td align="right">-0.507</td>
+<td align="right">NA</td>
+<td align="right">18.007</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc2_loading</td>
+<td align="left">brake_score</td>
+<td align="right">0.878</td>
+<td align="right">0.878</td>
+<td align="right">-0.878</td>
+<td align="right">NA</td>
+<td align="right">54.060</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc2_loading</td>
+<td align="left">weight_score</td>
+<td align="right">0.558</td>
+<td align="right">0.558</td>
+<td align="right">-0.558</td>
+<td align="right">NA</td>
+<td align="right">21.843</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pca_variance</td>
+<td align="left">Dim.1</td>
+<td align="right">55.129</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">3.308</td>
+<td align="right">55.129</td>
+</tr>
+<tr class="odd">
+<td align="left">pca_variance</td>
+<td align="left">Dim.2</td>
+<td align="right">23.750</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">1.425</td>
+<td align="right">78.879</td>
+</tr>
+<tr class="even">
+<td align="left">pca_variance</td>
+<td align="left">Dim.3</td>
+<td align="right">10.524</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">0.631</td>
+<td align="right">89.403</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo</td>
+<td align="left">overall</td>
+<td align="right">0.609</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">kmo_item</td>
+<td align="left">hp</td>
+<td align="right">0.615</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo_item</td>
+<td align="left">torque</td>
+<td align="right">0.551</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">kmo_item</td>
+<td align="left">maxsp</td>
+<td align="right">0.548</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo_item</td>
+<td align="left">spup_score</td>
+<td align="right">0.829</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">kmo_item</td>
+<td align="left">brake_score</td>
+<td align="right">0.450</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo_item</td>
+<td align="left">weight_score</td>
+<td align="right">0.647</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">bartlett</td>
+<td align="left">chisq</td>
+<td align="right">74.178</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">bartlett</td>
+<td align="left">df</td>
+<td align="right">15.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">bartlett</td>
+<td align="left">p_value</td>
+<td align="right">0.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">external_correlation</td>
+<td align="left">disp</td>
+<td align="right">0.637</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">external_correlation</td>
+<td align="left">width</td>
+<td align="right">0.623</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">external_correlation</td>
+<td align="left">weight</td>
+<td align="right">0.740</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">external_correlation</td>
+<td align="left">ratio</td>
+<td align="right">0.416</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">sign_check</td>
+<td align="left">raw_hp_loading</td>
+<td align="right">0.958</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">sign_check</td>
+<td align="left">mean_power_loading_before_flip</td>
+<td align="right">0.874</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">sign_check</td>
+<td align="left">cor_with_new_s_equal</td>
+<td align="right">0.929</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">sign_check</td>
+<td align="left">flip_applied</td>
+<td align="right">0.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">sign_check</td>
+<td align="left">old_report_sign_correct</td>
+<td align="right">1.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc1_loading</td>
+<td align="left">hp</td>
+<td align="right">0.958</td>
+<td align="right">0.958</td>
+<td align="right">0.958</td>
+<td align="right">23.298</td>
+<td align="right">27.742</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc1_loading</td>
+<td align="left">torque</td>
+<td align="right">0.810</td>
+<td align="right">0.810</td>
+<td align="right">0.810</td>
+<td align="right">19.702</td>
+<td align="right">19.839</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc1_loading</td>
+<td align="left">maxsp</td>
+<td align="right">0.854</td>
+<td align="right">0.854</td>
+<td align="right">0.854</td>
+<td align="right">20.768</td>
+<td align="right">22.043</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc1_loading</td>
+<td align="left">spup_score</td>
+<td align="right">0.872</td>
+<td align="right">0.872</td>
+<td align="right">-0.872</td>
+<td align="right">21.215</td>
+<td align="right">23.003</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc1_loading</td>
+<td align="left">brake_score</td>
+<td align="right">0.472</td>
+<td align="right">0.472</td>
+<td align="right">-0.472</td>
+<td align="right">11.477</td>
+<td align="right">6.733</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc1_loading</td>
+<td align="left">weight_score</td>
+<td align="right">-0.146</td>
+<td align="right">-0.146</td>
+<td align="right">0.146</td>
+<td align="right">-3.540</td>
+<td align="right">0.640</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc2_loading</td>
+<td align="left">hp</td>
+<td align="right">-0.204</td>
+<td align="right">-0.204</td>
+<td align="right">-0.204</td>
+<td align="right">NA</td>
+<td align="right">2.475</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc2_loading</td>
+<td align="left">torque</td>
+<td align="right">-0.437</td>
+<td align="right">-0.437</td>
+<td align="right">-0.437</td>
+<td align="right">NA</td>
+<td align="right">11.391</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc2_loading</td>
+<td align="left">maxsp</td>
+<td align="right">0.072</td>
+<td align="right">0.072</td>
+<td align="right">0.072</td>
+<td align="right">NA</td>
+<td align="right">0.307</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc2_loading</td>
+<td align="left">spup_score</td>
+<td align="right">0.335</td>
+<td align="right">0.335</td>
+<td align="right">-0.335</td>
+<td align="right">NA</td>
+<td align="right">6.685</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pc2_loading</td>
+<td align="left">brake_score</td>
+<td align="right">0.698</td>
+<td align="right">0.698</td>
+<td align="right">-0.698</td>
+<td align="right">NA</td>
+<td align="right">29.036</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">pc2_loading</td>
+<td align="left">weight_score</td>
+<td align="right">0.917</td>
+<td align="right">0.917</td>
+<td align="right">-0.917</td>
+<td align="right">NA</td>
+<td align="right">50.106</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">pca_variance</td>
+<td align="left">Dim.1</td>
+<td align="right">55.152</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">3.309</td>
+<td align="right">55.152</td>
+</tr>
+<tr class="odd">
+<td align="left">pca_variance</td>
+<td align="left">Dim.2</td>
+<td align="right">27.970</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">1.678</td>
+<td align="right">83.122</td>
+</tr>
+<tr class="even">
+<td align="left">pca_variance</td>
+<td align="left">Dim.3</td>
+<td align="right">8.175</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">0.490</td>
+<td align="right">91.297</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo</td>
+<td align="left">overall</td>
+<td align="right">0.667</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">kmo_item</td>
+<td align="left">hp</td>
+<td align="right">0.645</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo_item</td>
+<td align="left">torque</td>
+<td align="right">0.613</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">kmo_item</td>
+<td align="left">maxsp</td>
+<td align="right">0.677</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo_item</td>
+<td align="left">spup_score</td>
+<td align="right">0.773</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">kmo_item</td>
+<td align="left">brake_score</td>
+<td align="right">0.781</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">kmo_item</td>
+<td align="left">weight_score</td>
+<td align="right">0.511</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">bartlett</td>
+<td align="left">chisq</td>
+<td align="right">98.789</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">bartlett</td>
+<td align="left">df</td>
+<td align="right">15.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">bartlett</td>
+<td align="left">p_value</td>
+<td align="right">0.000</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">external_correlation</td>
+<td align="left">disp</td>
+<td align="right">0.591</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">external_correlation</td>
+<td align="left">width</td>
+<td align="right">0.608</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="odd">
+<td align="left">external_correlation</td>
+<td align="left">weight</td>
+<td align="right">0.146</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+<tr class="even">
+<td align="left">external_correlation</td>
+<td align="left">ratio</td>
+<td align="right">0.766</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+<td align="right">NA</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<caption>表 21　旧法丢弃的 15 辆车在新方法中的排名</caption>
+<colgroup>
+<col width="13%" />
+<col width="17%" />
+<col width="13%" />
+<col width="5%" />
+<col width="4%" />
+<col width="6%" />
+<col width="4%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">new_rank_global</th>
+<th align="left">Model</th>
+<th align="left">category</th>
+<th align="left">level</th>
+<th align="right">hp</th>
+<th align="right">weight</th>
+<th align="right">spup</th>
+<th align="right">new_score</th>
+<th align="left">new_grade</th>
+<th align="left">new_top10</th>
+<th align="left">new_top20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="left">Ferrari 296 GTB</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">830</td>
+<td align="right">1470</td>
+<td align="right">2.90</td>
+<td align="right">96.21</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">2</td>
+<td align="left">Ferrari 488 GTB</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">670</td>
+<td align="right">1475</td>
+<td align="right">3.00</td>
+<td align="right">93.26</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="right">3</td>
+<td align="left">Aventador SVJ</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">770</td>
+<td align="right">1525</td>
+<td align="right">2.80</td>
+<td align="right">92.91</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">4</td>
+<td align="left">Ferrari LaFerrari</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">963</td>
+<td align="right">1650</td>
+<td align="right">3.00</td>
+<td align="right">90.78</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="right">5</td>
+<td align="left">Ferrari SF90</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">1000</td>
+<td align="right">1670</td>
+<td align="right">2.50</td>
+<td align="right">90.29</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">6</td>
+<td align="left">Ferrari Roma</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">620</td>
+<td align="right">1556</td>
+<td align="right">3.40</td>
+<td align="right">88.96</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="right">7</td>
+<td align="left">Huraran EVO</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">640</td>
+<td align="right">1450</td>
+<td align="right">2.90</td>
+<td align="right">88.86</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">9</td>
+<td align="left">Ferrari 812</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">800</td>
+<td align="right">1645</td>
+<td align="right">3.00</td>
+<td align="right">88.16</td>
+<td align="left">Superior</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="right">11</td>
+<td align="left">Ferrari 458</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">605</td>
+<td align="right">1395</td>
+<td align="right">3.00</td>
+<td align="right">86.67</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">12</td>
+<td align="left">Lamborgini Revuelto</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">1016</td>
+<td align="right">1772</td>
+<td align="right">2.50</td>
+<td align="right">86.26</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="right">13</td>
+<td align="left">Lamborgini Gallardo</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">570</td>
+<td align="right">1340</td>
+<td align="right">3.40</td>
+<td align="right">85.29</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">17</td>
+<td align="left">Ferrari F430</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">510</td>
+<td align="right">1350</td>
+<td align="right">3.60</td>
+<td align="right">79.84</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="right">18</td>
+<td align="left">Ferrari 599</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">620</td>
+<td align="right">1690</td>
+<td align="right">3.70</td>
+<td align="right">79.71</td>
+<td align="left">Superior</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="right">28</td>
+<td align="left">Ferrari 612</td>
+<td align="left">Supercar</td>
+<td align="left">S</td>
+<td align="right">540</td>
+<td align="right">1840</td>
+<td align="right">4.20</td>
+<td align="right">68.73</td>
+<td align="left">Advanced</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">Benz GLE 450 2.5</td>
+<td align="left">Performance_Car</td>
+<td align="left">C</td>
+<td align="right">367</td>
+<td align="right">2369</td>
+<td align="right">6.25</td>
+<td align="right">33.33</td>
+<td align="left">General</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>复现成功</strong>：旧 Top10 的 10 个 PC1
+值逐条命中，最大绝对误差 <strong>4.6e-08</strong>（仅来自旧表 7
+位小数舍入）； 旧 KMeans 精确复现（6/10/4、between_SS 55.353%、ARI
+0.2297）。</p>
+<p><strong>旧 PC1 的方向错误（这是 BMW M760Li 排第 3
+的真正原因）</strong>： 载荷（方向翻正后）hp +.959、torque +.873、maxsp
++.749、spup_score +.707、 <strong>brake_score
+−.124</strong>、<strong>weight_score −.741</strong>。
+换算回原始指标：<strong>weight +.740、bkmr +.124 ⟹ 旧 PC1
+在奖励”车重”和”长刹车距离”</strong>。 “6 项等权”完全不成立：隐含权重 hp
+23.1% / torque 21.0% / maxsp 18.0% / spup 17.0% / <strong>weight
+−17.8%</strong> / brake −3.0%。 PC1 解释 55.13%，而
+<strong>PC2（23.75%）才主要由 brake/weight/spup
+构成</strong>——旧报告丢掉的正是”制动/轻量化”维度。</p>
+<p><strong>覆盖率的代价</strong>：旧法丢弃的 15 辆车（bkmr
+缺失）在新方法中排名
+<strong>1,2,3,4,5,6,7,9,11,12,13,17,18,28,38</strong>——<strong>8/15 进新
+Top10、13/15 进新 Top20</strong>， 其中包括<strong>新榜首 Ferrari 296
+GTB</strong>。</p>
+<p><strong>BMW M760Li 的正确口径</strong>：旧第 3 → 新最终分 <strong>第
+25/38</strong>（同池 20 辆口径为第 12）。 全池名次差 = 同池名次差 −
+“新分更高的旧不可见车数”， M760Li −22 = −9
+−13：<strong>最大变化一半以上来自”扩容”，不能全算成重加权</strong>。
+（注：<code>s_topsis</code> 与 <code>s_ahp</code> 两列给它的排名是
+33，报告正文不应写成”最终 score 3→33”。）</p>
+<p><strong>新旧相关</strong>：20 辆口径 Spearman 0.750 / Kendall
+0.568；23 辆口径 0.928 / 0.787。</p>
+<p><strong>代价（诚实说明）</strong>：新最终 <code>score</code>
+<strong>完全不含 bkmr</strong>（15 辆缺失），制动不再受惩罚；
+旧法至少”算过制动”，只是方向错了。新 Top10 全部是 Supercar， grade 与
+category 的 ARI 0.361，可能存在”超跑平台光晕”——category
+本身不是性能真值。</p>
+</blockquote>
+</div>
+<div id="制动维度多重插补" class="section level1">
+<h1>16. 制动维度多重插补</h1>
+<table>
+<caption>表 22　掩码实验：插补可靠性检验</caption>
+<colgroup>
+<col width="15%" />
+<col width="8%" />
+<col width="9%" />
+<col width="12%" />
+<col width="3%" />
+<col width="6%" />
+<col width="6%" />
+<col width="9%" />
+<col width="12%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scheme</th>
+<th align="left">scope</th>
+<th align="right">n_masked</th>
+<th align="right">n_obs_train</th>
+<th align="right">m</th>
+<th align="right">RMSE</th>
+<th align="right">MAE</th>
+<th align="right">spearman</th>
+<th align="right">coverage_90</th>
+<th align="right">mean_ci_width_90</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.555</td>
+<td align="right">2.270</td>
+<td align="right">0.452</td>
+<td align="right">0.875</td>
+<td align="right">8.498</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.970</td>
+<td align="right">1.554</td>
+<td align="right">0.548</td>
+<td align="right">0.625</td>
+<td align="right">5.045</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.136</td>
+<td align="right">1.861</td>
+<td align="right">0.833</td>
+<td align="right">1.000</td>
+<td align="right">7.203</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.884</td>
+<td align="right">1.590</td>
+<td align="right">0.667</td>
+<td align="right">0.875</td>
+<td align="right">5.197</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.008</td>
+<td align="right">1.582</td>
+<td align="right">0.548</td>
+<td align="right">0.875</td>
+<td align="right">6.112</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.201</td>
+<td align="right">1.410</td>
+<td align="right">0.905</td>
+<td align="right">0.875</td>
+<td align="right">7.192</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.063</td>
+<td align="right">1.651</td>
+<td align="right">0.452</td>
+<td align="right">0.875</td>
+<td align="right">6.633</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.090</td>
+<td align="right">1.664</td>
+<td align="right">0.881</td>
+<td align="right">0.875</td>
+<td align="right">4.628</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.458</td>
+<td align="right">2.163</td>
+<td align="right">0.357</td>
+<td align="right">0.625</td>
+<td align="right">5.806</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.778</td>
+<td align="right">1.382</td>
+<td align="right">0.714</td>
+<td align="right">1.000</td>
+<td align="right">6.507</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.696</td>
+<td align="right">1.591</td>
+<td align="right">0.500</td>
+<td align="right">1.000</td>
+<td align="right">5.111</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.519</td>
+<td align="right">1.100</td>
+<td align="right">0.857</td>
+<td align="right">0.875</td>
+<td align="right">5.697</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.489</td>
+<td align="right">1.693</td>
+<td align="right">0.762</td>
+<td align="right">0.875</td>
+<td align="right">6.869</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.651</td>
+<td align="right">1.406</td>
+<td align="right">0.714</td>
+<td align="right">0.875</td>
+<td align="right">6.594</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.321</td>
+<td align="right">1.867</td>
+<td align="right">0.762</td>
+<td align="right">0.625</td>
+<td align="right">4.408</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.831</td>
+<td align="right">2.394</td>
+<td align="right">0.524</td>
+<td align="right">0.375</td>
+<td align="right">2.684</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.800</td>
+<td align="right">2.510</td>
+<td align="right">0.381</td>
+<td align="right">0.625</td>
+<td align="right">6.053</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.828</td>
+<td align="right">2.152</td>
+<td align="right">0.786</td>
+<td align="right">0.500</td>
+<td align="right">5.311</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.993</td>
+<td align="right">1.443</td>
+<td align="right">0.881</td>
+<td align="right">0.875</td>
+<td align="right">5.145</td>
+</tr>
+<tr class="even">
+<td align="left">random8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.585</td>
+<td align="right">1.980</td>
+<td align="right">0.690</td>
+<td align="right">0.625</td>
+<td align="right">4.251</td>
+</tr>
+<tr class="odd">
+<td align="left">random8</td>
+<td align="left">overall</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.227</td>
+<td align="right">1.763</td>
+<td align="right">0.633</td>
+<td align="right">0.787</td>
+<td align="right">5.747</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.202</td>
+<td align="right">1.919</td>
+<td align="right">-0.429</td>
+<td align="right">0.875</td>
+<td align="right">6.484</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.624</td>
+<td align="right">2.391</td>
+<td align="right">0.071</td>
+<td align="right">0.625</td>
+<td align="right">6.100</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.428</td>
+<td align="right">1.259</td>
+<td align="right">0.714</td>
+<td align="right">1.000</td>
+<td align="right">6.633</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.201</td>
+<td align="right">1.841</td>
+<td align="right">0.381</td>
+<td align="right">0.750</td>
+<td align="right">6.951</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">3.768</td>
+<td align="right">3.328</td>
+<td align="right">0.310</td>
+<td align="right">0.500</td>
+<td align="right">7.463</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.071</td>
+<td align="right">1.666</td>
+<td align="right">0.024</td>
+<td align="right">0.750</td>
+<td align="right">5.808</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.664</td>
+<td align="right">2.486</td>
+<td align="right">0.786</td>
+<td align="right">0.750</td>
+<td align="right">7.798</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.703</td>
+<td align="right">1.409</td>
+<td align="right">0.238</td>
+<td align="right">0.750</td>
+<td align="right">4.791</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">4.346</td>
+<td align="right">4.043</td>
+<td align="right">0.119</td>
+<td align="right">0.375</td>
+<td align="right">8.395</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.648</td>
+<td align="right">1.491</td>
+<td align="right">0.643</td>
+<td align="right">1.000</td>
+<td align="right">5.898</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.267</td>
+<td align="right">1.885</td>
+<td align="right">0.214</td>
+<td align="right">0.875</td>
+<td align="right">7.506</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.521</td>
+<td align="right">2.166</td>
+<td align="right">0.071</td>
+<td align="right">1.000</td>
+<td align="right">8.663</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.295</td>
+<td align="right">0.942</td>
+<td align="right">0.762</td>
+<td align="right">1.000</td>
+<td align="right">6.070</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.425</td>
+<td align="right">2.137</td>
+<td align="right">0.714</td>
+<td align="right">0.875</td>
+<td align="right">8.505</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.233</td>
+<td align="right">2.022</td>
+<td align="right">0.357</td>
+<td align="right">0.875</td>
+<td align="right">6.486</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">3.288</td>
+<td align="right">2.919</td>
+<td align="right">0.048</td>
+<td align="right">0.500</td>
+<td align="right">6.948</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.607</td>
+<td align="right">2.220</td>
+<td align="right">0.262</td>
+<td align="right">0.875</td>
+<td align="right">8.514</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">4.060</td>
+<td align="right">3.800</td>
+<td align="right">0.167</td>
+<td align="right">0.625</td>
+<td align="right">7.408</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">3.089</td>
+<td align="right">2.611</td>
+<td align="right">0.429</td>
+<td align="right">0.500</td>
+<td align="right">7.379</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar8</td>
+<td align="left">fold</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">1.639</td>
+<td align="right">1.296</td>
+<td align="right">0.548</td>
+<td align="right">0.875</td>
+<td align="right">4.664</td>
+</tr>
+<tr class="even">
+<td align="left">supercar8</td>
+<td align="left">overall</td>
+<td align="right">8</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">2.637</td>
+<td align="right">2.191</td>
+<td align="right">0.163</td>
+<td align="right">0.769</td>
+<td align="right">6.923</td>
+</tr>
+<tr class="odd">
+<td align="left">supercar_all10</td>
+<td align="left">fold</td>
+<td align="right">10</td>
+<td align="right">13</td>
+<td align="right">20</td>
+<td align="right">1.991</td>
+<td align="right">1.735</td>
+<td align="right">-0.309</td>
+<td align="right">0.600</td>
+<td align="right">4.636</td>
+</tr>
+<tr class="even">
+<td align="left">supercar_all10</td>
+<td align="left">overall</td>
+<td align="right">10</td>
+<td align="right">13</td>
+<td align="right">20</td>
+<td align="right">1.991</td>
+<td align="right">1.735</td>
+<td align="right">-0.309</td>
+<td align="right">0.600</td>
+<td align="right">4.636</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<caption>表 23　插补车 FMI 最高的 10 辆（Rubin 合并）</caption>
+<colgroup>
+<col width="17%" />
+<col width="10%" />
+<col width="8%" />
+<col width="9%" />
+<col width="8%" />
+<col width="12%" />
+<col width="13%" />
+<col width="9%" />
+<col width="9%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">is_observed</th>
+<th align="right">bkmr_mean</th>
+<th align="right">s_full_est</th>
+<th align="right">s_full_se</th>
+<th align="right">s_full_ci_low</th>
+<th align="right">s_full_ci_high</th>
+<th align="right">s_full_fmi</th>
+<th align="right">s_full_riv</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Ferrari SF90</td>
+<td align="left">FALSE</td>
+<td align="right">33.574</td>
+<td align="right">87.060</td>
+<td align="right">3.845</td>
+<td align="right">79.083</td>
+<td align="right">95.037</td>
+<td align="right">0.937</td>
+<td align="right">13.553</td>
+</tr>
+<tr class="even">
+<td align="left">Lamborgini Revuelto</td>
+<td align="left">FALSE</td>
+<td align="right">33.541</td>
+<td align="right">83.532</td>
+<td align="right">3.502</td>
+<td align="right">76.290</td>
+<td align="right">90.773</td>
+<td align="right">0.914</td>
+<td align="right">9.743</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 296 GTB</td>
+<td align="left">FALSE</td>
+<td align="right">32.391</td>
+<td align="right">94.269</td>
+<td align="right">2.430</td>
+<td align="right">89.259</td>
+<td align="right">99.279</td>
+<td align="right">0.891</td>
+<td align="right">7.495</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 812</td>
+<td align="left">FALSE</td>
+<td align="right">37.263</td>
+<td align="right">78.400</td>
+<td align="right">3.124</td>
+<td align="right">71.964</td>
+<td align="right">84.837</td>
+<td align="right">0.885</td>
+<td align="right">7.037</td>
+</tr>
+<tr class="odd">
+<td align="left">Aventador SVJ</td>
+<td align="left">FALSE</td>
+<td align="right">32.426</td>
+<td align="right">91.555</td>
+<td align="right">2.145</td>
+<td align="right">87.149</td>
+<td align="right">95.961</td>
+<td align="right">0.860</td>
+<td align="right">5.656</td>
+</tr>
+<tr class="even">
+<td align="left">Lamborgini Gallardo</td>
+<td align="left">FALSE</td>
+<td align="right">36.133</td>
+<td align="right">77.469</td>
+<td align="right">2.722</td>
+<td align="right">71.906</td>
+<td align="right">83.032</td>
+<td align="right">0.815</td>
+<td align="right">4.076</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari Roma</td>
+<td align="left">FALSE</td>
+<td align="right">36.580</td>
+<td align="right">79.726</td>
+<td align="right">2.581</td>
+<td align="right">74.458</td>
+<td align="right">84.994</td>
+<td align="right">0.804</td>
+<td align="right">3.794</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 612</td>
+<td align="left">FALSE</td>
+<td align="right">39.539</td>
+<td align="right">59.282</td>
+<td align="right">1.647</td>
+<td align="right">55.923</td>
+<td align="right">62.641</td>
+<td align="right">0.793</td>
+<td align="right">3.545</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 458</td>
+<td align="left">FALSE</td>
+<td align="right">32.785</td>
+<td align="right">85.382</td>
+<td align="right">2.116</td>
+<td align="right">81.067</td>
+<td align="right">89.696</td>
+<td align="right">0.791</td>
+<td align="right">3.516</td>
+</tr>
+<tr class="even">
+<td align="left">Huraran EVO</td>
+<td align="left">FALSE</td>
+<td align="right">35.323</td>
+<td align="right">82.055</td>
+<td align="right">2.656</td>
+<td align="right">76.642</td>
+<td align="right">87.468</td>
+<td align="right">0.789</td>
+<td align="right">3.460</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>结论：插补不可靠，制动维度不值得纳入主口径。</strong></p>
+<ul>
+<li>缺失 15/38（39.5%），其中 <strong>14/15 是超跑</strong>（超跑缺失率
+58.3%，性能车仅 7.1%）；</li>
+<li>随机 8 辆掩码 ρ=0.66、RMSE 2.23 m（≈0.8 个观测 SD）、90% 覆盖率
+0.79（偏窄）；</li>
+<li><strong>实际缺失子群（超跑）掩码 ρ 仅 0.32 &lt;
+0.5</strong>；全部超跑掩码 ρ=−0.31；</li>
+<li>15 辆插补车的 <strong>FMI 0.70–0.94</strong>（中位 0.793）、RIV
+2.21–13.55—— 其分数不确定性绝大部分来自插补本身；</li>
+<li>MI 后 <code>s_full</code> 与主口径 Spearman 0.940，但最大名次变动
+<strong>9 位</strong>（911 Carrera 4S 20→11）。</li>
+</ul>
+<p><strong>建议</strong>：主口径 <code>score</code>
+保持不变（不含制动）；<code>s_full</code> 仅作敏感性参考列， 优先报告 23
+辆观测 bkmr 的 <code>s_full</code>。bkmr 与主口径 score 的
+Spearman=−0.42， 确有独立信息——<strong>未来若补齐超跑观测（当前缺
+14/24），值得重新评估</strong>。</p>
+</blockquote>
+</div>
+<div id="圈速模型-v2-对照" class="section level1">
+<h1>17. 圈速模型 v2 对照</h1>
+<table>
+<caption>表 24　v1 vs v2 圈速模型（重点看嵌套 CV 外层指标）</caption>
+<colgroup>
+<col width="7%" />
+<col width="2%" />
+<col width="9%" />
+<col width="7%" />
+<col width="7%" />
+<col width="8%" />
+<col width="6%" />
+<col width="6%" />
+<col width="11%" />
+<col width="14%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">target_label</th>
+<th align="right">n</th>
+<th align="right">v1_nonnested_rmse</th>
+<th align="right">v1_nested_rmse</th>
+<th align="right">v2_nested_rmse</th>
+<th align="right">v1_nonnested_r2</th>
+<th align="right">v1_nested_r2</th>
+<th align="right">v2_nested_r2</th>
+<th align="right">v2_nested_coverage_90</th>
+<th align="right">delta_v2_vs_v1_nested_rmse</th>
+<th align="right">delta_v2_vs_v1_nested_rmse_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Nurburgring</td>
+<td align="right">129</td>
+<td align="right">21.327</td>
+<td align="right">21.857</td>
+<td align="right">21.586</td>
+<td align="right">0.626</td>
+<td align="right">0.607</td>
+<td align="right">0.617</td>
+<td align="right">0.922</td>
+<td align="right">-0.271</td>
+<td align="right">-1.240</td>
+</tr>
+<tr class="even">
+<td align="left">Top Gear</td>
+<td align="right">213</td>
+<td align="right">5.352</td>
+<td align="right">5.363</td>
+<td align="right">5.319</td>
+<td align="right">0.553</td>
+<td align="right">0.551</td>
+<td align="right">0.559</td>
+<td align="right">0.928</td>
+<td align="right">-0.044</td>
+<td align="right">-0.830</td>
+</tr>
+<tr class="odd">
+<td align="left">Lightning Lap</td>
+<td align="right">148</td>
+<td align="right">5.275</td>
+<td align="right">5.438</td>
+<td align="right">5.410</td>
+<td align="right">0.797</td>
+<td align="right">0.785</td>
+<td align="right">0.787</td>
+<td align="right">0.858</td>
+<td align="right">-0.027</td>
+<td align="right">-0.503</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>诚实结论：v2 不值得替换 v1。</strong></p>
+<p>以相同嵌套标准比较，v2 stack 仅比 v1 复评好 <strong>1.2% / 0.8% /
+0.5% RMSE</strong>， 配对 bootstrap 的 95% CI <strong>全部含
+0</strong>，差异不显著。 相对 v1 报告的<strong>非嵌套</strong>值，v2
+反而在 Nürburgring（+1.2%）与 Lightning（+2.6%）更差。</p>
+<p><strong>v1 报告值存在乐观偏差</strong>（模型选择与评估共用同一 CV）：
+同口径嵌套复评后 RMSE 变差 +0.53 / +0.01 / +0.16 s， R² 从
+0.626/0.553/0.797 降为 <strong>0.607/0.551/0.785</strong>。
+<strong>报告中引用圈速精度时必须用嵌套口径。</strong></p>
+<p><strong>特征工程无稳健收益</strong>：ratio 只在 Nürburgring 有用，在
+Lightning 反而有害 （5.46 vs 5.30）；对数/交互项仅 Top Gear 约 −1%。
+stack 相对嵌套 best-single
+显著更好，但主要是<strong>降低内层选模型噪声</strong>，
+不稳定地压过最好的单模型。</p>
+<p><strong>极端值</strong>：G55 AMG（685.5 s）实际值 vs v2 预测 510.6
+s，误差 −174.9 s——
+<strong>模型对极端慢车基本没有预测能力</strong>；剔除它后 Nürburgring R²
+0.617→0.800。 <strong>回填总体是帮忙的</strong>（Lightning 约 −5.6%
+RMSE），但完全救不了 G55。</p>
+<p><strong>38 辆风险标记与 v1
+完全相同</strong>：<code>reliability_flag</code> 11 辆 （严格 range 外推
+0 辆、未回填实测范围外推 8 辆、新颖度 9 辆）； Lightning
+区间覆盖率仍不足（0.858 &lt; 名义 0.90）。</p>
+</blockquote>
+</div>
+<div id="交互式权重模拟器" class="section level1">
+<h1>18. 交互式权重模拟器</h1>
+<p><strong>文件</strong>：<code>output/interactive/weight_simulator.html</code>（106.0
+KB，单文件、零外部依赖）</p>
+<ul>
+<li>5 个权重滑块 + 数字框，实时归一化；5
+个预设（等权/熵权/CRITIC/AHP/当前集成）；</li>
+<li>原生 SVG 条形图 + 原生 JavaScript（未用 plotly，无
+CDN，可离线双击打开）；</li>
+<li>明细表含名次差 ▲▼；3 个 Blob 导出（权重 JSON/CSV、排名 CSV）。</li>
+</ul>
+<p><strong>正确性校验</strong>：R 端与浏览器无头执行的 JS 端对比，20
+组随机权重 + 3 组已知权重， 最大绝对误差
+<strong>4.26e-14</strong>，名次不一致 <strong>0</strong>；24/24
+项检查通过。</p>
+<p><strong>边界</strong>：权重全 0
+时不除零，保留上一次有效结果并提示；权重同比例缩放结果不变。</p>
+</div>
 <div id="局限与后续" class="section level1">
-<h1>12. 局限与后续</h1>
+<h1>19. 局限与后续</h1>
 <ol style="list-style-type: decimal">
+<li><strong>⚠️ 完整 38
+辆排名不稳健（最重要局限）</strong>：跨基准池/权重基准，ρ 最低仅
+0.48，Top10 重叠最低
+40%，<strong>第一名会变</strong>。可以较有底气报告的只有”perf 池下 Top3
+对权重基准不变”。详见第 13 节。</li>
 <li><strong>外部基准池非随机样本</strong>：来源为媒体测试与百科汇编，偏向性能车；<code>perf</code>
-池仅 3,537 辆，p99 以上参照仅约 27–35
-辆，<strong>尾部小数位不宜过度解读</strong>。</li>
-<li><strong>制动维度未跨库校准</strong>：外部为 100–0 mph/英尺，与自有
-100–0 km/h/米口径不可比，故 <code>bkmr</code> 只在内部比较（23
-辆有值）。</li>
-<li><strong>level 为推断值</strong>：仅 5
-条历史记录可锚定，其余按平台推断。</li>
-<li><strong>聚类不稳定</strong>：n=38
-下无方法达到稳定标准，仅探索性使用。</li>
-<li><strong>圈速与 ML 均存在外推</strong>：不进入综合分。</li>
+池仅 3,537 辆（complete-case 后 2,637），p99 以上参照仅约 27–35
+辆，<strong>尾部小数位不宜过度解读</strong>；<code>all</code>
+池含历史车/摩托，且 36.7% 的 maxsp 恰为 250 km/h（疑似限速截断）。</li>
+<li><strong>制动维度未纳入主口径</strong>：外部为 100–0 mph/英尺，自有为
+100–0 km/h/米，口径不可比；且自有 bkmr 缺失 15/38（14
+辆是超跑），多重插补可靠性不足（超跑子群掩码 ρ=0.32）。详见第 16
+节。</li>
+<li><strong>聚类不稳定</strong>：n=38 下无方法达到 bootstrap 平均 ARI ≥
+0.75；外部锚定虽把投影 ARI 提到
+0.966，但那是”借来的”稳定性，且解释力反而低于内部 GMM。详见第 8、14
+节。</li>
+<li><strong>圈速精度有限且存在乐观偏差</strong>：必须用嵌套 CV 口径（R²
+0.607/0.551/0.785）；模型对极端慢车无预测能力；11/38
+辆被标记为高风险。详见第 9、17 节。</li>
+<li><strong>ML 外部验证存在强分布漂移</strong>：|SMD| 1.75–4.21，38
+辆车的跑车概率全部饱和，<strong>几乎无区分度</strong>，不参与排序。</li>
+<li><strong><code>level</code> 为推断值</strong>：仅 5
+条历史记录可锚定，其余按车型级别推断，所有涉及 <code>level</code>
+的统计只作描述性参考。</li>
+<li><strong>新 Top10 全为 Supercar</strong>：grade 与 category 的 ARI
+0.361，可能存在”超跑平台光晕”；category 本身不是性能真值。</li>
 <li><strong>权重仍含主观成分</strong>：AHP
 判断矩阵为文档化的默认值，可在 <code>R/03_scoring.R</code> 的
-<code>AHP_DEFAULT</code> 覆盖。</li>
+<code>AHP_DEFAULT</code> 覆盖；或直接用
+<code>output/interactive/weight_simulator.html</code> 自行调整。</li>
 </ol>
 <div id="运行环境" class="section level2">
 <h2>运行环境</h2>

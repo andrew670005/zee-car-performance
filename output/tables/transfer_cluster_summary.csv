@@ -1,0 +1,84 @@
+metric,value
+n_pool_raw,3537
+n_pool_complete,2637
+n_pool_dropped,900
+pct_pool_dropped,25.45
+n_ours,38
+k_primary,2
+k_unanimous,FALSE
+k_majority,NA
+k_votes_max,2
+k_votes_total,5
+pick_silhouette,2
+pick_gap_1se,4
+pick_ch,2
+pick_db,6
+pick_wss,3
+gap_B,200
+silhouette_at_k,0.403142123688007
+pool_boot_ari_mean,0.970441760964498
+pool_boot_ari_sd,0.0232766219141431
+pool_boot_ari_min,0.907446883815776
+pool_boot_recovery_mean,1
+pool_boot_recovery_min,1
+projection_boot_ari_mean,0.965630284823015
+projection_boot_ari_sd,0.0526329425119828
+projection_boot_ari_min,0.885375215381429
+projection_n_cars_below_0.9,1
+projection_min_car_prob,0.705
+internal_boot_ari_kmeans,0.475608774658122
+internal_boot_ari_hclust,0.630077323268603
+internal_boot_ari_gmm,0.321545126927625
+pool_d1_q95,2.74630509572546
+pool_d1_q99,3.89501250214822
+n_pool_outlier,5
+n_extreme_outlier,0
+n_uncertain,5
+n_nonclear,10
+outlier_models,KTM X-BOW GT; Lamborgini Revuelto; Ferrari 296 GTB; Ferrari SF90; Ferrari LaFerrari
+uncertain_models,Audi RS3; A45 AMG; 718 Boxter S; Lotus Evora GT410; Ferrari F430
+ours_sizes,C1=9; C2=29
+pool_sizes,C1=1749; C2=888
+ari_vs_internal_kmeans,0.220364520792064
+ari_vs_internal_hclust,0.628292233013569
+ari_vs_internal_gmm,0.362892077048324
+ari_vs_category,0.145346481156288
+ari_vs_level,0.279704822536638
+ari_vs_grade,0.327900448958676
+internal_kmeans_ari_category,0.11269027803934
+internal_kmeans_ari_level,0.142387751371892
+internal_kmeans_ari_grade,0.274404599426778
+internal_hclust_ari_grade,0.234012721568692
+internal_gmm_ari_grade,0.731244000033982
+gmm_model,VVV
+gmm_bic,-24245.4942888182
+gmm_agree_rate,0.842105263157895
+gmm_ari_vs_nearest,0.333412350361503
+gmm_pool_agree_rate,0.762229806598407
+gmm_pool_ari_vs_kmeans,0.273696355336947
+gmm_ours_sizes,C1=3; C2=35
+gmm_ari_vs_category,0.128086593753524
+gmm_ari_vs_level,0.160361902949974
+gmm_ari_vs_grade,0.17004659480681
+k3_ari_vs_internal_kmeans,0.204573705179283
+k3_ari_vs_internal_hclust,0.459241658444252
+k3_ari_vs_internal_gmm,0.411142932359018
+k3_ari_vs_category,0.255178712780856
+k3_ari_vs_level,0.44209686746027
+k3_ari_vs_grade,0.361418326693227
+k3_pool_boot_ari,0.951663805114666
+k3_projection_boot_ari,0.911236052327358
+k3_n_outlier,5
+k3_n_extreme_outlier,0
+k3_n_uncertain,13
+k3_n_nonclear,17
+k3_ours_sizes,C1=6; C2=27; C3=5
+k3_gmm_model,VVV
+k3_gmm_agree_rate,0.710526315789474
+k3_gmm_ari_vs_nearest,0.267845373994125
+k3_gmm_pool_ari_vs_kmeans,0.188976211132132
+k3_gmm_ari_vs_grade,0.155229629393836
+spearman_anchor_rank_vs_score,0.725337834661088
+spearman_anchor_rank_vs_grade,0.687423582895799
+grade_mix_by_cluster,C1: General 56%; Advanced 44% | C2: Superior 66%; Advanced 34%
+criterion_picks,"silhouette=2, gap=4, ch=2, db=6, wss=3"

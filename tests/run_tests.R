@@ -101,6 +101,207 @@ if (file.exists(file.path(CFG$root, "R", "02_external.R")) &&
   cat("  [SKIP] 02_external.R 或 03_scoring.R 不存在\n")
 }
 
+cat("\n=== 4. 聚类产物（05）===\n")
+f <- file.path(CFG$paths$tables, "cluster_labels.csv")
+if (file.exists(f)) {
+  cl <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(cl) == 38L, "聚类标签 38 行")
+  assert(all(c("Model", "cluster_kmeans", "cluster_hclust",
+               "cluster_dbscan", "cluster_gmm") %in% names(cl)), "标签列齐全")
+  assert(!anyDuplicated(cl$Model), "聚类标签 Model 无重复")
+} else cat("  [SKIP] cluster_labels.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "cluster_k_selection.csv")
+if (file.exists(f)) {
+  ks <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(c("k", "silhouette", "gap", "ch", "db", "wss") %in% names(ks)),
+         "k 选择含五准则")
+  assert(all(ks$silhouette >= -1 & ks$silhouette <= 1), "轮廓系数在 [-1,1]")
+} else cat("  [SKIP] cluster_k_selection.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "cluster_stability.csv")
+if (file.exists(f)) {
+  cs <- readr::read_csv(f, show_col_types = FALSE)
+  ari_col <- intersect(c("mean_ari", "ari_mean"), names(cs))[1]
+  if (!is.na(ari_col)) {
+    assert(all(cs[[ari_col]] >= -1 & cs[[ari_col]] <= 1), "稳定性 ARI 在 [-1,1]")
+    assert(max(cs[[ari_col]]) < 0.75,
+           "如实记录：无方法达到稳定标准（ARI<0.75）",
+           sprintf("最大值 %.3f", max(cs[[ari_col]])))
+  }
+} else cat("  [SKIP] cluster_stability.csv 不存在\n")
+
+cat("\n=== 5. 圈速产物（06）===\n")
+f <- file.path(CFG$paths$tables, "laptime_predictions.csv")
+if (file.exists(f)) {
+  lp <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(lp) == 38L, "圈速预测 38 行")
+  assert(all(c("lap_nurburgring_pred", "lap_topgear_pred",
+               "lap_lightning_pred") %in% names(lp)), "三个圈速预测列齐全")
+  assert(all(lp$lap_nurburgring_pred > 0, na.rm = TRUE), "纽北预测为正")
+  assert("reliability_flag" %in% names(lp), "含 reliability_flag 风险标记")
+} else cat("  [SKIP] laptime_predictions.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "laptime_model_metrics.csv")
+if (file.exists(f)) {
+  lm <- readr::read_csv(f, show_col_types = FALSE)
+  assert(length(unique(lm$target)) == 3L, "三个圈速目标分别建模")
+  if ("r2" %in% names(lm)) assert(all(lm$r2 <= 1, na.rm = TRUE), "R² 不超过 1")
+} else cat("  [SKIP] laptime_model_metrics.csv 不存在\n")
+
+cat("\n=== 6. ML 产物（07）===\n")
+f <- file.path(CFG$paths$tables, "ml_predictions.csv")
+if (file.exists(f)) {
+  mp <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(mp) == 38L, "ML 预测 38 行")
+  assert(all(c("p_sportscar_rf", "p_sportscar_gbm",
+               "p_sportscar_ens") %in% names(mp)), "三个概率列齐全")
+  assert(all(mp$p_sportscar_ens >= 0 & mp$p_sportscar_ens <= 1,
+             na.rm = TRUE), "概率在 [0,1]")
+} else cat("  [SKIP] ml_predictions.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "ml_drift.csv")
+if (file.exists(f)) {
+  md <- readr::read_csv(f, show_col_types = FALSE)
+  smd_col <- intersect(c("smd", "SMD", "standardized_mean_diff"), names(md))[1]
+  if (!is.na(smd_col)) {
+    assert(any(abs(md[[smd_col]]) > 1, na.rm = TRUE),
+           "如实记录：存在强分布漂移（|SMD|>1）",
+           sprintf("最大 |SMD| = %.2f", max(abs(md[[smd_col]]), na.rm = TRUE)))
+  }
+} else cat("  [SKIP] ml_drift.csv 不存在\n")
+
+cat("\n=== 7. 可视化产物（08）===\n")
+figs <- c("fig01_ranking.png", "fig02_radar.png", "fig03_parallel.png",
+          "fig04_corr.png", "fig05_grade_compare.png", "fig06_alluvial.png",
+          "fig07_method_agreement.png")
+for (fn in figs) {
+  p <- file.path(CFG$paths$figures, fn)
+  assert(file.exists(p) && file.size(p) > 20000,
+         paste0("图存在且非空白：", fn),
+         if (file.exists(p)) sprintf("%d 字节", file.size(p)) else "缺失")
+}
+for (fn in c("compare.html", "ranking.html")) {
+  p <- file.path(CFG$paths$output, "interactive", fn)
+  assert(file.exists(p) && file.size(p) > 100000,
+         paste0("交互 HTML 存在：", fn),
+         if (file.exists(p)) sprintf("%d 字节", file.size(p)) else "缺失")
+}
+
+cat("\n=== 8. 基准池敏感性产物（10）===\n")
+f <- file.path(CFG$paths$tables, "pool_sensitivity_agreement.csv")
+if (file.exists(f)) {
+  ps <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(ps$spearman >= -1 & ps$spearman <= 1, na.rm = TRUE), "Spearman 在 [-1,1]")
+  assert("cohen_kappa" %in% names(ps), "含 Cohen's kappa")
+  if ("top10_overlap" %in% names(ps)) {
+    assert(min(ps$top10_overlap, na.rm = TRUE) <= 1, "Top10 重叠率 ≤ 1")
+  }
+} else cat("  [SKIP] pool_sensitivity_agreement.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "pool_sensitivity_scores.csv")
+if (file.exists(f)) {
+  psc <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(psc) == 6L * 38L, "6 口径 × 38 辆 = 228 行", sprintf("实际 %d", nrow(psc)))
+  assert(!anyNA(psc$rank), "各口径排名无 NA")
+} else cat("  [SKIP] pool_sensitivity_scores.csv 不存在\n")
+
+cat("\n=== 9. 制动多重插补产物（11）===\n")
+f <- file.path(CFG$paths$tables, "mi_brake_pooled.csv")
+if (file.exists(f)) {
+  mp <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(mp) == 38L, "MI 合并表 38 行")
+  assert(all(mp$s_full_fmi >= 0 & mp$s_full_fmi <= 1, na.rm = TRUE), "FMI 在 [0,1]")
+  assert(all(mp$s_full_ci_low <= mp$s_full_est + 1e-9 &
+             mp$s_full_est <= mp$s_full_ci_high + 1e-9, na.rm = TRUE),
+         "点估计落在 Rubin 置信区间内")
+} else cat("  [SKIP] mi_brake_pooled.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "mi_brake_masking.csv")
+if (file.exists(f)) {
+  mm <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(mm$RMSE > 0, na.rm = TRUE), "掩码 RMSE 为正")
+  if ("coverage_90" %in% names(mm)) {
+    assert(all(mm$coverage_90 >= 0 & mm$coverage_90 <= 1, na.rm = TRUE),
+           "覆盖率在 [0,1]")
+  }
+} else cat("  [SKIP] mi_brake_masking.csv 不存在\n")
+
+cat("\n=== 10. 外部锚定聚类产物（12）===\n")
+f <- file.path(CFG$paths$tables, "transfer_cluster_assignment.csv")
+if (file.exists(f)) {
+  ta <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(ta) == 38L, "锚定分配 38 行")
+  assert(!anyDuplicated(ta$Model), "锚定分配 Model 无重复")
+} else cat("  [SKIP] transfer_cluster_assignment.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "transfer_cluster_stability.csv")
+if (file.exists(f)) {
+  ts <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(ts$mean_ari >= -1 & ts$mean_ari <= 1, na.rm = TRUE), "锚定 ARI 在 [-1,1]")
+} else cat("  [SKIP] transfer_cluster_stability.csv 不存在\n")
+
+cat("\n=== 11. 圈速 v2 产物（13）===\n")
+f <- file.path(CFG$paths$tables, "laptime_v2_comparison.csv")
+if (file.exists(f)) {
+  l2 <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(l2) == 3L, "三个圈速目标", sprintf("实际 %d", nrow(l2)))
+  assert(all(c("v1_nested_rmse", "v2_nested_rmse") %in% names(l2)),
+         "含 v1/v2 嵌套 CV 指标")
+} else cat("  [SKIP] laptime_v2_comparison.csv 不存在\n")
+
+cat("\n=== 12. 旧版对照产物（14）===\n")
+f <- file.path(CFG$paths$tables, "legacy_compare_reproduction.csv")
+if (file.exists(f)) {
+  lr <- readr::read_csv(f, show_col_types = FALSE)
+  # 该表含两套口径：old34_n20（与旧报告同口径，应精确复现）与 all38_n23（加入 3 辆后重算，
+  # PCA 载荷改变，最大漂移约 0.70 —— 这是预期行为，不是错误）
+  top10 <- lr %>%
+    filter(as.character(is_old_top10) %in% c("TRUE", "1", "T"))
+  if ("scope" %in% names(top10)) {
+    top10_20 <- top10 %>% filter(scope == "old34_n20")
+    if (nrow(top10_20) > 0) top10 <- top10_20
+  }
+  if (nrow(top10) > 0) {
+    assert(nrow(top10) == 10L, "旧 Top10 共 10 条（old34_n20 口径）",
+           sprintf("实际 %d", nrow(top10)))
+    assert(max(top10$abs_error, na.rm = TRUE) < 1e-6,
+           "旧 PC1 复现误差 < 1e-6（old34_n20 口径）",
+           sprintf("最大 %.3e", max(top10$abs_error, na.rm = TRUE)))
+  }
+  # 23 辆口径应如实记录漂移（不是错误）
+  if ("scope" %in% names(lr)) {
+    drift <- lr %>%
+      filter(scope == "all38_n23",
+             as.character(is_old_top10) %in% c("TRUE", "1", "T"))
+    if (nrow(drift) > 0) {
+      assert(max(drift$abs_error, na.rm = TRUE) > 1e-3,
+             "如实记录：23 辆口径下旧 PC1 发生漂移（样本敏感性）",
+             sprintf("最大漂移 %.4f", max(drift$abs_error, na.rm = TRUE)))
+    }
+  }
+} else cat("  [SKIP] legacy_compare_reproduction.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "legacy_compare_dropped.csv")
+if (file.exists(f)) {
+  ld <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(ld) == 15L, "旧法丢弃 15 辆", sprintf("实际 %d", nrow(ld)))
+  assert(all(ld$new_rank_global >= 1 & ld$new_rank_global <= 38), "新排名在 [1,38]")
+} else cat("  [SKIP] legacy_compare_dropped.csv 不存在\n")
+
+cat("\n=== 13. 权重模拟器产物（15）===\n")
+p <- file.path(CFG$paths$output, "interactive", "weight_simulator.html")
+if (file.exists(p)) {
+  sz <- file.size(p)
+  assert(sz > 20000 && sz < 500 * 1024, "模拟器体积合理（20KB–500KB）",
+         sprintf("%.1f KB", sz / 1024))
+  h <- paste(readLines(p, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  ext <- length(gregexpr("https?://", h)[[1]])
+  if (ext == 1 && gregexpr("https?://", h)[[1]][1] == -1) ext <- 0
+  assert(ext == 0, "模拟器无外部 http(s) 依赖", sprintf("命中 %d 次", ext))
+  assert(grepl("ZEEWeightCore", h, fixed = TRUE), "含 JS 计算核心")
+} else cat("  [SKIP] weight_simulator.html 不存在\n")
+
 cat("\n=== 结果 ===\n")
 cat(sprintf("通过 %d 项，失败 %d 项\n", pass, fail))
 if (fail > 0) quit(status = 1)

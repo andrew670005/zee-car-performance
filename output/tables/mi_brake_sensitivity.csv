@@ -1,0 +1,7 @@
+scenario,method,n_predictors,predictors,n_folds,n_mask,RMSE,MAE,spearman_pooled,spearman_fold_mean,spearman_fold_sd,coverage_90,mean_ci_width_90,note
+primary_pmm_focus8,pmm,8,spup;weight;width;hp;torque;turbo;form;category,20,8,2.2274231205167325,1.7631593749999996,0.6325173014455029,0.6607142857142858,0.1769770088966489,0.7875,5.747199844531183,主模型（= masking random8 的总体结果）
+alt_norm_focus8,norm,8,spup;weight;width;hp;torque;turbo;form;category,20,8,2.82652658505835,2.066092596874275,0.6731665982983738,0.7047619047619049,0.21231339609097902,0.90625,9.917577162336784,对照：正态线性回归插补；90% 区间更宽、覆盖率更高，但会产生观测范围外的插补值
+no_width_pmm,pmm,7,spup;weight;hp;torque;turbo;form;category,20,8,2.821890630078529,2.2532875,0.33704381163914476,0.511904761904762,0.34576703064296277,0.75,7.001157078222635,消融：去掉 width（后轮轮胎宽度）
+no_turbo_pmm,pmm,7,spup;weight;width;hp;torque;form;category,20,8,2.3708919257185674,1.8961218749999993,0.5519652840225471,0.642857142857143,0.23135832344531226,0.75,5.572997885345564,消融：去掉 turbo
+full_candidate_pmm,pmm,11,weight;hp;torque;maxsp;spup;disp;cyl;turbo;tran;form;level,20,8,3.2929478978284035,2.6264218750000006,0.19315286580599234,0.21904761904761907,0.3457756596101755,0.425,4.1354816874288645,全部候选变量（11 个；category 与 level 完全嵌套，保留 level）
+full_candidate_norm,norm,11,weight;hp;torque;maxsp;spup;disp;cyl;turbo;tran;form;level,20,8,7.3199357734427375,5.409908136816983,0.24096829347146612,0.2940476190476191,0.338068321142509,0.1,11.35087310459817,全部候选变量（11 个） + norm

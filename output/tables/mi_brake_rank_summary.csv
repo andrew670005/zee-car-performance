@@ -1,0 +1,4 @@
+pair,n,spearman,mean_abs_delta,max_abs_delta,max_model,max_delta,note
+main38_vs_sfullMI38,38,0.9404748878433088,2.9473684210526314,9,911 Carrera 4S,9,38 辆；主口径 score vs 38 辆 MI 合并 s_full
+main23_vs_sfullObs23,23,0.908102766798419,2.260869565217391,6,Audi R8,-6,仅 23 辆有观测 bkmr；当前做法（观测内排名） vs 主口径（同样限 23 辆）
+sfullObs23_vs_sfullMI23,23,0.9980237154150197,0.17391304347826086,1,Audi R8,1,仅 23 辆有观测 bkmr；当前 s_full 观测内排名 vs MI 后的 23 辆子排名

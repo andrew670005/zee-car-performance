@@ -1,0 +1,37 @@
+check,pass,detail
+返回结构含 scores/agreement/loo_car/primary/summary,TRUE,"scores, agreement, loo_car, primary, summary"
+scores 长表 = 6 口径 × 38 辆 = 228 行,TRUE,nrow=228
+6 种口径齐全（3 池 × 2 权重基准）,TRUE,"all_minmax, all_percentile, perf_minmax, perf_percentile, era_minmax, era_percentile"
+primary = perf + minmax,TRUE,perf + minmax
+主口径行 is_primary 恰 38 行且 spec = perf_minmax,TRUE,n=38
+"每口径 38 辆、score 有限∈[0,100]、rank 无 NA 且为 1..38 排列并与 score 一致",TRUE,6/6 通过
+grade 无 NA 且均为三级标签之一,TRUE,"Advanced, General, Superior"
+agreement = 5 条 vs_primary + 10 条 pairwise = 15 行,TRUE,"n=15 (vs_primary=5, pairwise=10)"
+"全部 ρ ∈ [-1,1] 且 τ ∈ [-1,1]",TRUE,rho 0.480..0.988; tau 0.374..0.929
+"Top3/Top5/Top10 重叠率与分级一致率 ∈ [0,1]，kappa ∈ [-1,1]",TRUE,kappa 0.169..0.867
+5 条 vs_primary 的 Spearman 与 mean|Δrank| 可由 scores 独立复算,TRUE,
+回归检查：scores_final 与主口径均为 38 行且 Model 集合一致,TRUE,"sf=38, primary=38"
+回归检查：主口径 score 与 scores_final 完全一致（max|Δ| < 1e-9）,TRUE,max|Δ| = 1.42e-14（CSV 往返的浮点误差）
+回归检查：主口径 rank 与 scores_final 完全一致,TRUE,不一致数 = 0
+回归检查：主口径 grade 与 scores_final 完全一致,TRUE,不一致数 = 0
+回归检查：主口径按 rank 排序后的 Model 行序与 scores_final 一致,TRUE,
+loo_car 38 行、Model 唯一、全部字段无 NA,TRUE,"nrow=38, NA=0"
+loo_car$full_rank 与主口径 rank 完全一致,TRUE,不一致数 = 0
+"LOO 自身回填 / Jackknife 名次均在 [1,38]",TRUE,self reinsert: 1..38; jackknife: 1..38
+LOO 自身回填 max|Δ名次| ≤ 1,TRUE,max|Δ| = 1
+"LOO 明细长表 = 38 × 37 = 1,406 行",TRUE,nrow=1406
+LOO 重估效应（权重+min-max）最大 |Δ名次| ≤ 4,TRUE,max = 3
+6 口径集成权重和均为 1（±1e-9）,TRUE,all_minmax=1.000000000000; all_percentile=1.000000000000; era_minmax=1.000000000000; era_percentile=1.000000000000; perf_minmax=1.000000000000; perf_percentile=1.000000000000
+所有方法权重非负、AHP CR < 0.10,TRUE,max AHP CR = 0.0199
+加权离散度诊断 = 6 口径 × 5 指标 = 30 行，各口径 share 和为 1,TRUE,share 和 1.000000..1.000000
+诊断：all_minmax 的 weight 实际离散度贡献 > perf_minmax（22.6% 权重却主导）,TRUE,"all_minmax=56.2%, era_minmax=44.7%, perf_minmax=29.6%"
+"池样本量 all/perf/era = 66,210 / 3,537 / 26,392",TRUE,"all=66,210, perf=3,537, era=26,392"
+resolution = 3 池 × 5 指标 = 15 行，step_pp = 100 / n_available,TRUE,step 0.0024..0.0359 pp
+perf 池各指标可用 n = 3537/3478/2783/3265/3410,TRUE,3537/3478/2783/3265/3410
+分辨率汇总：all 的 IQR < perf 的 IQR（大池步长更细但饱和更严重）,TRUE,"all=9.9 pp, era=15.4 pp, perf=30.1 pp"
+top_sensitive = 5 行且 rank_range 递减；rank_sensitivity 38 行,TRUE,KTM X-BOW GT、Lotus Evora GT410、Civic Type R、718 Boxter S、Lamborgini Revuelto
+导出文件存在：scores / agreement / loo_car,TRUE,D:/赵泽弘作业/ZEE Car Performance/output/tables/pool_sensitivity_scores.csv; D:/赵泽弘作业/ZEE Car Performance/output/tables/pool_sensitivity_agreement.csv; D:/赵泽弘作业/ZEE Car Performance/output/tables/pool_sensitivity_loo_car.csv
+导出回读：scores = 228 行、agreement = 15 行、loo_car = 38 行,TRUE,228 / 15 / 38
+导出回读：scores 中主口径 38 行 score 与内存一致（max|Δ| < 1e-9）,TRUE,
+主图 pool_sensitivity.png 存在且非空（>50KB）,TRUE,"size = 1,333,597 bytes"
+附图 pool_sensitivity_resolution.png 存在且非空（>30KB）,TRUE,"size = 435,689 bytes"

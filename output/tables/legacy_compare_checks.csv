@@ -1,0 +1,24 @@
+scope,check_id,description,target,observed,diff,tolerance,required,passed,note
+old34_n20,top10_max_abs_error,旧报告 Top10 的 PC1 复现值最大绝对误差（逐条 vs 旧 HTML）,0,4.645990404e-08,4.645990403506772e-8,1e-6,TRUE,TRUE,最大误差车型：Mclaren 570S
+old34_n20,top10_rank_exact_matches,旧报告 Top10 名次逐条一致数,10,10,,0,TRUE,TRUE,旧报告顺序 AMG GT BS → … → Mclaren 570S
+old34_n20,top10_membership_matches,旧报告 Top10 成员仍在复现 Top10,10,10,,0,TRUE,TRUE,
+old34_n20,sign_flipped,是否需要对 FactoMineR Dim.1 显式翻符号,FALSE,FALSE,,,TRUE,TRUE,旧报告直接取 Dim.1；本数据 hp 载荷为正，旧报告恰好符号正确
+old34_n20,old_report_sign_correct,旧报告“HP 为正”的假设恰好正确,TRUE,TRUE,,,TRUE,TRUE,仅动力方向正确；weight/brake 方向错误不能靠翻轴修复
+old34_n20,kmo_overall_rounded,KMO overall 与旧报告 0.61 一致（两位小数）,0.61,0.6086082,0.0013918145441695895,0.005,TRUE,TRUE,
+old34_n20,kmo_item_rounded_matches,6 项 KMO 逐项 MSA 两位小数与旧报告一致数,6,6,,0,TRUE,TRUE,
+old34_n20,bartlett_chisq,Bartlett χ² 与旧报告 74.17805 一致,74.17805,74.17805,3.6750220004933e-6,1e-4,TRUE,TRUE,
+old34_n20,bartlett_df,Bartlett df 与旧报告 15 一致,15,15,,0,TRUE,TRUE,
+old34_n20,bartlett_p,Bartlett p 与旧报告 7.966855e-10 一致,7.966855e-10,7.966855366e-10,3.6564975727039294e-17,1e-15,TRUE,TRUE,
+old34_n20,kmeans_sizes_match,旧 KMeans 簇大小与旧报告 6/10/4 一致,6|10|4,6|10|4,,0,TRUE,TRUE,
+old34_n20,kmeans_between_pct,旧 KMeans between_SS/total_SS 与旧报告 55.4% 一致,55.4,55.35309,0,0.05,TRUE,TRUE,未四舍五入值为 55.353%; 旧报告打印 55.4%
+old34_n20,kmeans_ari_category,旧 KMeans 与 category 的 ARI 与旧报告 0.2297297 一致,.2297297,0.2297297,2.9729729705829655e-8,1e-6,TRUE,TRUE,旧报告仅显示 ≈0.23；复现为精确 0.2297297
+old34_n20,kmeans_withinss_max_abs_diff,旧 KMeans withinss 与旧报告三簇值最大绝对差,0,2.227676505e-06,2.2276765054840553e-6,1e-4,TRUE,TRUE,
+old34_n20,kmeans_cluster_labels_match_n,旧 KMeans 20 辆簇标签与旧报告逐车一致数,20,20,,0,TRUE,TRUE,
+old34_n20,kmeans_centers_max_abs_diff,旧 KMeans 簇中心与旧报告 7 位小数值最大绝对差,0,4.479133897e-08,4.4791338971172934e-8,1e-5,TRUE,TRUE,
+all38_n23,top10_max_abs_error_vs_old_values,把新增 3 辆 bkmr 完整车纳入后，旧 Top10 数值的最大漂移（敏感性，非复现失败）,—,0.6963655735,0.6963655734674321,,FALSE,FALSE,漂移最大：BMW M760Li；旧值只对旧 20 辆口径成立
+all38_n23,top10_rank_matches_vs_old,旧 Top10 在 23 辆重算口径中名次不变数,10,2,,,FALSE,FALSE,成员仍是这 10 辆，但 8 辆次序改变（Spearman 0.527 vs 旧报告顺序）
+all38_n23,top10_membership_matches,旧 Top10 成员仍在 23 辆重算 Top10,10,10,,0,TRUE,TRUE,
+all38_n23,sign_flipped,23 辆重算是否需翻轴,FALSE,FALSE,,,TRUE,TRUE,
+all38_n23,spearman_old20_pc1_vs_old23_pc1,同一批 20 辆在 20/23 两套旧 PCA 中的 PC1 Spearman 相关,—,0.9293233,,,FALSE,FALSE,加 3 辆重/慢车后旧 PC1 自身也明显重排；旧排名对样本敏感
+all38_n23,kmeans_sizes,23 辆口径旧 KMeans 簇大小（敏感性）,6|10|4,5|5|13,,,FALSE,FALSE,加 3 辆后由 6/10/4 变为 5/5/13
+all38_n23,kmeans_ari_category,23 辆口径旧 KMeans 与 category ARI（敏感性）,0.2297,0.06929728,0.16043241969816063,,FALSE,FALSE,ARI 由 0.230 降至 0.069；旧聚类不稳定

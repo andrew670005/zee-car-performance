@@ -1,0 +1,9 @@
+target,target_label,subset,comparison,delta_rmse,ci_low,ci_high,p_two_sided,n,B,notes
+nurburgring_lap_sec,Nurburgring,all,v2_stack_vs_v1_nested,-0.2734,-1.1343,0.9353,0.682,129,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+nurburgring_lap_sec,Nurburgring,all,v2_stack_vs_v2_single,-0.9287,-1.5012,-0.5941,0,129,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+nurburgring_lap_sec,Nurburgring,eval_excl_extreme,v2_stack_vs_v1_nested,0.2946,-0.5815,1.2242,0.51,128,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+nurburgring_lap_sec,Nurburgring,eval_excl_extreme,v2_stack_vs_v2_single,-1.1584,-1.6146,-0.6579,0,128,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+top_gear_lap_sec,Top Gear,all,v2_stack_vs_v1_nested,-0.044,-0.1993,0.0927,0.549,213,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+top_gear_lap_sec,Top Gear,all,v2_stack_vs_v2_single,-0.1394,-0.2416,-0.048,0,213,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+lightning_lap_sec,Lightning Lap,all,v2_stack_vs_v1_nested,-0.0274,-0.1423,0.1047,0.617,148,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)
+lightning_lap_sec,Lightning Lap,all,v2_stack_vs_v2_single,-0.1234,-0.2247,-0.0362,0.005,148,2000,negative delta = v2 stack has lower RMSE; paired bootstrap over observations (squared errors averaged over outer repeats)

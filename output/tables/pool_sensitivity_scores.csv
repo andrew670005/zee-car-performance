@@ -1,0 +1,229 @@
+spec,pool,basis,spec_label,is_primary,Model,category,level,score,rank,grade,rank_primary,score_primary,delta_rank,abs_delta_rank,shift_ge3,in_top5,in_top10
+all_minmax,all,minmax,all × minmax,FALSE,Mclaren 570S,Supercar,S,89.77550227610108,1,Superior,8,88.26924355603984,-7,7,TRUE,TRUE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Lamborgini Gallardo,Supercar,S,89.05249548721832,2,Superior,13,85.29173918587799,-11,11,TRUE,TRUE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,KTM X-BOW GT,Supercar,G,89.03158732162692,3,Superior,33,56.07981652203176,-30,30,TRUE,TRUE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari 296 GTB,Supercar,S,88.59592125480636,4,Superior,1,96.21496334089024,3,3,TRUE,TRUE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari 458,Supercar,S,88.1284921630195,5,Superior,11,86.66838429953188,-6,6,TRUE,TRUE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari 488 GTB,Supercar,S,87.91686722712264,6,Superior,2,93.26149940952276,4,4,TRUE,FALSE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Huraran EVO,Supercar,S,87.60828415097221,7,Superior,7,88.8607648894216,0,0,FALSE,FALSE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari F430,Supercar,S,87.41311738316121,8,Superior,17,79.8449922185163,-9,9,TRUE,FALSE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Aventador SVJ,Supercar,S,86.73629092077606,9,Superior,3,92.9056435448201,6,6,TRUE,FALSE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Lotus Evora GT410,Supercar,S,86.13607816723714,10,Superior,29,68.63096296973079,-19,19,TRUE,FALSE,TRUE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari Roma,Supercar,S,85.48131765705254,11,Superior,6,88.96103202315189,5,5,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari LaFerrari,Supercar,S,84.46349405068675,12,Superior,4,90.77718688174461,8,8,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari SF90,Supercar,S,84.15762691338199,13,Superior,5,90.28834670268067,8,8,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari 812,Supercar,S,84.01481905735022,14,Superior,9,88.15917031007224,5,5,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,911 Carrera 4S,Supercar,S,83.59870636644644,15,Advanced,20,77.56932277775596,-5,5,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,AMG GT BS,Supercar,S,83.30827047548487,16,Advanced,10,86.80432508796645,6,6,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,911 Turbo S,Supercar,S,83.17281398375968,17,Advanced,14,84.89924565258328,3,3,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,718 Boxter S,Supercar,S,83.13118448105327,18,Advanced,30,66.1965467335323,-12,12,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Audi R8,Supercar,S,82.46081175910058,19,Advanced,15,81.46501330833775,4,4,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Lamborgini Revuelto,Supercar,S,82.38682928839597,20,Advanced,12,86.26415292153048,8,8,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari 599,Supercar,S,81.90949302294224,21,Advanced,18,79.70995214684973,3,3,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Jaguar F-Type SVR,Supercar,S,81.59131992709652,22,Advanced,19,79.57711478067156,3,3,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,AMG C63 S,Performance_Car,B,81.08952309736044,23,Advanced,16,80.20852661009519,7,7,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Audi RS3,Performance_Car,B,80.79660733718826,24,Advanced,27,69.02916252792633,-3,3,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Honda NSX,Supercar,S,80.78835614798193,25,Advanced,21,76.88109906212479,4,4,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,BMW M4,Performance_Car,B,80.218018886509455,26,Advanced,23,74.32599678481964,3,3,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Civic Type R,Performance_Car,A,79.01981716237619,27,Advanced,34,51.12765003408713,-7,7,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,A45 AMG,Performance_Car,A,78.98715936047256,28,Advanced,32,64.97996029215466,-4,4,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,BMW M5,Performance_Car,C,78.97599931075642,29,Advanced,22,74.52008172634724,7,7,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Ferrari 612,Supercar,S,78.53599438554099,30,Advanced,28,68.73096786675613,2,2,FALSE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,C63 AMG,Performance_Car,B,78.38865476896615,31,Advanced,26,69.1293169067724,5,5,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Audi RS4,Performance_Car,C,78.17481862727209,32,Advanced,31,66.003504598184,1,1,FALSE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Audi RS6,Performance_Car,C,77.22603006551,33,Advanced,24,70.78495943295952,9,9,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,BMW M760Li,Performance_Car,D,76.62857808248455,34,Advanced,25,69.3714860470514,9,9,TRUE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,MINI Clubman JCW,Performance_Car,A,74.29245670261147,35,General,35,43.52566453598273,0,0,FALSE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Benz GLE 450 3.0,Performance_Car,C,69.32349475806318,36,General,36,35.15354832338491,0,0,FALSE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,BMW X5 xDrive40i,Performance_Car,C,68.86122404405089,37,General,37,33.715625947375685,0,0,FALSE,FALSE,FALSE
+all_minmax,all,minmax,all × minmax,FALSE,Benz GLE 450 2.5,Performance_Car,C,68.62678540230938,38,General,38,33.33418058861818,0,0,FALSE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,KTM X-BOW GT,Supercar,G,92.61464575496467,1,Superior,33,56.07981652203176,-32,32,TRUE,TRUE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Mclaren 570S,Supercar,S,79.9892360392158,2,Superior,8,88.26924355603984,-6,6,TRUE,TRUE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Lotus Evora GT410,Supercar,S,79.79712971290942,3,Superior,29,68.63096296973079,-26,26,TRUE,TRUE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Lamborgini Gallardo,Supercar,S,79.61984527844476,4,Superior,13,85.29173918587799,-9,9,TRUE,TRUE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari F430,Supercar,S,78.35139780443875,5,Superior,17,79.8449922185163,-12,12,TRUE,TRUE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari 458,Supercar,S,76.86558131595069,6,Superior,11,86.66838429953188,-5,5,TRUE,FALSE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Huraran EVO,Supercar,S,74.41594032037824,7,Superior,7,88.8607648894216,0,0,FALSE,FALSE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari 296 GTB,Supercar,S,73.96354559082351,8,Superior,1,96.21496334089024,7,7,TRUE,FALSE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,718 Boxter S,Supercar,S,73.5318217404669,9,Superior,30,66.1965467335323,-21,21,TRUE,FALSE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari 488 GTB,Supercar,S,73.29342550006328,10,Superior,2,93.26149940952276,8,8,TRUE,FALSE,TRUE
+all_percentile,all,percentile,all × percentile,FALSE,Aventador SVJ,Supercar,S,70.28495902526537,11,Superior,3,92.9056435448201,8,8,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Civic Type R,Performance_Car,A,69.49551392139364,12,Superior,34,51.12765003408713,-22,22,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari Roma,Supercar,S,68.23735781225157,13,Advanced,6,88.96103202315189,7,7,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,911 Carrera 4S,Supercar,S,68.18851745752124,14,Advanced,20,77.56932277775596,-6,6,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari LaFerrari,Supercar,S,64.25672707427692,15,Advanced,4,90.77718688174461,11,11,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari 812,Supercar,S,64.16179876045453,16,Advanced,9,88.15917031007224,7,7,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Audi RS3,Performance_Car,B,64.14677213391809,17,Advanced,27,69.02916252792633,-10,10,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari SF90,Supercar,S,63.43337073197284,18,Advanced,5,90.28834670268067,13,13,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,911 Turbo S,Supercar,S,62.88274348793708,19,Advanced,14,84.89924565258328,5,5,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Audi R8,Supercar,S,62.675835016932325,20,Advanced,15,81.46501330833775,5,5,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,AMG GT BS,Supercar,S,62.34279663382674,21,Advanced,10,86.80432508796645,11,11,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari 599,Supercar,S,61.56464606199856,22,Advanced,18,79.70995214684973,4,4,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,A45 AMG,Performance_Car,A,60.270872681331966,23,Advanced,32,64.97996029215466,-9,9,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Jaguar F-Type SVR,Supercar,S,60.11415321881824,24,Advanced,19,79.57711478067156,5,5,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Lamborgini Revuelto,Supercar,S,59.394924588595096,25,Advanced,12,86.26415292153048,13,13,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,MINI Clubman JCW,Performance_Car,A,59.281966682191474,26,Advanced,35,43.52566453598273,-9,9,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Honda NSX,Supercar,S,58.66498334975717,27,Advanced,21,76.88109906212479,6,6,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,BMW M4,Performance_Car,B,57.895761728849266,28,Advanced,23,74.32599678481964,5,5,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,AMG C63 S,Performance_Car,B,57.833111435164824,29,Advanced,16,80.20852661009519,13,13,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Ferrari 612,Supercar,S,55.458807616051665,30,Advanced,28,68.73096786675613,2,2,FALSE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Audi RS4,Performance_Car,C,55.324487123924406,31,Advanced,31,66.003504598184,0,0,FALSE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,C63 AMG,Performance_Car,B,54.25377842279877,32,General,26,69.1293169067724,6,6,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,BMW M5,Performance_Car,C,53.4047215344861,33,General,22,74.52008172634724,11,11,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Audi RS6,Performance_Car,C,49.196643672505274,34,General,24,70.78495943295952,10,10,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,BMW M760Li,Performance_Car,D,48.02220284288579,35,General,25,69.3714860470514,10,10,TRUE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,BMW X5 xDrive40i,Performance_Car,C,43.869044419957255,36,General,37,33.715625947375685,-1,1,FALSE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Benz GLE 450 3.0,Performance_Car,C,43.59151129447234,37,General,36,35.15354832338491,1,1,FALSE,FALSE,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,Benz GLE 450 2.5,Performance_Car,C,42.71918137156538,38,General,38,33.33418058861818,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari 296 GTB,Supercar,S,96.21496334089024,1,Superior,1,96.21496334089024,0,0,FALSE,TRUE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari 488 GTB,Supercar,S,93.26149940952276,2,Superior,2,93.26149940952276,0,0,FALSE,TRUE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Aventador SVJ,Supercar,S,92.9056435448201,3,Superior,3,92.9056435448201,0,0,FALSE,TRUE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari LaFerrari,Supercar,S,90.77718688174461,4,Superior,4,90.77718688174461,0,0,FALSE,TRUE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari SF90,Supercar,S,90.28834670268067,5,Superior,5,90.28834670268067,0,0,FALSE,TRUE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari Roma,Supercar,S,88.96103202315189,6,Superior,6,88.96103202315189,0,0,FALSE,FALSE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Huraran EVO,Supercar,S,88.8607648894216,7,Superior,7,88.8607648894216,0,0,FALSE,FALSE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Mclaren 570S,Supercar,S,88.26924355603984,8,Superior,8,88.26924355603984,0,0,FALSE,FALSE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari 812,Supercar,S,88.15917031007224,9,Superior,9,88.15917031007224,0,0,FALSE,FALSE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,AMG GT BS,Supercar,S,86.80432508796645,10,Superior,10,86.80432508796645,0,0,FALSE,FALSE,TRUE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari 458,Supercar,S,86.66838429953188,11,Superior,11,86.66838429953188,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Lamborgini Revuelto,Supercar,S,86.26415292153048,12,Superior,12,86.26415292153048,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Lamborgini Gallardo,Supercar,S,85.29173918587799,13,Superior,13,85.29173918587799,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,911 Turbo S,Supercar,S,84.89924565258328,14,Superior,14,84.89924565258328,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Audi R8,Supercar,S,81.46501330833775,15,Superior,15,81.46501330833775,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,AMG C63 S,Performance_Car,B,80.20852661009519,16,Superior,16,80.20852661009519,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari F430,Supercar,S,79.8449922185163,17,Superior,17,79.8449922185163,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari 599,Supercar,S,79.70995214684973,18,Superior,18,79.70995214684973,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Jaguar F-Type SVR,Supercar,S,79.57711478067156,19,Superior,19,79.57711478067156,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,911 Carrera 4S,Supercar,S,77.56932277775596,20,Advanced,20,77.56932277775596,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Honda NSX,Supercar,S,76.88109906212479,21,Advanced,21,76.88109906212479,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,BMW M5,Performance_Car,C,74.52008172634724,22,Advanced,22,74.52008172634724,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,BMW M4,Performance_Car,B,74.32599678481964,23,Advanced,23,74.32599678481964,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Audi RS6,Performance_Car,C,70.78495943295952,24,Advanced,24,70.78495943295952,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,BMW M760Li,Performance_Car,D,69.3714860470514,25,Advanced,25,69.3714860470514,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,C63 AMG,Performance_Car,B,69.1293169067724,26,Advanced,26,69.1293169067724,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Audi RS3,Performance_Car,B,69.02916252792633,27,Advanced,27,69.02916252792633,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Ferrari 612,Supercar,S,68.73096786675613,28,Advanced,28,68.73096786675613,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Lotus Evora GT410,Supercar,S,68.63096296973079,29,Advanced,29,68.63096296973079,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,718 Boxter S,Supercar,S,66.1965467335323,30,Advanced,30,66.1965467335323,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Audi RS4,Performance_Car,C,66.003504598184,31,Advanced,31,66.003504598184,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,A45 AMG,Performance_Car,A,64.97996029215466,32,Advanced,32,64.97996029215466,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,KTM X-BOW GT,Supercar,G,56.07981652203176,33,Advanced,33,56.07981652203176,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Civic Type R,Performance_Car,A,51.12765003408713,34,General,34,51.12765003408713,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,MINI Clubman JCW,Performance_Car,A,43.52566453598273,35,General,35,43.52566453598273,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Benz GLE 450 3.0,Performance_Car,C,35.15354832338491,36,General,36,35.15354832338491,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,BMW X5 xDrive40i,Performance_Car,C,33.715625947375685,37,General,37,33.715625947375685,0,0,FALSE,FALSE,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,Benz GLE 450 2.5,Performance_Car,C,33.33418058861818,38,General,38,33.33418058861818,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari 296 GTB,Supercar,S,95.40111789987893,1,Superior,1,96.21496334089024,0,0,FALSE,TRUE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari 488 GTB,Supercar,S,92.9537384783147,2,Superior,2,93.26149940952276,0,0,FALSE,TRUE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Aventador SVJ,Supercar,S,92.0552456492503,3,Superior,3,92.9056435448201,0,0,FALSE,TRUE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Mclaren 570S,Supercar,S,90.38164591449737,4,Superior,8,88.26924355603984,-4,4,TRUE,TRUE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Huraran EVO,Supercar,S,90.20350243052232,5,Superior,7,88.8607648894216,-2,2,FALSE,TRUE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari 458,Supercar,S,88.88401847605968,6,Superior,11,86.66838429953188,-5,5,TRUE,FALSE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Lamborgini Gallardo,Supercar,S,87.91416491854788,7,Superior,13,85.29173918587799,-6,6,TRUE,FALSE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari Roma,Supercar,S,87.90318128583408,8,Superior,6,88.96103202315189,2,2,FALSE,FALSE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari LaFerrari,Supercar,S,87.31867920532648,9,Superior,4,90.77718688174461,5,5,TRUE,FALSE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari SF90,Supercar,S,86.53624956187429,10,Superior,5,90.28834670268067,5,5,TRUE,FALSE,TRUE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari 812,Supercar,S,85.49454743553137,11,Superior,9,88.15917031007224,2,2,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari F430,Supercar,S,83.50772718942457,12,Superior,17,79.8449922185163,-5,5,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,AMG GT BS,Supercar,S,83.0107429075714,13,Superior,10,86.80432508796645,3,3,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,911 Turbo S,Supercar,S,82.12410103154872,14,Superior,14,84.89924565258328,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Lamborgini Revuelto,Supercar,S,80.77517879739052,15,Superior,12,86.26415292153048,3,3,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Audi R8,Supercar,S,79.73737012909355,16,Superior,15,81.46501330833775,1,1,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,911 Carrera 4S,Supercar,S,79.5226583328369,17,Superior,20,77.56932277775596,-3,3,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari 599,Supercar,S,77.30982962187743,18,Superior,18,79.70995214684973,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Jaguar F-Type SVR,Supercar,S,75.83716771765262,19,Advanced,19,79.57711478067156,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,AMG C63 S,Performance_Car,B,74.59222835233787,20,Advanced,16,80.20852661009519,4,4,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Lotus Evora GT410,Supercar,S,74.0464506999158,21,Advanced,29,68.63096296973079,-8,8,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Honda NSX,Supercar,S,73.19769806396077,22,Advanced,21,76.88109906212479,1,1,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,718 Boxter S,Supercar,S,71.55951969693123,23,Advanced,30,66.1965467335323,-7,7,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Audi RS3,Performance_Car,B,70.97733749685491,24,Advanced,27,69.02916252792633,-3,3,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,BMW M4,Performance_Car,B,70.53150139832607,25,Advanced,23,74.32599678481964,2,2,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,BMW M5,Performance_Car,C,67.4175156196656,26,Advanced,22,74.52008172634724,4,4,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,A45 AMG,Performance_Car,A,65.45259296803675,27,Advanced,32,64.97996029215466,-5,5,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Ferrari 612,Supercar,S,64.48556414942429,28,Advanced,28,68.73096786675613,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,KTM X-BOW GT,Supercar,G,63.853868950452345,29,Advanced,33,56.07981652203176,-4,4,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,C63 AMG,Performance_Car,B,63.507369567138106,30,Advanced,26,69.1293169067724,4,4,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Audi RS4,Performance_Car,C,62.4144988095158,31,Advanced,31,66.003504598184,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Audi RS6,Performance_Car,C,61.6095750594948,32,Advanced,24,70.78495943295952,8,8,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,BMW M760Li,Performance_Car,D,59.86189092888789,33,Advanced,25,69.3714860470514,8,8,TRUE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Civic Type R,Performance_Car,A,57.157948022553995,34,Advanced,34,51.12765003408713,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,MINI Clubman JCW,Performance_Car,A,47.556554796757645,35,General,35,43.52566453598273,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Benz GLE 450 3.0,Performance_Car,C,30.095944183552945,36,General,36,35.15354832338491,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,BMW X5 xDrive40i,Performance_Car,C,29.59042016255833,37,General,37,33.715625947375685,0,0,FALSE,FALSE,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,Benz GLE 450 2.5,Performance_Car,C,28.15287453694757,38,General,38,33.33418058861818,0,0,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari 296 GTB,Supercar,S,91.30587120228161,1,Superior,1,96.21496334089024,0,0,FALSE,TRUE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Mclaren 570S,Supercar,S,90.0163747169245,2,Superior,8,88.26924355603984,-6,6,TRUE,TRUE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari 488 GTB,Supercar,S,89.80522222198297,3,Superior,2,93.26149940952276,1,1,FALSE,TRUE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Aventador SVJ,Supercar,S,88.83811744205317,4,Superior,3,92.9056435448201,1,1,FALSE,TRUE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Lamborgini Gallardo,Supercar,S,88.63712930089001,5,Superior,13,85.29173918587799,-8,8,TRUE,TRUE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Huraran EVO,Supercar,S,88.36114480996005,6,Superior,7,88.8607648894216,-1,1,FALSE,FALSE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari 458,Supercar,S,88.2933015795051,7,Superior,11,86.66838429953188,-4,4,TRUE,FALSE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari Roma,Supercar,S,86.65495044457577,8,Superior,6,88.96103202315189,2,2,FALSE,FALSE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari LaFerrari,Supercar,S,86.64757187806188,9,Superior,4,90.77718688174461,5,5,TRUE,FALSE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari SF90,Supercar,S,86.3577481556324,10,Superior,5,90.28834670268067,5,5,TRUE,FALSE,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari F430,Supercar,S,86.15020350516683,11,Superior,17,79.8449922185163,-6,6,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari 812,Supercar,S,85.44939663107473,12,Superior,9,88.15917031007224,3,3,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,AMG GT BS,Supercar,S,84.60020130009299,13,Superior,10,86.80432508796645,3,3,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Lamborgini Revuelto,Supercar,S,84.01308535649346,14,Superior,12,86.26415292153048,2,2,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,911 Turbo S,Supercar,S,83.9251962298863,15,Superior,14,84.89924565258328,1,1,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Lotus Evora GT410,Supercar,S,82.45382148519113,16,Advanced,29,68.63096296973079,-13,13,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Audi R8,Supercar,S,82.41855610556996,17,Advanced,15,81.46501330833775,2,2,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,911 Carrera 4S,Supercar,S,82.35967342765427,18,Advanced,20,77.56932277775596,-2,2,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,KTM X-BOW GT,Supercar,G,81.77155352989053,19,Advanced,33,56.07981652203176,-14,14,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,AMG C63 S,Performance_Car,B,81.44514418364577,20,Advanced,16,80.20852661009519,4,4,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari 599,Supercar,S,81.39596012565285,21,Advanced,18,79.70995214684973,3,3,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Jaguar F-Type SVR,Supercar,S,81.26775830697481,22,Advanced,19,79.57711478067156,3,3,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Honda NSX,Supercar,S,80.02500414142746,23,Advanced,21,76.88109906212479,2,2,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,718 Boxter S,Supercar,S,79.44714156371813,24,Advanced,30,66.1965467335323,-6,6,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,BMW M4,Performance_Car,B,78.9359633852413,25,Advanced,23,74.32599678481964,2,2,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,BMW M5,Performance_Car,C,78.32277825297109,26,Advanced,22,74.52008172634724,4,4,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Audi RS3,Performance_Car,B,77.76049173207076,27,Advanced,27,69.02916252792633,0,0,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,C63 AMG,Performance_Car,B,76.323947564779,28,Advanced,26,69.1293169067724,2,2,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Ferrari 612,Supercar,S,76.02061237389597,29,Advanced,28,68.73096786675613,1,1,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Audi RS6,Performance_Car,C,75.76008022989146,30,Advanced,24,70.78495943295952,6,6,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,A45 AMG,Performance_Car,A,75.44281396015293,31,Advanced,32,64.97996029215466,-1,1,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Audi RS4,Performance_Car,C,75.17851175401478,32,Advanced,31,66.003504598184,1,1,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,BMW M760Li,Performance_Car,D,74.7436886425279,33,Advanced,25,69.3714860470514,8,8,TRUE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Civic Type R,Performance_Car,A,73.17337611294793,34,Advanced,34,51.12765003408713,0,0,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,MINI Clubman JCW,Performance_Car,A,68.08701726413307,35,General,35,43.52566453598273,0,0,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Benz GLE 450 3.0,Performance_Car,C,61.23523533565311,36,General,36,35.15354832338491,0,0,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,BMW X5 xDrive40i,Performance_Car,C,60.75248168164515,37,General,37,33.715625947375685,0,0,FALSE,FALSE,FALSE
+era_minmax,era,minmax,era × minmax,FALSE,Benz GLE 450 2.5,Performance_Car,C,60.201780365133025,38,General,38,33.33418058861818,0,0,FALSE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,KTM X-BOW GT,Supercar,G,88.41003839711223,1,Superior,33,56.07981652203176,-32,32,TRUE,TRUE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Mclaren 570S,Supercar,S,86.58480704912452,2,Superior,8,88.26924355603984,-6,6,TRUE,TRUE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Lamborgini Gallardo,Supercar,S,85.70903323943037,3,Superior,13,85.29173918587799,-10,10,TRUE,TRUE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari F430,Supercar,S,83.95384472569778,4,Superior,17,79.8449922185163,-13,13,TRUE,TRUE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari 458,Supercar,S,83.70546276046984,5,Superior,11,86.66838429953188,-6,6,TRUE,TRUE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Lotus Evora GT410,Supercar,S,82.95795689835258,6,Superior,29,68.63096296973079,-23,23,TRUE,FALSE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari 296 GTB,Supercar,S,82.83901558415826,7,Superior,1,96.21496334089024,6,6,TRUE,FALSE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Huraran EVO,Supercar,S,81.94017533956094,8,Superior,7,88.8607648894216,1,1,FALSE,FALSE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari 488 GTB,Supercar,S,81.64090781359516,9,Superior,2,93.26149940952276,7,7,TRUE,FALSE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,Aventador SVJ,Supercar,S,79.01466384322728,10,Superior,3,92.9056435448201,7,7,TRUE,FALSE,TRUE
+era_percentile,era,percentile,era × percentile,FALSE,718 Boxter S,Supercar,S,77.57381511870273,11,Superior,30,66.1965467335323,-19,19,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari Roma,Supercar,S,76.29203986479982,12,Superior,6,88.96103202315189,6,6,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,911 Carrera 4S,Supercar,S,74.71330072698792,13,Superior,20,77.56932277775596,-7,7,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari LaFerrari,Supercar,S,72.83927285848608,14,Advanced,4,90.77718688174461,10,10,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari 812,Supercar,S,72.31409313865095,15,Advanced,9,88.15917031007224,6,6,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari SF90,Supercar,S,72.0145221493899,16,Advanced,5,90.28834670268067,11,11,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Civic Type R,Performance_Car,A,71.75134302431812,17,Advanced,34,51.12765003408713,-17,17,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,911 Turbo S,Supercar,S,70.48701601250475,18,Advanced,14,84.89924565258328,4,4,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,AMG GT BS,Supercar,S,70.14972784620909,19,Advanced,10,86.80432508796645,9,9,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Audi R8,Supercar,S,69.79596482195701,20,Advanced,15,81.46501330833775,5,5,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Audi RS3,Performance_Car,B,69.26200639441169,21,Advanced,27,69.02916252792633,-6,6,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari 599,Supercar,S,68.13298606578581,22,Advanced,18,79.70995214684973,4,4,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Lamborgini Revuelto,Supercar,S,67.23924791385599,23,Advanced,12,86.26415292153048,11,11,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Jaguar F-Type SVR,Supercar,S,66.69285835548861,24,Advanced,19,79.57711478067156,5,5,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Honda NSX,Supercar,S,64.92078009101171,25,Advanced,21,76.88109906212479,4,4,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,A45 AMG,Performance_Car,A,64.84280360073262,26,Advanced,32,64.97996029215466,-6,6,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,AMG C63 S,Performance_Car,B,64.66232193053672,27,Advanced,16,80.20852661009519,11,11,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,BMW M4,Performance_Car,B,63.74056867163489,28,Advanced,23,74.32599678481964,5,5,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,MINI Clubman JCW,Performance_Car,A,61.596281990393585,29,Advanced,35,43.52566453598273,-6,6,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Ferrari 612,Supercar,S,60.19339825174983,30,Advanced,28,68.73096786675613,2,2,FALSE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Audi RS4,Performance_Car,C,59.81708029977626,31,Advanced,31,66.003504598184,0,0,FALSE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,BMW M5,Performance_Car,C,59.33773297931584,32,Advanced,22,74.52008172634724,10,10,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,C63 AMG,Performance_Car,B,59.14199784555589,33,Advanced,26,69.1293169067724,7,7,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Audi RS6,Performance_Car,C,53.599867660634345,34,General,24,70.78495943295952,10,10,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,BMW M760Li,Performance_Car,D,51.8352705102706,35,General,25,69.3714860470514,10,10,TRUE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,BMW X5 xDrive40i,Performance_Car,C,43.16573153567294,36,General,37,33.715625947375685,-1,1,FALSE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Benz GLE 450 3.0,Performance_Car,C,42.79002606518642,37,General,36,35.15354832338491,1,1,FALSE,FALSE,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,Benz GLE 450 2.5,Performance_Car,C,41.48243028676001,38,General,38,33.33418058861818,0,0,FALSE,FALSE,FALSE

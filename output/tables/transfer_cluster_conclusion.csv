@@ -1,0 +1,9 @@
+item,text
+conclusion,外部锚定更稳定、更可复现，但没有解决（只是绕开了）n=38 的聚类不稳定性；在解释力上也不优于内部最佳方法。池上（n=2637，complete-case；剔除 900/3537）五准则仍不一致：silhouette=2、CH=2、gap(1-SE)=4、DB=6、WSS=3；k=2 只是 2/5 的相对多数（最高 silhouette=0.403），不是多数/一致共识，gap 也不指向 k=2。池上 bootstrap ARI=0.970（sd 0.023），38 辆投影 ARI=0.966（sd 0.053，最小 0.885），远高于内部 kmeans/hclust/GMM 的 0.476/0.630/0.322；但这一稳定性来自 n=2637 的大池与分离良好的质心，它只说明“给定池的 k=2 划分，38 辆的标签可重复”，不说明 38 辆自身形成 2 个稳定簇。k=2 锚定把 38 辆分为 C1=9; C2=29；与内部 kmeans/hclust/GMM 的 ARI=0.220/0.628/0.363，与 category/level/grade 的 ARI=0.145/0.280/0.328；作为对照，内部 kmeans/hclust/GMM 对 grade 的 ARI=0.274/0.234/0.731（GMM 最高），外部锚定只优于 kmeans/hclust、明显不及 GMM。与 grade 的 ARI 受 2×3 结构限制，但锚定簇与 grade 存在单调性：C1: General 56%; Advanced 44% | C2: Superior 66%; Advanced 34%；anchor-rank vs score 的 Spearman=0.725（vs grade=0.687）。GMM 后验替代分配与最近质心一致率仅 0.842（ARI=0.333；池上 GMM 与 kmeans 的 ARI=0.274），其与 grade 的 ARI 仅 0.170（低于最近质心锚定的 0.328）——锚定划分本身依赖算法。k=3 敏感性锚定（C1=6; C2=27; C3=5）与 internal kmeans/hclust/GMM 的 ARI=0.205/0.459/0.411，与 grade=0.361；仍不支持 3 档分级。结论：外部锚定可作为“高/低性能”的稳定粗粒度基准与敏感性对照，但不应替代内部 3 簇分析，更不能当作真值；n=38 的簇结构与外部池的簇结构并不一致（池的相对多数解是 2 簇，内部合同为 k=3；19 辆 Supercar 全落在高簇里，其中 10 辆是 Advanced）。
+caveat_1,complete-case 池剔除了 900/3537（25.4%）perf 池车辆；单指标缺失：hp=0，torque=59，maxsp=754，spup=272，weight=127。锚定只在 5 指标齐全的池上定义，可能不代表完整 perf 池。
+caveat_2,gap statistic 在 k=2:8 上并非单峰；1-SE 规则选中 k=4，k=2 只是相对多数。没有“大 n 使五准则一致”这回事。
+caveat_3,池上 bootstrap ARI（n=2637）与 38 辆内部 bootstrap ARI（n=38）不是同一统计量；38 辆投影 ARI=0.966 才是更公平的同口径对照，但它衡量的是池抽样波动，不是 38 辆的簇有效性。
+caveat_4,category / level / grade 的 ARI 只作描述性参照：grade 由同一组 5 指标经外部百分位评分派生，不是独立真值；且 2 簇 vs 3 档的 ARI 上限受 2×3 结构限制。
+caveat_5,“池外异常”是池内相对定义：d1 > 池内 d1 的 95% 分位（2.746）→ 5 辆；d1 > 99% 分位（3.895）→ 0 辆；没有车超出池内最大值。这些车是边缘/极端个例，不是真的落在池的支撑之外。
+caveat_6,GMM 替代分配与最近质心一致率 84.2%（ARI 0.333）；mclust 选 VVV 协方差模型，池上 GMM 与 kmeans 的 ARI 只有 0.274。不同锚定算法会给出不同划分。
+caveat_7,38 辆全部位于池的高性能尾部（38 辆 hp 均值 574.0 vs 池 407.4；38 辆 mean z_hp=+1.12）——高簇锚定是向分布上尾的外推；低簇对 38 辆而言仅 9 辆，处在其上边界。

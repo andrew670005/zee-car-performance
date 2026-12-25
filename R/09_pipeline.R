@@ -14,7 +14,8 @@ suppressPackageStartupMessages({
   library(tidyverse)
 })
 
-PIPELINE_STAGES <- c("data", "score", "robust", "cluster", "laptime", "ml", "viz")
+PIPELINE_STAGES <- c("data", "score", "robust", "cluster", "laptime", "ml", "viz",
+                     "pool_sens", "transfer", "legacy", "mi", "laptime_v2", "simulator")
 
 build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
   results <- list()
@@ -161,6 +162,78 @@ build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
   if (!is.null(score_tbl) && "viz" %in% stages) {
     if (load_module("08_viz.R")) {
       results$figures <- try_stage("viz", render_all_figures(score_tbl, cars))
+    }
+  }
+
+  # ---- 9. 基准池 × 权重基准敏感性（10）----
+  if (!is.null(score_tbl) && "pool_sens" %in% stages) {
+    if (load_module("10_pool_sensitivity.R")) {
+      ps <- try_stage("pool_sens", {
+        r <- run_pool_sensitivity(cars, verbose = verbose)
+        export_pool_sensitivity(r)
+        r
+      })
+      if (!is.null(ps)) results$pool_sens <- ps
+    }
+  }
+
+  # ---- 10. 外部锚定聚类（12）----
+  if ("transfer" %in% stages) {
+    if (load_module("12_transfer_cluster.R")) {
+      tc <- try_stage("transfer", {
+        r <- run_transfer_cluster(cars, verbose = verbose)
+        export_transfer_cluster(r)
+        r
+      })
+      if (!is.null(tc)) results$transfer <- tc
+    }
+  }
+
+  # ---- 11. 旧版对照（14）----
+  if (!is.null(score_tbl) && "legacy" %in% stages) {
+    if (load_module("14_legacy_compare.R")) {
+      lg <- try_stage("legacy", {
+        r <- run_legacy_compare(cars, score_tbl = score_tbl, verbose = verbose)
+        export_legacy_compare(r)
+        r
+      })
+      if (!is.null(lg)) results$legacy <- lg
+    }
+  }
+
+  # ---- 12. 制动维度多重插补（11）----
+  if (!is.null(score_tbl) && "mi" %in% stages) {
+    if (load_module("11_mi_brake.R")) {
+      mi <- try_stage("mi", {
+        r <- run_mi_brake(cars, score_tbl, verbose = verbose)
+        export_mi_brake(r)
+        r
+      })
+      if (!is.null(mi)) results$mi <- mi
+    }
+  }
+
+  # ---- 13. 圈速模型 v2（13）----
+  if ("laptime_v2" %in% stages) {
+    if (load_module("13_laptime_v2.R")) {
+      l2 <- try_stage("laptime_v2", {
+        r <- run_laptime_v2(cars, verbose = verbose)
+        export_laptime_v2(r)
+        r
+      })
+      if (!is.null(l2)) results$laptime_v2 <- l2
+    }
+  }
+
+  # ---- 14. 交互式权重模拟器（15）----
+  if (!is.null(score_tbl) && "simulator" %in% stages) {
+    if (load_module("15_weight_simulator.R")) {
+      sim <- try_stage("simulator", {
+        s <- build_weight_simulator(score_tbl, verbose = verbose)
+        run_weight_simulator_checks(s, verbose = verbose)
+        s
+      })
+      if (!is.null(sim)) results$simulator <- sim
     }
   }
 

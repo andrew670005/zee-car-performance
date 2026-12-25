@@ -1,0 +1,43 @@
+anchor,comparison,comparison_type,n,ari,note
+transfer_kmeans_k2,internal_kmeans,internal_partition,38,0.22036452079206406,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_kmeans_k2,internal_hclust,internal_partition,38,0.6282922330135685,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_kmeans_k2,internal_gmm,internal_partition,38,0.3628920770483242,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_kmeans_k2,category,descriptive_label,38,0.14534648115628793,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+transfer_kmeans_k2,level,descriptive_label,38,0.2797048225366381,descriptive only: A-G platform/class label; not a performance grade
+transfer_kmeans_k2,grade,descriptive_label,38,0.3279004489586759,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+transfer_gmm_k2,internal_kmeans,internal_partition,38,0.17004659480680964,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_gmm_k2,internal_hclust,internal_partition,38,0.15102842393212512,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_gmm_k2,internal_gmm,internal_partition,38,0.1762687936754429,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_gmm_k2,category,descriptive_label,38,0.1280865937535236,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+transfer_gmm_k2,level,descriptive_label,38,0.16036190294997413,descriptive only: A-G platform/class label; not a performance grade
+transfer_gmm_k2,grade,descriptive_label,38,0.17004659480680964,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+transfer_kmeans_k3,internal_kmeans,internal_partition,38,0.20457370517928292,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_kmeans_k3,internal_hclust,internal_partition,38,0.459241658444252,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_kmeans_k3,internal_gmm,internal_partition,38,0.4111429323590181,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_kmeans_k3,category,descriptive_label,38,0.2551787127808561,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+transfer_kmeans_k3,level,descriptive_label,38,0.44209686746026994,descriptive only: A-G platform/class label; not a performance grade
+transfer_kmeans_k3,grade,descriptive_label,38,0.36141832669322715,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+transfer_gmm_k3,internal_kmeans,internal_partition,38,0.2391472158778917,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_gmm_k3,internal_hclust,internal_partition,38,0.5443573547823497,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_gmm_k3,internal_gmm,internal_partition,38,0.17096414342629487,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+transfer_gmm_k3,category,descriptive_label,38,0.10656033912206692,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+transfer_gmm_k3,level,descriptive_label,38,0.20754183379605104,descriptive only: A-G platform/class label; not a performance grade
+transfer_gmm_k3,grade,descriptive_label,38,0.15522962939383564,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+internal_kmeans_k3,internal_hclust,internal_partition,38,0.20510754125052938,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+internal_kmeans_k3,internal_gmm,internal_partition,38,0.20567671121154715,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+internal_kmeans_k3,category,descriptive_label,38,0.11269027803933976,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+internal_kmeans_k3,level,descriptive_label,38,0.14238775137189227,descriptive only: A-G platform/class label; not a performance grade
+internal_kmeans_k3,grade,descriptive_label,38,0.2744045994267777,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+internal_hclust_k3,internal_kmeans,internal_partition,38,0.20510754125052938,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+internal_hclust_k3,internal_gmm,internal_partition,38,0.2580337819246581,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+internal_hclust_k3,category,descriptive_label,38,0.09240551270051325,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+internal_hclust_k3,level,descriptive_label,38,0.15104290748971064,descriptive only: A-G platform/class label; not a performance grade
+internal_hclust_k3,grade,descriptive_label,38,0.23401272156869193,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+internal_gmm_k3,internal_kmeans,internal_partition,38,0.20567671121154715,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+internal_gmm_k3,internal_hclust,internal_partition,38,0.2580337819246581,"05_clustering.R k=3 partition (descriptive comparator, not ground truth)"
+internal_gmm_k3,category,descriptive_label,38,0.5461478929999238,descriptive only: Performance_Car vs Supercar platform label; not a performance grade
+internal_gmm_k3,level,descriptive_label,38,0.5743056408345437,descriptive only: A-G platform/class label; not a performance grade
+internal_gmm_k3,grade,descriptive_label,38,0.7312440000339822,descriptive only: 3-tier grade from scores_final.csv (derived from the same 5 metrics); not independent ground truth
+transfer_kmeans_k2,transfer_kmeans_k3,transfer_variant,38,0.7740388181481024,primary k=2 anchor vs k=3 sensitivity anchor (same 38 cars)
+transfer_kmeans_k2,transfer_gmm_k2,transfer_variant,38,0.3334123503615028,nearest-centroid assignment vs mclust posterior assignment (same k)
+transfer_kmeans_k3,transfer_gmm_k3,transfer_variant,38,0.26784537399412545,nearest-centroid assignment vs mclust posterior assignment (k=3 sensitivity)

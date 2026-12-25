@@ -1,0 +1,12 @@
+car_id,manufacturer,model,year,body_style,hp,flag_type,severity,reason
+571f80de58b08a49,Acura,NSX,2017,Coupe,507.0029010926259,HEV,strong,混动（含电机）；源 propulsion 字段标为 Petrol
+5658908e80b9c6a1,BMW,5 Series ActiveHybrid 5 Steptronic,2013,Sedan,344.6640799865398,HEV,strong,混动（含电机）；源 propulsion 字段标为 Petrol
+e8089dfb3babb54f,BMW,i3,2017,Hatchback,172.40002107413508,BEV/EREV,strong,纯电/增程；源 propulsion 字段误标为 Petrol
+c028d6bc5f79951b,BMW,i8,2014,Coupe,361.6593502028386,PHEV,strong,插电混动；源 propulsion 字段标为 Petrol
+6f3752f589176a18,Chevrolet,Bolt EV,2017,Hatchback,202.71958314001213,BEV,strong,纯电；源 propulsion 字段误标为 Petrol（纯电无档位、扭矩特性不同）
+106bf68ca78d841e,Mercedes-Benz,E-Class E 300 9G-TRONIC EQ Boost,2016,Convertible,318.28742061084404,Mild hybrid (48V),mild,48V 轻混（EQ Boost），仍以燃油为主；仅作提示
+302d26bd1b9c65f8,Mercedes-Benz,E-Class E 350 G-TRONIC EQ Boost,2016,Coupe,318.28742061084404,Mild hybrid (48V),mild,48V 轻混（EQ Boost），仍以燃油为主；仅作提示
+95e88b0d06c31bf7,Mercedes-Benz,E-Class E 450 9G-TRONIC EQ Boost,2016,Convertible,372.12843665607863,Mild hybrid (48V),mild,48V 轻混（EQ Boost），仍以燃油为主；仅作提示
+b5d1778cea532e6b,Tesla,Model S,2012,Sedan,384.77291769700497,BEV,strong,纯电；源 propulsion 字段误标为 Petrol（纯电无档位、扭矩特性不同）
+bec047bb0c635486,Volvo,V60 2.0 T6 Hybrid AT AWD,2018,Wagon,345.7517772803829,PHEV,strong,插电混动；源 propulsion 字段标为 Petrol
+e39216f005dc79e1,Volvo,V60 2.0 T8 Hybrid AT AWD,2018,Wagon,396.4656636058186,PHEV,strong,插电混动；源 propulsion 字段标为 Petrol

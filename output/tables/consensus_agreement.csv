@@ -1,0 +1,7 @@
+spec,pool,basis,spec_label,is_primary,n,spearman_vs_consensus,kendall_vs_consensus,mean_abs_delta_rank,max_abs_delta_rank,mean_delta_rank,n_shift_ge3,share_shift_ge3,top3_overlap,top5_overlap,top10_overlap,n_top5_overlap,n_top10_overlap,closeness_rank,is_closest
+all_minmax,all,minmax,all × minmax,FALSE,38,0.97964766385819,0.9288762446657182,1.105263157894737,11,0,4,0.10526315789473684,0.3333333333333333,0.8,0.8,4,8,1,TRUE
+era_minmax,era,minmax,era × minmax,FALSE,38,0.9768027136448187,0.8862019914651492,1.736842105263158,7,0,11,0.2894736842105263,1,0.8,0.9,4,9,2,FALSE
+perf_percentile,perf,percentile,perf × percentile,FALSE,38,0.9468213152423678,0.852062588904694,2.3157894736842106,15,0,14,0.3684210526315789,0.6666666666666666,0.6,0.9,3,9,3,FALSE
+era_percentile,era,percentile,era × percentile,FALSE,38,0.9225298172666593,0.7809388335704124,3.263157894736842,13,0,19,0.5,0.3333333333333333,0.6,0.8,3,8,4,FALSE
+all_percentile,all,percentile,all × percentile,FALSE,38,0.8721960827223983,0.7098150782361308,4.157894736842105,15,0,21,0.5526315789473685,0.3333333333333333,0.4,0.7,2,7,5,FALSE
+perf_minmax,perf,minmax,perf × minmax,TRUE,38,0.8299595141700404,0.6642958748221905,4.894736842105263,19,0,28,0.7368421052631579,0.6666666666666666,0.4,0.7,2,7,6,FALSE

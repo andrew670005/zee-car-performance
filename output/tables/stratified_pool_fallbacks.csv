@@ -1,0 +1,3 @@
+threshold,level,stratum,n,min_n_required,action,target,reason
+150,raw_body_style,Targa,22,30,merge_to_similar_body,Convertible,原始车身层 n<30，按 16 模块 body_group 约定合并
+250,raw_body_style,Targa,21,30,merge_to_similar_body,Convertible,原始车身层 n<30，按 16 模块 body_group 约定合并

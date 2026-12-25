@@ -1,0 +1,43 @@
+check,pass,detail
+返回结构含 consensus / stability / agreement / classes / summary,TRUE,"consensus, stability, agreement, classes, summary"
+consensus 38 行、Model 唯一、无 NA,TRUE,"nrow=38, dup=0, NA=0"
+consensus_rank 无 NA、为 1..38 排列,TRUE,1..38
+6 个口径 rank 列齐全且均为 1..38 排列,TRUE,"all_minmax, all_percentile, perf_minmax, perf_percentile, era_minmax, era_percentile"
+"6 个口径 score 列齐全、有限且 ∈ [0,100]",TRUE,6/6
+回归：6 口径 rank / score 与 pool_sensitivity_scores.csv 完全一致,TRUE,"max|Δrank|=0, max|Δscore|=1.42109e-14"
+回归：主口径 rank / score / grade 与 scores_final.csv 一致,TRUE,max|Δscore|=1.42109e-14
+rank_min / rank_max = 6 口径名次的最小/最大，且区间包含全部 6 个口径名次,TRUE,"min=1..38, max=8..38"
+rank_range = rank_max - rank_min；rank_sd 与 6 口径 sd 一致；n_top10 = rank<=10 的次数,TRUE,range max=32; sd max=14.62
+4 种聚合 rank 列齐全、均无 NA 且为 1..38 排列,TRUE,"consensus_rank_median, consensus_rank_mean, consensus_rank_borda, consensus_rank_score_median"
+consensus_rank 即 mean rank / Borda 规范共识；Borda 与 mean rank 排序完全相同,TRUE,identical
+4 种聚合两两 Spearman > 0.90（冒烟硬门槛）,TRUE,"min=0.983, range=0.983-1.000"
+4 种聚合两两 Kendall > 0.85,TRUE,min=0.900
+聚合两两比较表 = 10 对，且与 ranking 独立复算一致,TRUE,n=10
+classes 38 行、Model 集合与 consensus 一致、四类计数和为 38,TRUE,"robust_head:7, robust_tail:9, spec_sensitive:8, stable_middle:14"
+分类判据与阈值自洽（按阈值重算类别一致）,TRUE,exact
+稳健头部 7 辆（n_top10>=4 & 非高敏感），bootstrap P(top10)>=0.99；共识 Top-10 的 P(top10)>=0.90，第 11 位 <0.10,TRUE,Mclaren 570S、Ferrari 296 GTB、Ferrari 488 GTB、Lamborgini Gallardo、Ferrari 458、Aventador SVJ、Huraran EVO
+口径敏感 8 辆且含 KTM X-BOW GT / Lotus Evora GT410；KTM range=32、Lotus range=26,TRUE,Ferrari F430、Ferrari SF90、Lotus Evora GT410、KTM X-BOW GT、Lamborgini Revuelto、718 Boxter S、AMG C63 S、Civic Type R
+稳健尾部 9 辆；稳健中段 14 辆；稳健核心 16 辆,TRUE,"tail=9, middle=14, core=16"
+"agreement = 6 行（每口径一行）且 ρ / τ ∈ [-1,1]",TRUE,rho 0.830-0.980
+agreement 的 ρ / mean|Δrank| / max|Δ| 可由 consensus 与 6 口径 rank 独立复算,TRUE,
+最接近共识的口径 = all_minmax，主口径 perf_minmax 不是最接近（closeness_rank=6）,TRUE,"closest=all_minmax (rho=0.980, mean|Δ|=1.11); primary rho=0.830, mean|Δ|=4.89"
+primary_diagnosis 与 agreement 一致；|Δ|>=5 共 17 辆（9 高估 + 8 低估）,TRUE,"rho=0.830, mean|Δ|=4.89, max=19, n_ge3=28"
+LOO-spec = 5 聚合 × 6 口径 = 30 行,TRUE,n=30
+推荐聚合 mean rank / Borda 的 LOO-spec 平均|Δ| 最小（0.73）,TRUE,mean_rank=0.728; min=0.728
+aggregation_stability 5 行；canonical 与 recommended 均为 mean_rank,TRUE,"median_rank, mean_rank, borda, score_median, score_trim"
+stability 38 行、无 NA、bootstrap 列齐全,TRUE,"nrow=38, NA=0"
+"bootstrap 95% 区间 [q025,q975] 在 1..38 内且 q025<=q975；SD 有限",TRUE,consensus CI width 0.00-8.00; primary 0.00-12.00
+关键结论：共识 bootstrap SD 均值 < 主口径 bootstrap SD 均值（共识更稳），且多数车共识 SD 更小,TRUE,consensus mean SD=0.789 vs primary 1.493 (ratio 0.53); cars consensus lower=31/38
+配对 Wilcoxon p < 0.001；6 个单口径中仅 all_percentile 平均 SD 低于共识（口径离群者）,TRUE,p=7.9e-06; n_specs_lower=1; min spec SD=0.629 (all_percentile)
+bootstrap summary = 5 共识 + 6 单口径 = 11 行；canonical 行 = mean_rank,TRUE,n=11
+bootstrap draws = 38 × n_boot 行、iter 覆盖 1..n_boot,TRUE,n=19000
+common-shock 敏感性：共识 mean SD 仍略低于主口径，但优势收窄（1.45 vs 1.52）,TRUE,independent:consensus_mean_rank:0.79; independent:consensus_median_rank:1.13; independent:primary:1.49; common_shock:consensus_mean_rank:1.45; common_shock:consensus_median_rank:1.74; common_shock:primary:1.52
+stability 的 consensus_rank / primary_rank 与 ranking 表一致,TRUE,identical
+stability 的 bootstrap SD 排名与 summary 独立复算一致（均值）,TRUE,0.789 / 1.493
+answers 含核心问题回答（明确 YES）且 takeaways 非空,TRUE,takeaways=8
+key_values 表包含 38 / mean_rank / closest_spec=all_minmax / primary_is_closest=FALSE,TRUE,n=32
+导出文件存在：ranking / stability / agreement / classes / 聚合 / bootstrap / 图,TRUE,
+导出回读：ranking=38、stability=38、agreement=6、classes=38 行,TRUE,38 / 38 / 6 / 38
+导出回读：ranking 的 consensus_rank 与内存一致且为 1..38 排列,TRUE,
+主图 consensus_ranking_interval.png 存在且 > 100KB,TRUE,"size=527,370 bytes"
+附图 consensus_bootstrap_stability.png 存在且 > 100KB,TRUE,"size=763,874 bytes"

@@ -1,0 +1,11 @@
+consensus_rank,Model,stability_class,rank_min,rank_max,rank_range,rank_sd,n_top10,n_bottom10,consensus_boot_p_top10,consensus_score,primary_rank,primary_minus_consensus_rank,primary_bias
+1,Mclaren 570S,robust_head,1,8,7,2.562550812504343,6,0,1,89.02237291607045,8,7,underrated_by_primary
+2,Ferrari 296 GTB,robust_head,1,8,7,3.2041639575194445,6,0,1,89.95089622854398,1,-1,aligned
+3,Ferrari 488 GTB,robust_head,2,10,8,3.559026084010437,6,0,1,88.86104472455281,2,-1,aligned
+4,Lamborgini Gallardo,robust_head,2,13,11,3.9832984656772417,5,0,1,86.81159907898913,13,9,underrated_by_primary
+5,Ferrari 458,robust_head,5,11,6,2.250925735484551,5,0,1,87.39843823127569,11,6,underrated_by_primary
+6,Aventador SVJ,robust_head,3,11,8,3.723797345005051,5,0,1,87.78720418141461,3,-3,overrated_by_primary
+7,Huraran EVO,robust_head,5,8,3,1.0327955589886444,6,0,1,87.98471448046612,7,0,aligned
+8,Ferrari F430,spec_sensitive,4,17,13,4.847679857416329,3,0,0.918,83.73078595756118,17,9,underrated_by_primary
+9,Ferrari Roma,stable_middle,6,13,7,2.7325202042558927,3,0,0.998,86.06813405081417,6,-3,overrated_by_primary
+10,Ferrari LaFerrari,stable_middle,4,15,11,4.03732584763727,3,0,0.98,85.55553296437432,4,-6,overrated_by_primary

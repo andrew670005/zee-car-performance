@@ -1,0 +1,191 @@
+Model,metric,pct_stratified,pct_unstratified,stratum,stratum_n,fallback,stratum_rule,body_style,body_group,source,direction,pool_n,fallback_reason,value
+Audi RS3,hp,81.6350028785262,78.29351535836177,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,400
+Audi RS3,torque,78.41105354058722,76.36518771331058,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,500
+Audi RS3,maxsp,96.77605066206102,90.27303754266211,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,290
+Audi RS3,spup,97.49568221070811,93.31058020477816,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,3.8
+Audi RS3,weight,58.721934369602764,56.774744027303754,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,1595
+Audi RS4,hp,92.32456140350877,83.90784982935153,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,450
+Audi RS4,torque,93.20175438596492,85.4778156996587,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,600
+Audi RS4,maxsp,99.12280701754386,90.27303754266211,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,290
+Audi RS4,spup,96.71052631578948,92.66211604095562,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,lower,5860,,3.84
+Audi RS4,weight,16.8859649122807,27.440273037542667,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,lower,5860,,1840
+Audi RS6,hp,98.46491228070175,95.39249146757679,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,600
+Audi RS6,torque,98.90350877192982,97.42320819112628,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,800
+Audi RS6,maxsp,99.12280701754386,91.80034129692832,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,300
+Audi RS6,spup,98.90350877192982,96.160409556314,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,lower,5860,,3.47
+Audi RS6,weight,1.5350877192982466,7.662116040955638,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,lower,5860,,2195
+Audi R8,hp,88.03222094361335,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,620
+Audi R8,torque,69.50517836593787,84.93174061433447,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,570
+Audi R8,maxsp,93.67088607594937,98.53242320819113,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,331
+Audi R8,spup,92.11737629459148,98.13139931740615,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.1
+Audi R8,weight,34.29228998849253,46.569965870307165,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1665
+BMW M5,hp,99.13644214162349,96.97952218430034,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,626
+BMW M5,torque,95.62464018422568,95.46075085324232,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,750
+BMW M5,maxsp,97.43811168681636,91.80034129692832,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,300
+BMW M5,spup,99.07887161773172,96.160409556314,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,3.45
+BMW M5,weight,18.307426597582037,19.16382252559727,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,1950
+BMW M760Li,hp,98.21531375935521,95.8532423208191,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,610
+BMW M760Li,torque,96.89119170984456,97.42320819112628,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,800
+BMW M760Li,maxsp,97.43811168681636,91.80034129692832,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,300
+BMW M760Li,spup,98.10017271157167,94.20648464163823,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,3.7
+BMW M760Li,weight,3.2239493379389756,4.948805460750847,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,2320
+BMW M4,hp,75.14384349827388,90.42662116040955,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,530
+BMW M4,torque,79.40161104718067,89.88054607508532,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,650
+BMW M4,maxsp,71.97928653624857,91.80034129692832,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,300
+BMW M4,spup,84.57997698504028,95.97269624573379,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.5
+BMW M4,weight,18.642117376294593,32.491467576791806,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1780
+A45 AMG,hp,93.97810218978103,81.10921501706484,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,higher,5860,,421
+A45 AMG,torque,90.51094890510949,76.36518771331058,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,higher,5860,,500
+A45 AMG,maxsp,94.61678832116789,86.0580204778157,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,higher,5860,,270
+A45 AMG,spup,97.26277372262774,91.55290102389078,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,lower,5860,,3.95
+A45 AMG,weight,17.518248175182478,44.88054607508533,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,lower,5860,,1677
+C63 AMG,hp,91.59470351180195,88.839590443686,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,510
+C63 AMG,torque,93.32181922855499,93.44709897610922,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,700
+C63 AMG,maxsp,96.77605066206102,90.27303754266211,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,290
+C63 AMG,spup,95.56706966033391,90.46075085324232,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,4.07
+C63 AMG,weight,23.02820955670697,23.293515358361773,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,1883
+AMG GT BS,hp,96.43268124280783,99.21501706484642,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,730
+AMG GT BS,torque,95.1668584579977,97.42320819112628,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,800
+AMG GT BS,maxsp,89.12543153049482,97.39761092150171,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,325
+AMG GT BS,spup,90.1035673187572,97.65358361774744,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.2
+AMG GT BS,weight,31.18527042577675,43.32764505119454,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1690
+Civic Type R,hp,80.47445255474453,60.42662116040955,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,higher,5860,,300
+Civic Type R,torque,85.03649635036497,66.53583617747441,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,higher,5860,,420
+Civic Type R,maxsp,94.98175182481752,86.45904436860069,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,higher,5860,,272
+Civic Type R,spup,81.11313868613138,68.66894197952219,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,lower,5860,,5.7
+Civic Type R,weight,50.36496350364963,83.00341296928327,Hatchback,548,FALSE,exact_body_group,Hatchback,Hatchback,own,lower,5860,,1440
+Honda NSX,hp,82.85385500575374,94.01023890784982,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,573
+Honda NSX,torque,77.56041426927503,88.89078498293516,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,645
+Honda NSX,maxsp,77.56041426927503,94.06996587030717,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,308
+Honda NSX,spup,87.22669735327963,96.87713310580205,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.37
+Honda NSX,weight,21.403912543153055,34.21501706484642,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1766
+911 Turbo S,hp,83.88952819332566,94.57337883959045,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,581
+911 Turbo S,torque,86.99654775604142,93.44709897610922,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,700
+911 Turbo S,maxsp,92.98043728423475,98.37883959044369,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,330
+911 Turbo S,spup,93.55581127733026,98.63481228668942,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,2.98
+911 Turbo S,weight,33.716915995397,45.955631399317404,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1670
+Mclaren 570S,hp,82.27848101265823,93.73720136518772,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,570
+Mclaren 570S,torque,70.77100115074799,85.4778156996587,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,600
+Mclaren 570S,maxsp,90.96662830840046,97.84129692832765,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,328
+Mclaren 570S,spup,92.9228998849252,98.41296928327645,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3
+Mclaren 570S,weight,87.22669735327963,92.73037542662117,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1344
+911 Carrera 4S,hp,60.75949367088607,83.90784982935153,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,450
+911 Carrera 4S,torque,60.98964326812428,80.580204778157,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,530
+911 Carrera 4S,maxsp,76.12197928653625,93.5580204778157,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,306
+911 Carrera 4S,spup,90.1035673187572,97.65358361774744,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.2
+911 Carrera 4S,weight,56.15650172612198,66.74061433447099,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1535
+718 Boxter S,hp,59.382151029748286,72.8839590443686,Convertible,874,FALSE,exact_body_group,Convertible,Convertible,own,higher,5860,,350
+718 Boxter S,torque,54.34782608695652,66.53583617747441,Convertible,874,FALSE,exact_body_group,Convertible,Convertible,own,higher,5860,,420
+718 Boxter S,maxsp,74.48512585812357,89.15529010238907,Convertible,874,FALSE,exact_body_group,Convertible,Convertible,own,higher,5860,,285
+718 Boxter S,spup,83.06636155606407,90.46075085324232,Convertible,874,FALSE,exact_body_group,Convertible,Convertible,own,lower,5860,,4.08
+718 Boxter S,weight,84.66819221967964,86.48464163822526,Convertible,874,FALSE,exact_body_group,Convertible,Convertible,own,lower,5860,,1410
+KTM X-BOW GT,hp,49.19908466819222,66.19453924914676,Convertible,874,FALSE,body_group_by_design,Roadster,Convertible,own,higher,5860,,320
+KTM X-BOW GT,torque,52.74599542334096,65.46075085324232,Convertible,874,FALSE,body_group_by_design,Roadster,Convertible,own,higher,5860,,400
+KTM X-BOW GT,maxsp,19.736842105263158,46.67235494880546,Convertible,874,FALSE,body_group_by_design,Roadster,Convertible,own,higher,5860,,231
+KTM X-BOW GT,spup,87.5858123569794,93.31058020477816,Convertible,874,FALSE,body_group_by_design,Roadster,Convertible,own,lower,5860,,3.8
+KTM X-BOW GT,weight,99.19908466819221,99.88054607508532,Convertible,874,FALSE,body_group_by_design,Roadster,Convertible,own,lower,5860,,860
+AMG C63 S,hp,99.94242947610823,98.63481228668942,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,680
+AMG C63 S,torque,99.94242947610823,99.81228668941979,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,1020
+AMG C63 S,maxsp,95.33678756476684,87.87542662116041,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,higher,5860,,280
+AMG C63 S,spup,99.36672423719055,96.6467576791809,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,3.4
+AMG C63 S,weight,30.051813471502584,30.61433447098976,Sedan,1737,FALSE,exact_body_group,Sedan,Sedan,own,lower,5860,,1800
+Lotus Evora GT410,hp,56.27157652474108,80.63139931740615,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,416
+Lotus Evora GT410,torque,45.45454545454545,66.53583617747441,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,420
+Lotus Evora GT410,maxsp,63.521288837744535,87.87542662116041,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,280
+Lotus Evora GT410,spup,66.28308400460298,89.01023890784982,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,4.2
+Lotus Evora GT410,weight,93.32566168009205,95.8532423208191,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1292
+Jaguar F-Type SVR,hp,82.96892980437285,94.04436860068259,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,575
+Jaguar F-Type SVR,torque,86.99654775604142,93.44709897610922,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,700
+Jaguar F-Type SVR,maxsp,88.14729574223244,97.03924914675768,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,322
+Jaguar F-Type SVR,spup,77.44533947065592,93.6518771331058,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.74
+Jaguar F-Type SVR,weight,26.23705408515535,38.37883959044368,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1730
+Huraran EVO,hp,91.59953970080552,97.84982935153583,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,640
+Huraran EVO,torque,70.77100115074799,85.4778156996587,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,600
+Huraran EVO,maxsp,89.12543153049482,97.39761092150171,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,325
+Huraran EVO,spup,94.70655926352129,98.9419795221843,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,2.9
+Huraran EVO,weight,71.5765247410817,82.0136518771331,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1450
+Lamborgini Revuelto,hp,99.5397008055236,99.91467576791808,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,1016
+Lamborgini Revuelto,torque,95.1668584579977,97.42320819112628,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,807
+Lamborgini Revuelto,maxsp,98.44649021864211,99.70136518771331,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,350
+Lamborgini Revuelto,spup,98.96432681242808,99.81228668941979,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,2.5
+Lamborgini Revuelto,weight,20.368239355581125,33.31058020477816,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1772
+Aventador SVJ,hp,97.69850402761796,99.55631399317406,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,770
+Aventador SVJ,torque,89.06789413118527,94.16382252559727,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,720
+Aventador SVJ,maxsp,98.44649021864211,99.70136518771331,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,350
+Aventador SVJ,spup,96.72036823935558,99.419795221843,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,2.8
+Aventador SVJ,weight,57.192174913693904,68.39590443686006,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1525
+Lamborgini Gallardo,hp,82.27848101265823,93.73720136518772,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,570
+Lamborgini Gallardo,torque,64.44188722669735,82.09897610921502,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,540
+Lamborgini Gallardo,maxsp,85.385500575374,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,320
+Lamborgini Gallardo,spup,86.53624856156502,96.6467576791809,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.4
+Lamborgini Gallardo,weight,87.22669735327963,92.76450511945393,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1340
+Ferrari F430,hp,72.38204833141542,88.839590443686,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,510
+Ferrari F430,torque,54.54545454545455,74.55631399317406,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,470
+Ferrari F430,maxsp,85.385500575374,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,320
+Ferrari F430,spup,81.93325661680092,95.14505119453925,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.6
+Ferrari F430,weight,85.7307249712313,92.08191126279864,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1350
+Ferrari 458,hp,85.8457997698504,95.56313993174061,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,605
+Ferrari 458,torque,64.44188722669735,82.09897610921502,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,540
+Ferrari 458,maxsp,89.12543153049482,97.39761092150171,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,325
+Ferrari 458,spup,92.9228998849252,98.41296928327645,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3
+Ferrari 458,weight,78.59608745684696,87.67918088737201,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1395
+Ferrari 599,hp,88.03222094361335,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,620
+Ferrari 599,torque,73.87802071346375,87.25255972696246,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,608
+Ferrari 599,maxsp,92.98043728423475,98.37883959044369,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,330
+Ferrari 599,spup,78.88377445339471,94.20648464163823,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.7
+Ferrari 599,weight,31.18527042577675,43.32764505119454,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1690
+Ferrari 612,hp,76.52474108170311,91.12627986348123,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,540
+Ferrari 612,torque,69.96547756041427,85.20477815699658,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,588
+Ferrari 612,maxsp,85.385500575374,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,320
+Ferrari 612,spup,66.28308400460298,89.01023890784982,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,4.2
+Ferrari 612,weight,15.420023014959725,27.440273037542667,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1840
+Ferrari 812,hp,98.15880322209436,99.64163822525597,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,800
+Ferrari 812,torque,87.80207134637514,93.63481228668942,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,718
+Ferrari 812,maxsp,96.49021864211737,99.2320819112628,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,340
+Ferrari 812,spup,92.9228998849252,98.41296928327645,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3
+Ferrari 812,weight,37.51438434982739,49.59044368600683,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1645
+Ferrari 488 GTB,hp,94.13118527042577,98.49829351535836,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,670
+Ferrari 488 GTB,torque,91.71461449942463,95.64846416382252,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,760
+Ferrari 488 GTB,maxsp,92.98043728423475,98.37883959044369,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,330
+Ferrari 488 GTB,spup,92.9228998849252,98.41296928327645,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3
+Ferrari 488 GTB,weight,66.97353279631761,77.66211604095562,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1475
+Ferrari Roma,hp,88.03222094361335,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,620
+Ferrari Roma,torque,91.71461449942463,95.64846416382252,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,760
+Ferrari Roma,maxsp,85.385500575374,96.4334470989761,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,320
+Ferrari Roma,spup,86.53624856156502,96.6467576791809,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3.4
+Ferrari Roma,weight,53.27963176064442,63.13993174061434,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1556
+Ferrari 296 GTB,hp,98.84925201380898,99.77815699658703,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,830
+Ferrari 296 GTB,torque,99.30955120828538,99.86348122866895,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,1055
+Ferrari 296 GTB,maxsp,92.98043728423475,98.37883959044369,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,330
+Ferrari 296 GTB,spup,94.70655926352129,98.9419795221843,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,2.9
+Ferrari 296 GTB,weight,68.58457997698504,78.80546075085324,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1470
+Ferrari SF90,hp,99.42462600690449,99.89761092150171,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,1000
+Ferrari SF90,torque,96.77790563866513,98.43003412969283,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,900
+Ferrari SF90,maxsp,96.49021864211737,99.2320819112628,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,340
+Ferrari SF90,spup,98.96432681242808,99.81228668941979,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,2.5
+Ferrari SF90,weight,33.716915995397,45.955631399317404,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1670
+Ferrari LaFerrari,hp,99.30955120828538,99.88054607508532,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,963
+Ferrari LaFerrari,torque,98.15880322209436,99.16382252559727,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,1000
+Ferrari LaFerrari,maxsp,98.44649021864211,99.70136518771331,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,higher,5860,,350
+Ferrari LaFerrari,spup,92.9228998849252,98.41296928327645,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,3
+Ferrari LaFerrari,weight,36.478711162255465,48.95904436860068,Coupe,869,FALSE,exact_body_group,Coupe,Coupe,own,lower,5860,,1650
+MINI Clubman JCW,hp,73.02631578947368,54.522184300341294,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,272
+MINI Clubman JCW,torque,85.74561403508773,70.81911262798634,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,450
+MINI Clubman JCW,maxsp,88.8157894736842,75.10238907849829,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,higher,5860,,250
+MINI Clubman JCW,spup,83.22368421052632,70.8617747440273,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,lower,5860,,5.5
+MINI Clubman JCW,weight,49.780701754385966,53.63481228668942,Wagon,456,FALSE,exact_body_group,Wagon,Wagon,own,lower,5860,,1615
+BMW X5 xDrive40i,hp,79.14244186046511,70.54607508532423,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,340
+BMW X5 xDrive40i,torque,76.96220930232558,70.81911262798634,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,450
+BMW X5 xDrive40i,maxsp,92.51453488372093,75.10238907849829,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,250
+BMW X5 xDrive40i,spup,87.28197674418604,69.38566552901024,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,lower,5860,,5.64
+BMW X5 xDrive40i,weight,18.82267441860465,6.672354948805463,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,lower,5860,,2240
+Benz GLE 450 3.0,hp,84.30232558139535,75.01706484641639,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,367
+Benz GLE 450 3.0,torque,81.3953488372093,76.36518771331058,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,500
+Benz GLE 450 3.0,maxsp,92.51453488372093,75.10238907849829,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,250
+Benz GLE 450 3.0,spup,85.02906976744185,65.46928327645051,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,lower,5860,,5.91
+Benz GLE 450 3.0,weight,15.91569767441861,5.443686006825942,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,lower,5860,,2300
+Benz GLE 450 2.5,hp,84.30232558139535,75.01706484641639,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,367
+Benz GLE 450 2.5,torque,81.3953488372093,76.36518771331058,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,500
+Benz GLE 450 2.5,maxsp,92.51453488372093,75.10238907849829,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,higher,5860,,250
+Benz GLE 450 2.5,spup,82.12209302325581,60.90443686006826,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,lower,5860,,6.25
+Benz GLE 450 2.5,weight,12.063953488372093,4.1808873720136575,SUV/Crossover,1376,FALSE,exact_body_group,SUV,SUV/Crossover,own,lower,5860,,2369

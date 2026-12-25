@@ -1,0 +1,10 @@
+body_style,body_group,n_150,merge_rule,n_250,min_n_required,lt_min_n_150,lt_min_n_250
+Coupe,Coupe,869,原始车身层,626,30,FALSE,FALSE
+Convertible,Convertible,708,原始车身层,499,30,FALSE,FALSE
+Hatchback,Hatchback,548,原始车身层,171,30,FALSE,FALSE
+Sedan,Sedan,1737,原始车身层,902,30,FALSE,FALSE
+Wagon,Wagon,456,原始车身层,178,30,FALSE,FALSE
+SUV,SUV/Crossover,289,原始车身层,209,30,FALSE,FALSE
+Crossover,SUV/Crossover,1087,按 16 模块 body_group 约定并入 SUV/Crossover,444,30,FALSE,FALSE
+Roadster,Convertible,144,按 16 模块 body_group 约定并入 Convertible,78,30,FALSE,FALSE
+Targa,Convertible,22,n=22<30：并入 Convertible（相近车身）,21,30,TRUE,TRUE

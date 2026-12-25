@@ -15,6 +15,6 @@ rank 与 score 一致（ties.method='min'）,TRUE,"identical(rank, rank(-score, 
 旧 38 辆口径与当前 scores.csv 一致,TRUE,max|Δscore|=1.42e-14（对照 38 辆）
 方法一致性 Spearman 矩阵完整（7×7，无 NA）,TRUE,7×7 对称；最小非对角=0.591
 合并集稳健性 CI 覆盖点估计（rank & score）,TRUE,iters=2000；rank CI 覆盖=100.0%，score CI 覆盖=100.0%；grade_stability 行数=5898
-稳健性只跑可行规模的 iters（试跑→正式）,TRUE,pilot=200 次 11.5s；正式=2000 次 36.7s；note=正式 iters = 2000（= CFG 默认），合并集全量可行；试跑 200 次 11.5s，正式 36.7s。
+稳健性只跑可行规模的 iters（试跑→正式）,TRUE,pilot=200 次 5.9s；正式=2000 次 23.5s；note=正式 iters = 2000（= CFG 默认），合并集全量可行；试跑 200 次 5.9s，正式 23.5s。
 同级组：可用时 38 辆齐全；缺失时干净降级,TRUE,peer_group 可用，38/38 有组内排名
 SUV 校准池限制已量化（perf 池 SUV=0；有替代池敏感性）,TRUE,自有 SUV=3；perf 池 SUV/Crossover=0；SUV 池敏感性 12 行

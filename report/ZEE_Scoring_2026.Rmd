@@ -786,9 +786,256 @@ if (!is.null(si)) {
 > **建议双口径报告**：旧 38 辆分数/名次用于"固有性能排序"；
 > 合并集分数/百分位用于"在全市场中的位置"，但**档位只作描述且必须附切点与构成说明**。
 
-# 23. 局限与后续
+# 23. 优化一：车身类型分层百分位（修复 SUV 校准池错配）
 
-1. **⚠️ 完整 38 辆排名不稳健（最重要局限）**：跨基准池/权重基准，ρ 最低仅 0.48，Top10 重叠最低 40%，**第一名会变**。可以较有底气报告的只有"perf 池下 Top3 对权重基准不变"。详见第 13 节。
+```{r stratified, results='asis'}
+suv <- read_tbl("stratified_suv_check.csv")
+if (!is.null(suv)) {
+  suv %>% select(any_of(c("Model", "body_group", "stratum_n", "score_current", "rank_current",
+                          "score_expanded_unstrat", "score_expanded_strat",
+                          "rank_expanded_strat", "score_gain_new", "rank_gain_new"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 33　自有 3 辆 SUV 在四种校准口径下的分数与排名", digits = 2)
+}
+cmp <- read_tbl("stratified_comparison_summary.csv")
+if (!is.null(cmp)) {
+  cmp %>% select(any_of(c("scenario_label", "scope", "n", "spearman_rank",
+                          "mean_abs_delta_rank", "max_abs_delta_rank"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 34　四种校准口径相对现行口径的差异", digits = 3)
+}
+att <- read_tbl("stratified_attribution.csv")
+if (!is.null(att)) {
+  att %>% select(any_of(c("scope", "n", "mean_current", "mean_expanded_unstrat",
+                          "mean_perf_strat", "mean_expanded_strat",
+                          "pool_effect_unstrat", "strat_effect_expanded",
+                          "total_new_minus_current"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+    ktab("表 35　SUV 问题的效应分解（池效应 vs 分层效应）", digits = 2)
+}
+```
+
+> **SUV 修复有效，但有重要限定。**
+>
+> 自有 3 辆 SUV：现行 **34.29 / 36.11 / 34.35** → 新口径（含 SUV 池 + 车身分层）
+> **69.36 / 70.52 / 69.10**，名次提升 **948–972 名**；
+> 与 18 模块的 SUV 池敏感性结果**逐辆误差 0.00e+00**。
+>
+> **效应分解**：池效应 **+22.94**、分层效应 **+11.81**，合计 +34.74。
+> ⟹ **池错配是主因（约 2/3），分层是次因（约 1/3）**，不是二选一。
+>
+> **⚠️ 关键敏感性**："恢复"只在把 **SUV 与 Crossover 合并为同一细分层**时成立。
+> 若按 9 个原始车身严格分层（SUV 单独 n=289），只有 **56.72–59.27**，
+> 名次 #2,051–#2,289，**GLE 450 3.0 甚至比现行低 47 名**。
+> 所以 69–71 是"**SUV/Crossover 细分市场内的相对位置**"，不是绝对性能恢复到 70 分。
+>
+> **压缩效应的真相**：分层**并不压缩**同层差距，反而拉开
+> （自有 24 辆超跑：同扩展池不分层 SD 5.25 → 分层后 8.16）。
+> 总体 SD 下降主要来自**扩池（更多普通车）+ 组间均值拉平**
+> （车身组间方差占比 η² 从 24.9% 降到 0.0%）。
+> ⟹ **若目标是区分超跑之间的细微差距，新口径并不更好。**
+>
+> **结论：不建议替换现行主口径，建议作为并行口径且必须改名**——
+> 新分应称「**车身组内相对综合分**」，旧「综合分」与旧档位不可沿用，严禁同表混排。
+
+# 24. 优化二：跨口径共识排名
+
+```{r consensus, results='asis'}
+cr <- read_tbl("consensus_ranking.csv")
+if (!is.null(cr)) {
+  cr %>% arrange(consensus_rank) %>%
+    select(any_of(c("Model", "level", "consensus_rank", "primary_rank",
+                    "primary_minus_consensus_rank", "rank_min", "rank_max",
+                    "rank_range", "n_top10", "stability_class_cn"))) %>%
+    ktab("表 36　共识排名 vs 主口径（按共识排名）")
+}
+ag <- read_tbl("consensus_agreement.csv")
+if (!is.null(ag)) {
+  ag %>% arrange(closeness_rank) %>%
+    select(any_of(c("spec_label", "is_primary", "spearman_vs_consensus",
+                    "mean_abs_delta_rank", "max_abs_delta_rank", "top10_overlap",
+                    "closeness_rank", "is_closest"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 37　各口径与共识的一致性（按接近程度排序）", digits = 3)
+}
+bs <- read_tbl("consensus_bootstrap_summary.csv")
+if (!is.null(bs)) {
+  bs %>% select(any_of(c("method_label", "is_canonical", "is_primary", "mean_rank_sd",
+                         "mean_ci_width", "top10_jaccard", "top10_exact_rate",
+                         "sd_ratio_to_primary", "paired_wilcoxon_p_vs_primary"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 4))) %>%
+    ktab("表 38　共识 vs 单一口径的 Bootstrap 稳定性", digits = 4)
+}
+```
+
+> ### 核心问题：共识排名是否比单一主口径更稳？——**是**
+>
+> - 平均名次 SD：共识 **0.789** vs 主口径 **1.493**（低 **47%**）；
+>   95% 区间平均宽 **2.74 vs 5.38**；**31/38** 辆共识 SD 更小，配对 Wilcoxon **p = 7.92e-06**；
+> - Top-10 集合 Jaccard **0.981 vs 0.825**；完全一致率 **89.8% vs 17.0%**；
+> - 合并集同样成立：共识 mean SD 100.4 vs 主口径 189.8（低 47%），5,039/5,898 辆更低。
+>
+> **聚合方式**：两两 Spearman 0.983–1.000；**推荐 mean rank / Borda**
+> （LOO-spec 平均 |Δ| 0.728 最小、bootstrap SD 0.789 最小）。
+> 注：**Borda 与 mean rank 代数等价**（Borda = n+1−mean rank），不构成独立验证。
+>
+> **⚠️ 主口径是 6 个口径中离共识最远的一个**
+> （mean|Δ| 排 **6/6**；ρ=0.830、mean|Δ|=4.89、max=19）。
+> 最接近共识的是 **`all × minmax`**（ρ=0.980、mean|Δ|=1.11），其次 `era × minmax`（0.977/1.74）。
+> 用"留一口径共识"复核结论不变。**主口径在所有聚合方式下都不是最接近的。**
+>
+> **稳健核心识别**：
+> - **稳健头部 7 辆**（6 口径下 P(top10) 均为 1.000）：Mclaren 570S、Ferrari 296 GTB、
+>   Ferrari 488 GTB、Lamborgini Gallardo、Ferrari 458、Aventador SVJ、Huraran EVO；
+> - **稳健尾部 9 辆**（P(bottom10) 0.988–1.000）：Ferrari 612、C63 AMG、Audi RS6、Audi RS4、
+>   BMW M760Li、MINI Clubman JCW、Benz GLE 450 3.0、BMW X5 xDrive40i、Benz GLE 450 2.5；
+> - **口径敏感 8 辆**：KTM X-BOW GT（1–33）、Lotus Evora GT410（3–29）、Civic Type R（12–34）、
+>   718 Boxter S（9–30）、Ferrari F430（4–17）、Ferrari SF90（5–18）、
+>   Lamborgini Revuelto（12–25）、AMG C63 S（16–29）。
+>
+> **冠军分歧**：主口径第 1 是 Ferrari 296 GTB；**共识第 1 是 Mclaren 570S**（主口径第 8）。
+> 共识 Top-5 = Mclaren 570S、296 GTB、488 GTB、Gallardo、458。
+>
+> **三条必须附上的边界**：
+> ① **7/38 辆主口径反而更稳**（Ferrari 296 GTB 在 perf×minmax 下 500 次全部第 1、SD=0）；
+> ② 若改成 **common-shock**（同一组指标乘子同时施加于 6 口径），
+>    共识 mean SD **1.45 vs 1.52**，优势大幅收窄——
+>    **优势主要来自各口径独立权重噪声的相互抵消**；
+> ③ 共识的 95% 区间（平均宽 2.74）仍**小于**跨口径名次范围（平均 9.13、最大 32），
+>    ⟹ "更稳"不等于"没有不确定性"。
+
+# 25. 优化三：分级切点方案对比
+
+```{r gradecut, results='asis'}
+gc <- read_tbl("grade_cut_comparison.csv")
+if (!is.null(gc)) {
+  gc %>% select(any_of(c("population", "scheme", "cut1", "cut2", "share_general",
+                         "share_advanced", "share_superior", "silhouette", "eta2",
+                         "kappa_cross_pop", "own_n_general", "own_n_advanced",
+                         "own_n_superior"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 39　7 种切点方案 × 2 个总体", digits = 3)
+}
+rc <- read_tbl("grade_cut_recommendation.csv")
+if (!is.null(rc)) {
+  rc %>% select(any_of(c("goal_cn", "recommended_label", "alternative_label", "rationale"))) %>%
+    ktab("表 40　按目标推荐切点方案")
+}
+```
+
+> ### 现行 `kmeans_1d` 在哪个目标下是错的？
+>
+> - **绝对性能标签、跨总体可比：明确是错的。** 切点随总体重估
+>   （38 辆 54.41/78.10 → 合并集 31.14/57.12），自有 38 辆 5/14/19 → 0/6/32，
+>   **纯切点效应 18 辆、纯分数效应 0 辆**，跨总体 κ 仅 **0.090**。
+> - **组内相对分层：也不是合适工具。** 它只最大化分离度
+>   （合并集 61.1/20.6/18.2），轮廓 0.649 最高但分档并不均衡。
+>   **轮廓系数衡量"簇分得开"，不衡量均衡性、可解释性或可迁移性，不能作为切点方案的裁判。**
+>
+> ### 推荐
+>
+> | 目标 | 推荐 | 关键证据 |
+> |---|---|---|
+> | 组内相对分层（班级排名） | **equal_quantile** | 1/3 配额 33.3/33.4/33.3；透明、无随机起点 |
+> | 绝对性能标签 | **fixed_abs_50_75** | 合并集 76.1/18.0/5.9；cut2=75 位于 perf 池第 86.8 百分位 |
+> | 跨总体可比 | **fixed_abs_50_75** | κ=**0.907** vs kmeans 0.090 |
+>
+> ### 合并集 61.1% General 的归因
+>
+> **主因是总体构成，不是 kmeans 算法 bug**——Jenks 精确全局最优给出**同一划分**
+> （切点差仅 0.057、SSE 差 0.00、档位重分类 0 辆）。
+> 任何绝对阈值都仍是多数 General（固定 50/67 与 50/75 → 76.1%）。
+> 只有等分位用 1/3 配额强制变成 33.3%。
+>
+> **⚠️ 但等分位会让"Superior"失去意义**：合并集 cut2 = **36.74**，
+> 仅为 perf 池中位数 50.38 的 **72.9%**、位于 perf 池**第 30.7 百分位**；
+> 同一标签在 38 辆口径的切点是 **85.16**（降 48.4 分）。
+> 等分位下 1,967 辆"Superior"中 **29.0% 低于 perf 池中位**、**53.4% 低于 perf 池 2/3 分位**。
+> 自有 38 辆会变成 0/3/35——连 MINI Clubman JCW（40.53）也是 Superior。
+> ⟹ **此时 "Superior" = "本总体前 1/3"，不是"顶级性能车"。**
+
+# 26. 优化四：大样本权重稳定性
+
+```{r weightstab, results='asis'}
+tr <- read_tbl("weight_stability_trajectory.csv")
+if (!is.null(tr)) {
+  tr %>% filter(sample_size %in% c(38, 200, 1000, 5898)) %>%
+    select(any_of(c("sample_size", "method", "metric", "weight", "weight_sd"))) %>%
+    tidyr::pivot_wider(names_from = metric, values_from = weight) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 41　权重随样本量的漂移轨迹（部分样本量）", digits = 3)
+}
+sc <- read_tbl("weight_stability_schemes.csv")
+if (!is.null(sc)) {
+  sc %>% select(any_of(c("scheme_label", "w_hp", "w_torque", "w_maxsp", "w_spup", "w_weight",
+                         "drift_max_abs", "boot_cv_mean_old38", "c6_own38_min",
+                         "sp_own38_vs_current", "mean_abs_delta_rank_own38",
+                         "n_own_moved_ge2"))) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))) %>%
+    ktab("表 42　权重稳健化方案评估", digits = 3)
+}
+```
+
+> ### 权重漂移的诊断
+>
+> **entropy 是问题根源**：hp 权重随样本量**单调上行** .251（38）→ .432（200）→ .469（500）
+> → .521（1000）→ .554（2000）→ **.611（5898）**，最大单步在 **38→200（+.181，占总变化 50%）**。
+> **没有干净临界点**——主跳变在 38→200，之后仍持续漂移。
+>
+> **机理**：合并集 hp 的 minmax 严重右偏（**81.0% 车辆 <20 分**，中位 7.9）；
+> 于是熵权端点 1−E：hp 只从 .0548 缩到 .0484（−12%），
+> 而 torque −71%、maxsp −87%、spup −86%、weight −94% 全部崩塌
+> ⟹ **熵权把微小差异放大**，hp 权重 .251→.611。
+>
+> **构成控制**：同为 n=38，自有 .251 vs 合并集随机 38 辆 **.373**（构成效应 +.122）；
+> 同为合并集构成 38→200→5898 为 .373→.432→.611（样本量效应 +.238）。
+> **两种效应都有，无法靠"样本量阈值"规避。**
+>
+> **CRITIC 不属于大样本病态**：5898 的 bootstrap CV 仅 **3–5%**（越大越稳），
+> 其 weight 权重上涨是**真实相关结构变化**（r(weight,hp) 从 .01 变为 −.46）。
+>
+> ### 推荐：`cap25_method`
+>
+> 四法各自对权重做 **25% 迭代封顶**（先归一化，超限者设上限、超出部分按比例再分，
+> 循环至全部 ≤25%），再算术平均。全量权重
+> **hp .209 / torque .201 / maxsp .173 / spup .217 / weight .200**。
+>
+> | 指标 | 现行算术平均 | **cap25_method** |
+> |---|---|---|
+> | 权重漂移 max | .0847 | **.0315** |
+> | Bootstrap CV 均值 | .0313 | **.0221** |
+> | 跨 6 口径最低 Spearman（38 辆网格） | .4805 | **.7054** |
+> | 跨 6 口径最低 Spearman（全量） | .8403 | **.9259** |
+> | 自有 38 辆 ρ vs 现行 | 1.0000 | **.9985** |
+> | 自有 38 辆平均 \|Δ名次\|（最大） | 0 (0) | **.37 (1)** |
+> | 变动 ≥2 位的车 | 0 | **0** |
+>
+> **代价极小**：Top5/Top10 完全不变，0 辆变动 ≥2 位。
+> 副作用：25% 上限也把 AHP 的 spup 先验 .402→.25、final maxsp .118→.173
+> （这是"无单一方法/指标主导"的代价）。
+>
+> ### ⚠️ 权重稳健化**不能**修复方法分歧
+>
+> 6 法最低 Spearman 恒为 **.5913（critic–PCA）**，所有权重方案都改不了它
+> （只有 rank_transform .498、winsor1 .582 更差）。
+> ⟹ **PCA 与 CRITIC 的分歧是方法层面的，不是权重稳定性问题。**
+
+# 27. 局限与后续
+
+## 本轮已优化的 4 项（原为局限，现已给出可落地方案）
+
+| 原局限 | 优化结论 | 详见 |
+|---|---|---|
+| SUV 校准池错配 | **池效应占 2/3、分层效应占 1/3**；分层口径可把 3 辆 SUV 从 34–36 提到 69–71，但**只在合并 SUV+Crossover 为同一层时成立**；建议作为**并行口径**而非替换 | 第 23 节 |
+| 完整排名不稳健 | **共识排名确实更稳**（SD 0.789 vs 1.493，p=7.92e-06），但**主口径在 6 口径中离共识最远**；已识别稳健核心 16 辆与口径敏感 8 辆 | 第 24 节 |
+| 档位切点随总体漂移 | **现行 `kmeans_1d` 在"绝对标签/跨总体可比"目标下明确是错的**（κ=0.090）；组内分层用 `equal_quantile`、绝对标签与跨总体用 `fixed_abs_50_75`（κ=0.907） | 第 25 节 |
+| 大样本下权重分化 | **entropy 是根源**（hp 权重 .251→.611，机理为 minmax 右偏 × 熵权放大）；推荐 `cap25_method`（漂移 .0847→.0315、跨口径最低相关 .48→.71，**自有 38 辆 0 辆变动 ≥2 位**） | 第 26 节 |
+
+> ⚠️ **四项优化均建议"并行口径/改配置"，不建议静默替换主口径**——替换会使既有报告、档位与图表全部失效。
+
+## 仍然存在的局限
+
+1. **⚠️ 完整 38 辆排名仍不稳健**：跨基准池/权重基准 ρ 最低仅 0.48，Top10 重叠最低 40%，**第一名会变**。共识排名更稳但**优势主要来自各口径独立权重噪声的相互抵消**（common-shock 设计下优势收窄到 1.45 vs 1.52）。详见第 13、24 节。
 2. **外部基准池非随机样本**：来源为媒体测试与百科汇编，偏向性能车；`perf` 池仅 3,537 辆（complete-case 后 2,637），p99 以上参照仅约 27–35 辆，**尾部小数位不宜过度解读**；`all` 池含历史车/摩托，且 36.7% 的 maxsp 恰为 250 km/h（疑似限速截断）。
 3. **制动维度未纳入主口径**：外部为 100–0 mph/英尺，自有为 100–0 km/h/米，口径不可比；且自有 bkmr 缺失 15/38（14 辆是超跑），多重插补可靠性不足（超跑子群掩码 ρ=0.32）。详见第 16 节。
 4. **聚类不稳定**：n=38 下无方法达到 bootstrap 平均 ARI ≥ 0.75；外部锚定虽把投影 ARI 提到 0.966，但那是"借来的"稳定性，且解释力反而低于内部 GMM。详见第 8、14 节。

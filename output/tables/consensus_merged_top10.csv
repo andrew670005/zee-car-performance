@@ -1,0 +1,11 @@
+consensus_rank,Model,stability_class,rank_min,rank_max,rank_range,rank_sd,n_top10,n_bottom10,consensus_boot_p_top10,consensus_score,primary_rank,primary_minus_consensus_rank,primary_bias
+1,Koenigsegg CCX 2006,robust_head,1,4,3,1.505545305418162,6,0,1,96.03908055022248,4,3,underrated_by_primary
+2,Koenigsegg CCR 4.7 MT 2004,robust_head,2,5,3,1.6431676725154984,6,0,1,96.01135147836794,5,3,underrated_by_primary
+3,Saleen S7 2005,robust_head,2,10,8,3.03315017762062,6,0,1,95.42413729863105,2,-1,aligned
+4,Pagani Huayra Roadster 2017,robust_head,3,18,15,5.75325994545701,5,0,1,94.62016123421203,3,-1,aligned
+5,McLaren Sen 2019,robust_head,6,22,16,6.252999280345393,5,0,1,94.22373388268993,6,1,aligned
+6,Ferrari 488 3.9 AMT Pista 2016,robust_head,6,19,13,4.802776974487434,5,0,1,94.14710080614161,10,4,underrated_by_primary
+7,Ferrari 488 3.9 Pista AMT 2016,robust_head,6,19,13,4.802776974487434,5,0,1,94.14710080614161,10,3,underrated_by_primary
+8,Pagani Zonda Cinque Roadster 2009,robust_head,3,19,16,7.386925386564201,4,0,0.998,94.5452775678786,19,11,underrated_by_primary
+9,McLaren Elva 2021,stable_middle,7,31,24,9.027735042633894,3,0,1,93.2301292971255,7,-2,aligned
+10,Ferrari F8 Tributo 3.9 AMT 2019,stable_middle,10,28,18,6.377042156569663,1,0,0.818,93.04782751719205,14,4,underrated_by_primary

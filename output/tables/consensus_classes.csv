@@ -1,0 +1,39 @@
+Model,consensus_rank,stability_class,stability_class_cn,stability_class_en,sensitivity_band,is_robust_core,is_robust_head,is_robust_tail,is_spec_sensitive,rank_min,rank_max,rank_range,rank_sd,n_top5,n_top10,n_bottom10,class_rule,criteria
+Mclaren 570S,1,robust_head,稳健头部,Robust head,low,TRUE,TRUE,FALSE,FALSE,1,8,7,2.562550812504343,5,6,0,not high sensitivity & n_top10 >= 4 of 6,range=7; sd=2.56; n_top10=6/6; n_bottom10=0/6
+Ferrari 296 GTB,2,robust_head,稳健头部,Robust head,low,TRUE,TRUE,FALSE,FALSE,1,8,7,3.2041639575194445,4,6,0,not high sensitivity & n_top10 >= 4 of 6,range=7; sd=3.20; n_top10=6/6; n_bottom10=0/6
+Ferrari 488 GTB,3,robust_head,稳健头部,Robust head,low,TRUE,TRUE,FALSE,FALSE,2,10,8,3.559026084010437,3,6,0,not high sensitivity & n_top10 >= 4 of 6,range=8; sd=3.56; n_top10=6/6; n_bottom10=0/6
+Lamborgini Gallardo,4,robust_head,稳健头部,Robust head,moderate,TRUE,TRUE,FALSE,FALSE,2,13,11,3.9832984656772417,4,5,0,not high sensitivity & n_top10 >= 4 of 6,range=11; sd=3.98; n_top10=5/6; n_bottom10=0/6
+Ferrari 458,5,robust_head,稳健头部,Robust head,low,TRUE,TRUE,FALSE,FALSE,5,11,6,2.250925735484551,2,5,0,not high sensitivity & n_top10 >= 4 of 6,range=6; sd=2.25; n_top10=5/6; n_bottom10=0/6
+Aventador SVJ,6,robust_head,稳健头部,Robust head,low,TRUE,TRUE,FALSE,FALSE,3,11,8,3.723797345005051,3,5,0,not high sensitivity & n_top10 >= 4 of 6,range=8; sd=3.72; n_top10=5/6; n_bottom10=0/6
+Huraran EVO,7,robust_head,稳健头部,Robust head,low,TRUE,TRUE,FALSE,FALSE,5,8,3,1.0327955589886444,1,6,0,not high sensitivity & n_top10 >= 4 of 6,range=3; sd=1.03; n_top10=6/6; n_bottom10=0/6
+Ferrari F430,8,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,4,17,13,4.847679857416329,2,3,0,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=13; sd=4.85; n_top10=3/6; n_bottom10=0/6
+Ferrari Roma,9,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,6,13,7,2.7325202042558927,0,3,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=7; sd=2.73; n_top10=3/6; n_bottom10=0/6
+Ferrari LaFerrari,10,stable_middle,稳健中段,Stable middle,moderate,FALSE,FALSE,FALSE,FALSE,4,15,11,4.03732584763727,1,3,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=11; sd=4.04; n_top10=3/6; n_bottom10=0/6
+Ferrari SF90,11,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,5,18,13,4.69041575982343,1,3,0,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=13; sd=4.69; n_top10=3/6; n_bottom10=0/6
+Ferrari 812,12,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,9,16,7,2.6394443859772205,0,1,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=7; sd=2.64; n_top10=1/6; n_bottom10=0/6
+Lotus Evora GT410,13,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,3,29,26,9.786044485218053,1,3,1,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=26; sd=9.79; n_top10=3/6; n_bottom10=1/6
+KTM X-BOW GT,14,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,1,33,32,14.62418088874268,3,3,2,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=32; sd=14.62; n_top10=3/6; n_bottom10=2/6
+AMG GT BS,15,stable_middle,稳健中段,Stable middle,moderate,FALSE,FALSE,FALSE,FALSE,10,21,11,4.131182235954578,0,1,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=11; sd=4.13; n_top10=1/6; n_bottom10=0/6
+911 Turbo S,16,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,14,19,5,2.136976056643281,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=5; sd=2.14; n_top10=0/6; n_bottom10=0/6
+911 Carrera 4S,17,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,13,20,7,2.6394443859772205,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=7; sd=2.64; n_top10=0/6; n_bottom10=0/6
+Audi R8,18,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,15,20,5,2.136976056643281,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=5; sd=2.14; n_top10=0/6; n_bottom10=0/6
+Lamborgini Revuelto,19,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,12,25,13,5.269408568963567,0,0,0,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=13; sd=5.27; n_top10=0/6; n_bottom10=0/6
+718 Boxter S,20,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,9,30,21,8.084965470963168,0,1,1,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=21; sd=8.08; n_top10=1/6; n_bottom10=1/6
+Ferrari 599,21,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,18,22,4,1.8618986725025255,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=4; sd=1.86; n_top10=0/6; n_bottom10=0/6
+Jaguar F-Type SVR,22,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,19,24,5,2.250925735484551,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=5; sd=2.25; n_top10=0/6; n_bottom10=0/6
+AMG C63 S,23,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,16,29,13,4.847679857416329,0,0,1,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=13; sd=4.85; n_top10=0/6; n_bottom10=1/6
+Audi RS3,24,stable_middle,稳健中段,Stable middle,moderate,FALSE,FALSE,FALSE,FALSE,17,27,10,3.8297084310253524,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=10; sd=3.83; n_top10=0/6; n_bottom10=0/6
+Honda NSX,25,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,21,27,6,2.228601953392904,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=6; sd=2.23; n_top10=0/6; n_bottom10=0/6
+BMW M4,26,stable_middle,稳健中段,Stable middle,low,FALSE,FALSE,FALSE,FALSE,23,28,5,1.9407902170679516,0,0,0,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=5; sd=1.94; n_top10=0/6; n_bottom10=0/6
+Civic Type R,27,spec_sensitive,口径敏感,Spec-sensitive,high,FALSE,FALSE,FALSE,TRUE,12,34,22,9.688481133111972,0,0,3,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity),range=22; sd=9.69; n_top10=0/6; n_bottom10=3/6
+A45 AMG,28,stable_middle,稳健中段,Stable middle,moderate,FALSE,FALSE,FALSE,FALSE,23,32,9,3.3115957885386114,0,0,2,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=9; sd=3.31; n_top10=0/6; n_bottom10=2/6
+BMW M5,29,stable_middle,稳健中段,Stable middle,moderate,FALSE,FALSE,FALSE,FALSE,22,33,11,4.147288270665544,0,0,3,not high sensitivity & n_top10 < 4 & n_bottom10 < 4,range=11; sd=4.15; n_top10=0/6; n_bottom10=3/6
+Ferrari 612,30,robust_tail,稳健尾部,Robust tail,low,TRUE,FALSE,TRUE,FALSE,28,30,2,0.983192080250175,0,0,4,not high sensitivity & n_bottom10 >= 4 of 6,range=2; sd=0.98; n_top10=0/6; n_bottom10=4/6
+C63 AMG,31,robust_tail,稳健尾部,Robust tail,low,TRUE,FALSE,TRUE,FALSE,26,33,7,2.6076809620810595,0,0,4,not high sensitivity & n_bottom10 >= 4 of 6,range=7; sd=2.61; n_top10=0/6; n_bottom10=4/6
+Audi RS6,32,robust_tail,稳健尾部,Robust tail,moderate,TRUE,FALSE,TRUE,FALSE,24,34,10,3.8166302763912916,0,0,5,not high sensitivity & n_bottom10 >= 4 of 6,range=10; sd=3.82; n_top10=0/6; n_bottom10=5/6
+Audi RS4,33,robust_tail,稳健尾部,Robust tail,low,TRUE,FALSE,TRUE,FALSE,31,32,1,0.5163977794943222,0,0,6,not high sensitivity & n_bottom10 >= 4 of 6,range=1; sd=0.52; n_top10=0/6; n_bottom10=6/6
+BMW M760Li,34,robust_tail,稳健尾部,Robust tail,moderate,TRUE,FALSE,TRUE,FALSE,25,35,10,3.7815340802378077,0,0,5,not high sensitivity & n_bottom10 >= 4 of 6,range=10; sd=3.78; n_top10=0/6; n_bottom10=5/6
+MINI Clubman JCW,35,robust_tail,稳健尾部,Robust tail,moderate,TRUE,FALSE,TRUE,FALSE,26,35,9,3.987480407475377,0,0,5,not high sensitivity & n_bottom10 >= 4 of 6,range=9; sd=3.99; n_top10=0/6; n_bottom10=5/6
+Benz GLE 450 3.0,36,robust_tail,稳健尾部,Robust tail,low,TRUE,FALSE,TRUE,FALSE,36,37,1,0.5163977794943222,0,0,6,not high sensitivity & n_bottom10 >= 4 of 6,range=1; sd=0.52; n_top10=0/6; n_bottom10=6/6
+BMW X5 xDrive40i,37,robust_tail,稳健尾部,Robust tail,low,TRUE,FALSE,TRUE,FALSE,36,37,1,0.5163977794943222,0,0,6,not high sensitivity & n_bottom10 >= 4 of 6,range=1; sd=0.52; n_top10=0/6; n_bottom10=6/6
+Benz GLE 450 2.5,38,robust_tail,稳健尾部,Robust tail,low,TRUE,FALSE,TRUE,FALSE,38,38,0,0,0,0,6,not high sensitivity & n_bottom10 >= 4 of 6,range=0; sd=0.00; n_top10=0/6; n_bottom10=6/6

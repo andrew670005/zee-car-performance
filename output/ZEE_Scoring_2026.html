@@ -2857,7 +2857,7 @@ Superior 19 辆），切点由一维 k-means 确定（轮廓系数
 <h1>2. 数据与口径</h1>
 <div id="样本与旧报告一致性" class="section level2">
 <h2>2.1 样本与旧报告一致性</h2>
-<p>[13:18:40] 旧报告一致性自检：通过（Performance_Car=10/10,
+<p>[19:07:58] 旧报告一致性自检：通过（Performance_Car=10/10,
 Supercar=24/24, PCA n=20/20）</p>
 <table>
 <caption>表 1　样本构成与缺失情况</caption>
@@ -3011,7 +3011,7 @@ level 的统计（AUC、ARI）都只能作描述性参考。</p>
 </div>
 <div id="外部基准池与百分位标尺" class="section level1">
 <h1>3. 外部基准池与百分位标尺</h1>
-<p>[13:18:41] 外部库已从缓存读取：D:/赵泽弘作业/ZEE Car
+<p>[19:07:58] 外部库已从缓存读取：D:/赵泽弘作业/ZEE Car
 Performance/data/derived/external_cars.csv（66210 行 × 17 列）</p>
 <table>
 <caption>表 3　perf 池各指标可用样本量</caption>
@@ -9474,14 +9474,2550 @@ CI 宽度占全场 <strong>2.38%</strong>（旧 38 辆口径为
 合并集分数/百分位用于”在全市场中的位置”，但<strong>档位只作描述且必须附切点与构成说明</strong>。</p>
 </blockquote>
 </div>
+<div id="优化一车身类型分层百分位修复-suv-校准池错配" class="section level1">
+<h1>23. 优化一：车身类型分层百分位（修复 SUV 校准池错配）</h1>
+<table>
+<caption>表 33　自有 3 辆 SUV 在四种校准口径下的分数与排名</caption>
+<colgroup>
+<col width="10%" />
+<col width="8%" />
+<col width="6%" />
+<col width="8%" />
+<col width="8%" />
+<col width="14%" />
+<col width="13%" />
+<col width="12%" />
+<col width="9%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">body_group</th>
+<th align="right">stratum_n</th>
+<th align="right">score_current</th>
+<th align="right">rank_current</th>
+<th align="right">score_expanded_unstrat</th>
+<th align="right">score_expanded_strat</th>
+<th align="right">rank_expanded_strat</th>
+<th align="right">score_gain_new</th>
+<th align="right">rank_gain_new</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Benz GLE 450 3.0</td>
+<td align="left">SUV/Crossover</td>
+<td align="right">1376</td>
+<td align="right">36.11</td>
+<td align="right">2004</td>
+<td align="right">58.66</td>
+<td align="right">70.52</td>
+<td align="right">1033</td>
+<td align="right">34.41</td>
+<td align="right">971</td>
+</tr>
+<tr class="even">
+<td align="left">BMW X5 xDrive40i</td>
+<td align="left">SUV/Crossover</td>
+<td align="right">1376</td>
+<td align="right">34.29</td>
+<td align="right">2106</td>
+<td align="right">57.47</td>
+<td align="right">69.36</td>
+<td align="right">1134</td>
+<td align="right">35.07</td>
+<td align="right">972</td>
+</tr>
+<tr class="odd">
+<td align="left">Benz GLE 450 2.5</td>
+<td align="left">SUV/Crossover</td>
+<td align="right">1376</td>
+<td align="right">34.35</td>
+<td align="right">2103</td>
+<td align="right">57.43</td>
+<td align="right">69.10</td>
+<td align="right">1155</td>
+<td align="right">34.75</td>
+<td align="right">948</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 34　四种校准口径相对现行口径的差异</caption>
+<colgroup>
+<col width="34%" />
+<col width="8%" />
+<col width="4%" />
+<col width="13%" />
+<col width="19%" />
+<col width="18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scenario_label</th>
+<th align="left">scope</th>
+<th align="right">n</th>
+<th align="right">spearman_rank</th>
+<th align="right">mean_abs_delta_rank</th>
+<th align="right">max_abs_delta_rank</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">现行主口径（perf 池·不分层）</td>
+<td align="left">own38</td>
+<td align="right">38</td>
+<td align="right">1.000</td>
+<td align="right">0.000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">现行主口径（perf 池·不分层）</td>
+<td align="left">external</td>
+<td align="right">5860</td>
+<td align="right">1.000</td>
+<td align="right">0.000</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">现行主口径（perf 池·不分层）</td>
+<td align="left">all</td>
+<td align="right">5898</td>
+<td align="right">1.000</td>
+<td align="right">0.000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">中间口径 A（含 SUV 池·不分层）</td>
+<td align="left">own38</td>
+<td align="right">38</td>
+<td align="right">0.926</td>
+<td align="right">98.500</td>
+<td align="right">564</td>
+</tr>
+<tr class="odd">
+<td align="left">中间口径 A（含 SUV 池·不分层）</td>
+<td align="left">external</td>
+<td align="right">5860</td>
+<td align="right">0.917</td>
+<td align="right">479.478</td>
+<td align="right">2012</td>
+</tr>
+<tr class="even">
+<td align="left">中间口径 A（含 SUV 池·不分层）</td>
+<td align="left">all</td>
+<td align="right">5898</td>
+<td align="right">0.919</td>
+<td align="right">477.024</td>
+<td align="right">2012</td>
+</tr>
+<tr class="odd">
+<td align="left">中间口径 B（perf 池·车身分层对照）</td>
+<td align="left">own38</td>
+<td align="right">38</td>
+<td align="right">0.821</td>
+<td align="right">218.579</td>
+<td align="right">734</td>
+</tr>
+<tr class="even">
+<td align="left">中间口径 B（perf 池·车身分层对照）</td>
+<td align="left">external</td>
+<td align="right">5860</td>
+<td align="right">0.936</td>
+<td align="right">447.408</td>
+<td align="right">2650</td>
+</tr>
+<tr class="odd">
+<td align="left">中间口径 B（perf 池·车身分层对照）</td>
+<td align="left">all</td>
+<td align="right">5898</td>
+<td align="right">0.937</td>
+<td align="right">445.934</td>
+<td align="right">2650</td>
+</tr>
+<tr class="even">
+<td align="left">新口径（含 SUV 池·车身分层）</td>
+<td align="left">own38</td>
+<td align="right">38</td>
+<td align="right">0.742</td>
+<td align="right">413.553</td>
+<td align="right">1382</td>
+</tr>
+<tr class="odd">
+<td align="left">新口径（含 SUV 池·车身分层）</td>
+<td align="left">external</td>
+<td align="right">5860</td>
+<td align="right">0.742</td>
+<td align="right">969.137</td>
+<td align="right">3479</td>
+</tr>
+<tr class="even">
+<td align="left">新口径（含 SUV 池·车身分层）</td>
+<td align="left">all</td>
+<td align="right">5898</td>
+<td align="right">0.746</td>
+<td align="right">965.558</td>
+<td align="right">3479</td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<caption>表 35　SUV 问题的效应分解（池效应 vs 分层效应）</caption>
+<colgroup>
+<col width="9%" />
+<col width="3%" />
+<col width="8%" />
+<col width="14%" />
+<col width="10%" />
+<col width="12%" />
+<col width="12%" />
+<col width="14%" />
+<col width="15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scope</th>
+<th align="right">n</th>
+<th align="right">mean_current</th>
+<th align="right">mean_expanded_unstrat</th>
+<th align="right">mean_perf_strat</th>
+<th align="right">mean_expanded_strat</th>
+<th align="right">pool_effect_unstrat</th>
+<th align="right">strat_effect_expanded</th>
+<th align="right">total_new_minus_current</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">own38</td>
+<td align="right">38</td>
+<td align="right">74.44</td>
+<td align="right">81.37</td>
+<td align="right">70.68</td>
+<td align="right">77.02</td>
+<td align="right">6.92</td>
+<td align="right">-4.35</td>
+<td align="right">2.58</td>
+</tr>
+<tr class="even">
+<td align="left">external5860</td>
+<td align="right">5860</td>
+<td align="right">33.15</td>
+<td align="right">50.00</td>
+<td align="right">32.99</td>
+<td align="right">50.00</td>
+<td align="right">16.85</td>
+<td align="right">0.00</td>
+<td align="right">16.85</td>
+</tr>
+<tr class="odd">
+<td align="left">all5898</td>
+<td align="right">5898</td>
+<td align="right">33.41</td>
+<td align="right">50.20</td>
+<td align="right">33.24</td>
+<td align="right">50.17</td>
+<td align="right">16.79</td>
+<td align="right">-0.03</td>
+<td align="right">16.76</td>
+</tr>
+<tr class="even">
+<td align="left">own_suv3</td>
+<td align="right">3</td>
+<td align="right">34.92</td>
+<td align="right">57.85</td>
+<td align="right">34.92</td>
+<td align="right">69.66</td>
+<td align="right">22.94</td>
+<td align="right">11.81</td>
+<td align="right">34.74</td>
+</tr>
+<tr class="odd">
+<td align="left">own_supercar24</td>
+<td align="right">24</td>
+<td align="right">82.96</td>
+<td align="right">86.83</td>
+<td align="right">74.03</td>
+<td align="right">77.57</td>
+<td align="right">3.88</td>
+<td align="right">-9.26</td>
+<td align="right">-5.38</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>SUV 修复有效，但有重要限定。</strong></p>
+<p>自有 3 辆 SUV：现行 <strong>34.29 / 36.11 / 34.35</strong> →
+新口径（含 SUV 池 + 车身分层） <strong>69.36 / 70.52 /
+69.10</strong>，名次提升 <strong>948–972 名</strong>； 与 18 模块的 SUV
+池敏感性结果<strong>逐辆误差 0.00e+00</strong>。</p>
+<p><strong>效应分解</strong>：池效应 <strong>+22.94</strong>、分层效应
+<strong>+11.81</strong>，合计 +34.74。 ⟹ <strong>池错配是主因（约
+2/3），分层是次因（约 1/3）</strong>，不是二选一。</p>
+<p><strong>⚠️ 关键敏感性</strong>：“恢复”只在把 <strong>SUV 与 Crossover
+合并为同一细分层</strong>时成立。 若按 9 个原始车身严格分层（SUV 单独
+n=289），只有 <strong>56.72–59.27</strong>， 名次
+#2,051–#2,289，<strong>GLE 450 3.0 甚至比现行低 47 名</strong>。 所以
+69–71 是”<strong>SUV/Crossover
+细分市场内的相对位置</strong>”，不是绝对性能恢复到 70 分。</p>
+<p><strong>压缩效应的真相</strong>：分层<strong>并不压缩</strong>同层差距，反而拉开
+（自有 24 辆超跑：同扩展池不分层 SD 5.25 → 分层后 8.16）。 总体 SD
+下降主要来自<strong>扩池（更多普通车）+ 组间均值拉平</strong>
+（车身组间方差占比 η² 从 24.9% 降到 0.0%）。 ⟹
+<strong>若目标是区分超跑之间的细微差距，新口径并不更好。</strong></p>
+<p><strong>结论：不建议替换现行主口径，建议作为并行口径且必须改名</strong>——
+新分应称「<strong>车身组内相对综合分</strong>」，旧「综合分」与旧档位不可沿用，严禁同表混排。</p>
+</blockquote>
+</div>
+<div id="优化二跨口径共识排名" class="section level1">
+<h1>24. 优化二：跨口径共识排名</h1>
+<table>
+<caption>表 36　共识排名 vs 主口径（按共识排名）</caption>
+<colgroup>
+<col width="14%" />
+<col width="4%" />
+<col width="10%" />
+<col width="9%" />
+<col width="20%" />
+<col width="6%" />
+<col width="6%" />
+<col width="7%" />
+<col width="5%" />
+<col width="13%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Model</th>
+<th align="left">level</th>
+<th align="right">consensus_rank</th>
+<th align="right">primary_rank</th>
+<th align="right">primary_minus_consensus_rank</th>
+<th align="right">rank_min</th>
+<th align="right">rank_max</th>
+<th align="right">rank_range</th>
+<th align="right">n_top10</th>
+<th align="left">stability_class_cn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Mclaren 570S</td>
+<td align="left">S</td>
+<td align="right">1</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">6</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 296 GTB</td>
+<td align="left">S</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">-1</td>
+<td align="right">1</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">6</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 488 GTB</td>
+<td align="left">S</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">-1</td>
+<td align="right">2</td>
+<td align="right">10</td>
+<td align="right">8</td>
+<td align="right">6</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="even">
+<td align="left">Lamborgini Gallardo</td>
+<td align="left">S</td>
+<td align="right">4</td>
+<td align="right">13</td>
+<td align="right">9</td>
+<td align="right">2</td>
+<td align="right">13</td>
+<td align="right">11</td>
+<td align="right">5</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 458</td>
+<td align="left">S</td>
+<td align="right">5</td>
+<td align="right">11</td>
+<td align="right">6</td>
+<td align="right">5</td>
+<td align="right">11</td>
+<td align="right">6</td>
+<td align="right">5</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="even">
+<td align="left">Aventador SVJ</td>
+<td align="left">S</td>
+<td align="right">6</td>
+<td align="right">3</td>
+<td align="right">-3</td>
+<td align="right">3</td>
+<td align="right">11</td>
+<td align="right">8</td>
+<td align="right">5</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="odd">
+<td align="left">Huraran EVO</td>
+<td align="left">S</td>
+<td align="right">7</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">6</td>
+<td align="left">稳健头部</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari F430</td>
+<td align="left">S</td>
+<td align="right">8</td>
+<td align="right">17</td>
+<td align="right">9</td>
+<td align="right">4</td>
+<td align="right">17</td>
+<td align="right">13</td>
+<td align="right">3</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari Roma</td>
+<td align="left">S</td>
+<td align="right">9</td>
+<td align="right">6</td>
+<td align="right">-3</td>
+<td align="right">6</td>
+<td align="right">13</td>
+<td align="right">7</td>
+<td align="right">3</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari LaFerrari</td>
+<td align="left">S</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">-6</td>
+<td align="right">4</td>
+<td align="right">15</td>
+<td align="right">11</td>
+<td align="right">3</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari SF90</td>
+<td align="left">S</td>
+<td align="right">11</td>
+<td align="right">5</td>
+<td align="right">-6</td>
+<td align="right">5</td>
+<td align="right">18</td>
+<td align="right">13</td>
+<td align="right">3</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 812</td>
+<td align="left">S</td>
+<td align="right">12</td>
+<td align="right">9</td>
+<td align="right">-3</td>
+<td align="right">9</td>
+<td align="right">16</td>
+<td align="right">7</td>
+<td align="right">1</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">Lotus Evora GT410</td>
+<td align="left">S</td>
+<td align="right">13</td>
+<td align="right">29</td>
+<td align="right">16</td>
+<td align="right">3</td>
+<td align="right">29</td>
+<td align="right">26</td>
+<td align="right">3</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="even">
+<td align="left">KTM X-BOW GT</td>
+<td align="left">G</td>
+<td align="right">14</td>
+<td align="right">33</td>
+<td align="right">19</td>
+<td align="right">1</td>
+<td align="right">33</td>
+<td align="right">32</td>
+<td align="right">3</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="odd">
+<td align="left">AMG GT BS</td>
+<td align="left">S</td>
+<td align="right">15</td>
+<td align="right">10</td>
+<td align="right">-5</td>
+<td align="right">10</td>
+<td align="right">21</td>
+<td align="right">11</td>
+<td align="right">1</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="even">
+<td align="left">911 Turbo S</td>
+<td align="left">S</td>
+<td align="right">16</td>
+<td align="right">14</td>
+<td align="right">-2</td>
+<td align="right">14</td>
+<td align="right">19</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">911 Carrera 4S</td>
+<td align="left">S</td>
+<td align="right">17</td>
+<td align="right">20</td>
+<td align="right">3</td>
+<td align="right">13</td>
+<td align="right">20</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="even">
+<td align="left">Audi R8</td>
+<td align="left">S</td>
+<td align="right">18</td>
+<td align="right">15</td>
+<td align="right">-3</td>
+<td align="right">15</td>
+<td align="right">20</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">Lamborgini Revuelto</td>
+<td align="left">S</td>
+<td align="right">19</td>
+<td align="right">12</td>
+<td align="right">-7</td>
+<td align="right">12</td>
+<td align="right">25</td>
+<td align="right">13</td>
+<td align="right">0</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="even">
+<td align="left">718 Boxter S</td>
+<td align="left">S</td>
+<td align="right">20</td>
+<td align="right">30</td>
+<td align="right">10</td>
+<td align="right">9</td>
+<td align="right">30</td>
+<td align="right">21</td>
+<td align="right">1</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="odd">
+<td align="left">Ferrari 599</td>
+<td align="left">S</td>
+<td align="right">21</td>
+<td align="right">18</td>
+<td align="right">-3</td>
+<td align="right">18</td>
+<td align="right">22</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="even">
+<td align="left">Jaguar F-Type SVR</td>
+<td align="left">S</td>
+<td align="right">22</td>
+<td align="right">19</td>
+<td align="right">-3</td>
+<td align="right">19</td>
+<td align="right">24</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">AMG C63 S</td>
+<td align="left">B</td>
+<td align="right">23</td>
+<td align="right">16</td>
+<td align="right">-7</td>
+<td align="right">16</td>
+<td align="right">29</td>
+<td align="right">13</td>
+<td align="right">0</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS3</td>
+<td align="left">B</td>
+<td align="right">24</td>
+<td align="right">27</td>
+<td align="right">3</td>
+<td align="right">17</td>
+<td align="right">27</td>
+<td align="right">10</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">Honda NSX</td>
+<td align="left">S</td>
+<td align="right">25</td>
+<td align="right">21</td>
+<td align="right">-4</td>
+<td align="right">21</td>
+<td align="right">27</td>
+<td align="right">6</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="even">
+<td align="left">BMW M4</td>
+<td align="left">B</td>
+<td align="right">26</td>
+<td align="right">23</td>
+<td align="right">-3</td>
+<td align="right">23</td>
+<td align="right">28</td>
+<td align="right">5</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">Civic Type R</td>
+<td align="left">A</td>
+<td align="right">27</td>
+<td align="right">34</td>
+<td align="right">7</td>
+<td align="right">12</td>
+<td align="right">34</td>
+<td align="right">22</td>
+<td align="right">0</td>
+<td align="left">口径敏感</td>
+</tr>
+<tr class="even">
+<td align="left">A45 AMG</td>
+<td align="left">A</td>
+<td align="right">28</td>
+<td align="right">32</td>
+<td align="right">4</td>
+<td align="right">23</td>
+<td align="right">32</td>
+<td align="right">9</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW M5</td>
+<td align="left">C</td>
+<td align="right">29</td>
+<td align="right">22</td>
+<td align="right">-7</td>
+<td align="right">22</td>
+<td align="right">33</td>
+<td align="right">11</td>
+<td align="right">0</td>
+<td align="left">稳健中段</td>
+</tr>
+<tr class="even">
+<td align="left">Ferrari 612</td>
+<td align="left">S</td>
+<td align="right">30</td>
+<td align="right">28</td>
+<td align="right">-2</td>
+<td align="right">28</td>
+<td align="right">30</td>
+<td align="right">2</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="odd">
+<td align="left">C63 AMG</td>
+<td align="left">B</td>
+<td align="right">31</td>
+<td align="right">26</td>
+<td align="right">-5</td>
+<td align="right">26</td>
+<td align="right">33</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="even">
+<td align="left">Audi RS6</td>
+<td align="left">C</td>
+<td align="right">32</td>
+<td align="right">24</td>
+<td align="right">-8</td>
+<td align="right">24</td>
+<td align="right">34</td>
+<td align="right">10</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="odd">
+<td align="left">Audi RS4</td>
+<td align="left">C</td>
+<td align="right">33</td>
+<td align="right">31</td>
+<td align="right">-2</td>
+<td align="right">31</td>
+<td align="right">32</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="even">
+<td align="left">BMW M760Li</td>
+<td align="left">D</td>
+<td align="right">34</td>
+<td align="right">25</td>
+<td align="right">-9</td>
+<td align="right">25</td>
+<td align="right">35</td>
+<td align="right">10</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="odd">
+<td align="left">MINI Clubman JCW</td>
+<td align="left">A</td>
+<td align="right">35</td>
+<td align="right">35</td>
+<td align="right">0</td>
+<td align="right">26</td>
+<td align="right">35</td>
+<td align="right">9</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="even">
+<td align="left">Benz GLE 450 3.0</td>
+<td align="left">C</td>
+<td align="right">36</td>
+<td align="right">36</td>
+<td align="right">0</td>
+<td align="right">36</td>
+<td align="right">37</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="odd">
+<td align="left">BMW X5 xDrive40i</td>
+<td align="left">C</td>
+<td align="right">37</td>
+<td align="right">37</td>
+<td align="right">0</td>
+<td align="right">36</td>
+<td align="right">37</td>
+<td align="right">1</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+<tr class="even">
+<td align="left">Benz GLE 450 2.5</td>
+<td align="left">C</td>
+<td align="right">38</td>
+<td align="right">38</td>
+<td align="right">0</td>
+<td align="right">38</td>
+<td align="right">38</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="left">稳健尾部</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 37　各口径与共识的一致性（按接近程度排序）</caption>
+<colgroup>
+<col width="13%" />
+<col width="8%" />
+<col width="16%" />
+<col width="15%" />
+<col width="14%" />
+<col width="10%" />
+<col width="11%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">spec_label</th>
+<th align="left">is_primary</th>
+<th align="right">spearman_vs_consensus</th>
+<th align="right">mean_abs_delta_rank</th>
+<th align="right">max_abs_delta_rank</th>
+<th align="right">top10_overlap</th>
+<th align="right">closeness_rank</th>
+<th align="left">is_closest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">all × minmax</td>
+<td align="left">FALSE</td>
+<td align="right">0.980</td>
+<td align="right">1.105</td>
+<td align="right">11</td>
+<td align="right">0.8</td>
+<td align="right">1</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">era × minmax</td>
+<td align="left">FALSE</td>
+<td align="right">0.977</td>
+<td align="right">1.737</td>
+<td align="right">7</td>
+<td align="right">0.9</td>
+<td align="right">2</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">perf × percentile</td>
+<td align="left">FALSE</td>
+<td align="right">0.947</td>
+<td align="right">2.316</td>
+<td align="right">15</td>
+<td align="right">0.9</td>
+<td align="right">3</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">era × percentile</td>
+<td align="left">FALSE</td>
+<td align="right">0.923</td>
+<td align="right">3.263</td>
+<td align="right">13</td>
+<td align="right">0.8</td>
+<td align="right">4</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="odd">
+<td align="left">all × percentile</td>
+<td align="left">FALSE</td>
+<td align="right">0.872</td>
+<td align="right">4.158</td>
+<td align="right">15</td>
+<td align="right">0.7</td>
+<td align="right">5</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">perf × minmax</td>
+<td align="left">TRUE</td>
+<td align="right">0.830</td>
+<td align="right">4.895</td>
+<td align="right">19</td>
+<td align="right">0.7</td>
+<td align="right">6</td>
+<td align="left">FALSE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 38　共识 vs 单一口径的 Bootstrap 稳定性</caption>
+<colgroup>
+<col width="22%" />
+<col width="7%" />
+<col width="6%" />
+<col width="7%" />
+<col width="8%" />
+<col width="8%" />
+<col width="10%" />
+<col width="11%" />
+<col width="17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">method_label</th>
+<th align="left">is_canonical</th>
+<th align="left">is_primary</th>
+<th align="right">mean_rank_sd</th>
+<th align="right">mean_ci_width</th>
+<th align="right">top10_jaccard</th>
+<th align="right">top10_exact_rate</th>
+<th align="right">sd_ratio_to_primary</th>
+<th align="right">paired_wilcoxon_p_vs_primary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Consensus: median rank</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">1.1301</td>
+<td align="right">4.2118</td>
+<td align="right">0.9132</td>
+<td align="right">0.574</td>
+<td align="right">0.7569</td>
+<td align="right">0.0017</td>
+</tr>
+<tr class="even">
+<td align="left">Consensus: mean rank / Borda</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+<td align="right">0.7892</td>
+<td align="right">2.7382</td>
+<td align="right">0.9812</td>
+<td align="right">0.898</td>
+<td align="right">0.5286</td>
+<td align="right">0.0000</td>
+</tr>
+<tr class="odd">
+<td align="left">Consensus: Borda count (= mean rank)</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">0.7892</td>
+<td align="right">2.7382</td>
+<td align="right">0.9812</td>
+<td align="right">0.898</td>
+<td align="right">0.5286</td>
+<td align="right">0.0000</td>
+</tr>
+<tr class="even">
+<td align="left">Consensus: median score</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">1.3051</td>
+<td align="right">4.8322</td>
+<td align="right">0.8368</td>
+<td align="right">0.346</td>
+<td align="right">0.8741</td>
+<td align="right">0.0319</td>
+</tr>
+<tr class="odd">
+<td align="left">Consensus: trimmed-mean score</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">0.9743</td>
+<td align="right">3.2507</td>
+<td align="right">0.9112</td>
+<td align="right">0.520</td>
+<td align="right">0.6525</td>
+<td align="right">0.0001</td>
+</tr>
+<tr class="even">
+<td align="left">Spec: all × minmax</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">1.6485</td>
+<td align="right">6.0691</td>
+<td align="right">0.8940</td>
+<td align="right">0.580</td>
+<td align="right">1.1041</td>
+<td align="right">0.9543</td>
+</tr>
+<tr class="odd">
+<td align="left">Spec: all × percentile</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">0.6292</td>
+<td align="right">2.0789</td>
+<td align="right">0.9902</td>
+<td align="right">0.946</td>
+<td align="right">0.4214</td>
+<td align="right">0.0000</td>
+</tr>
+<tr class="even">
+<td align="left">Spec: perf × minmax</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+<td align="right">1.4930</td>
+<td align="right">5.3836</td>
+<td align="right">0.8248</td>
+<td align="right">0.170</td>
+<td align="right">1.0000</td>
+<td align="right">1.0000</td>
+</tr>
+<tr class="odd">
+<td align="left">Spec: perf × percentile</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">1.5784</td>
+<td align="right">5.8559</td>
+<td align="right">0.9036</td>
+<td align="right">0.524</td>
+<td align="right">1.0572</td>
+<td align="right">0.9372</td>
+</tr>
+<tr class="even">
+<td align="left">Spec: era × minmax</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">1.8851</td>
+<td align="right">6.6993</td>
+<td align="right">0.8772</td>
+<td align="right">0.510</td>
+<td align="right">1.2626</td>
+<td align="right">0.0199</td>
+</tr>
+<tr class="odd">
+<td align="left">Spec: era × percentile</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+<td align="right">1.0780</td>
+<td align="right">3.6592</td>
+<td align="right">0.9508</td>
+<td align="right">0.734</td>
+<td align="right">0.7220</td>
+<td align="right">0.0037</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="核心问题共识排名是否比单一主口径更稳是">核心问题：共识排名是否比单一主口径更稳？——<strong>是</strong></h3>
+<ul>
+<li>平均名次 SD：共识 <strong>0.789</strong> vs 主口径
+<strong>1.493</strong>（低 <strong>47%</strong>）； 95% 区间平均宽
+<strong>2.74 vs 5.38</strong>；<strong>31/38</strong> 辆共识 SD
+更小，配对 Wilcoxon <strong>p = 7.92e-06</strong>；</li>
+<li>Top-10 集合 Jaccard <strong>0.981 vs 0.825</strong>；完全一致率
+<strong>89.8% vs 17.0%</strong>；</li>
+<li>合并集同样成立：共识 mean SD 100.4 vs 主口径 189.8（低
+47%），5,039/5,898 辆更低。</li>
+</ul>
+<p><strong>聚合方式</strong>：两两 Spearman 0.983–1.000；<strong>推荐
+mean rank / Borda</strong> （LOO-spec 平均 |Δ| 0.728 最小、bootstrap SD
+0.789 最小）。 注：<strong>Borda 与 mean rank 代数等价</strong>（Borda =
+n+1−mean rank），不构成独立验证。</p>
+<p><strong>⚠️ 主口径是 6 个口径中离共识最远的一个</strong> （mean|Δ| 排
+<strong>6/6</strong>；ρ=0.830、mean|Δ|=4.89、max=19）。 最接近共识的是
+<strong><code>all × minmax</code></strong>（ρ=0.980、mean|Δ|=1.11），其次
+<code>era × minmax</code>（0.977/1.74）。
+用”留一口径共识”复核结论不变。<strong>主口径在所有聚合方式下都不是最接近的。</strong></p>
+<p><strong>稳健核心识别</strong>： - <strong>稳健头部 7 辆</strong>（6
+口径下 P(top10) 均为 1.000）：Mclaren 570S、Ferrari 296 GTB、 Ferrari
+488 GTB、Lamborgini Gallardo、Ferrari 458、Aventador SVJ、Huraran EVO；
+- <strong>稳健尾部 9 辆</strong>（P(bottom10) 0.988–1.000）：Ferrari
+612、C63 AMG、Audi RS6、Audi RS4、 BMW M760Li、MINI Clubman JCW、Benz
+GLE 450 3.0、BMW X5 xDrive40i、Benz GLE 450 2.5； - <strong>口径敏感 8
+辆</strong>：KTM X-BOW GT（1–33）、Lotus Evora GT410（3–29）、Civic Type
+R（12–34）、 718 Boxter S（9–30）、Ferrari F430（4–17）、Ferrari
+SF90（5–18）、 Lamborgini Revuelto（12–25）、AMG C63 S（16–29）。</p>
+<p><strong>冠军分歧</strong>：主口径第 1 是 Ferrari 296
+GTB；<strong>共识第 1 是 Mclaren 570S</strong>（主口径第 8）。 共识
+Top-5 = Mclaren 570S、296 GTB、488 GTB、Gallardo、458。</p>
+<p><strong>三条必须附上的边界</strong>： ① <strong>7/38
+辆主口径反而更稳</strong>（Ferrari 296 GTB 在 perf×minmax 下 500
+次全部第 1、SD=0）； ② 若改成
+<strong>common-shock</strong>（同一组指标乘子同时施加于 6 口径）， 共识
+mean SD <strong>1.45 vs 1.52</strong>，优势大幅收窄——
+<strong>优势主要来自各口径独立权重噪声的相互抵消</strong>； ③ 共识的 95%
+区间（平均宽 2.74）仍<strong>小于</strong>跨口径名次范围（平均
+9.13、最大 32）， ⟹ “更稳”不等于”没有不确定性”。</p>
+</blockquote>
+</div>
+<div id="优化三分级切点方案对比" class="section level1">
+<h1>25. 优化三：分级切点方案对比</h1>
+<table>
+<caption>表 39　7 种切点方案 × 2 个总体</caption>
+<colgroup>
+<col width="6%" />
+<col width="13%" />
+<col width="4%" />
+<col width="4%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+<col width="6%" />
+<col width="3%" />
+<col width="9%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">population</th>
+<th align="left">scheme</th>
+<th align="right">cut1</th>
+<th align="right">cut2</th>
+<th align="right">share_general</th>
+<th align="right">share_advanced</th>
+<th align="right">share_superior</th>
+<th align="right">silhouette</th>
+<th align="right">eta2</th>
+<th align="right">kappa_cross_pop</th>
+<th align="right">own_n_general</th>
+<th align="right">own_n_advanced</th>
+<th align="right">own_n_superior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">old_38</td>
+<td align="left">kmeans_1d</td>
+<td align="right">54.408</td>
+<td align="right">78.102</td>
+<td align="right">0.132</td>
+<td align="right">0.368</td>
+<td align="right">0.500</td>
+<td align="right">0.614</td>
+<td align="right">0.897</td>
+<td align="right">0.090</td>
+<td align="right">5</td>
+<td align="right">14</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">old_38</td>
+<td align="left">equal_quantile</td>
+<td align="right">69.210</td>
+<td align="right">85.161</td>
+<td align="right">0.342</td>
+<td align="right">0.316</td>
+<td align="right">0.342</td>
+<td align="right">0.409</td>
+<td align="right">0.721</td>
+<td align="right">0.003</td>
+<td align="right">13</td>
+<td align="right">12</td>
+<td align="right">13</td>
+</tr>
+<tr class="odd">
+<td align="left">old_38</td>
+<td align="left">jenks</td>
+<td align="right">53.604</td>
+<td align="right">78.573</td>
+<td align="right">0.132</td>
+<td align="right">0.368</td>
+<td align="right">0.500</td>
+<td align="right">0.614</td>
+<td align="right">0.897</td>
+<td align="right">0.090</td>
+<td align="right">5</td>
+<td align="right">14</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">old_38</td>
+<td align="left">fixed_abs_50_67</td>
+<td align="right">50.000</td>
+<td align="right">66.667</td>
+<td align="right">0.105</td>
+<td align="right">0.132</td>
+<td align="right">0.763</td>
+<td align="right">0.457</td>
+<td align="right">0.784</td>
+<td align="right">0.933</td>
+<td align="right">4</td>
+<td align="right">5</td>
+<td align="right">29</td>
+</tr>
+<tr class="odd">
+<td align="left">old_38</td>
+<td align="left">fixed_abs_50_75</td>
+<td align="right">50.000</td>
+<td align="right">75.000</td>
+<td align="right">0.105</td>
+<td align="right">0.342</td>
+<td align="right">0.553</td>
+<td align="right">0.620</td>
+<td align="right">0.886</td>
+<td align="right">0.907</td>
+<td align="right">4</td>
+<td align="right">13</td>
+<td align="right">21</td>
+</tr>
+<tr class="even">
+<td align="left">old_38</td>
+<td align="left">fixed_abs_pool_tertile</td>
+<td align="right">37.774</td>
+<td align="right">60.153</td>
+<td align="right">0.079</td>
+<td align="right">0.079</td>
+<td align="right">0.842</td>
+<td align="right">0.594</td>
+<td align="right">0.735</td>
+<td align="right">1.000</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">32</td>
+</tr>
+<tr class="odd">
+<td align="left">old_38</td>
+<td align="left">fixed_abs_legacy38</td>
+<td align="right">54.408</td>
+<td align="right">78.102</td>
+<td align="right">0.132</td>
+<td align="right">0.368</td>
+<td align="right">0.500</td>
+<td align="right">0.614</td>
+<td align="right">0.897</td>
+<td align="right">1.000</td>
+<td align="right">5</td>
+<td align="right">14</td>
+<td align="right">19</td>
+</tr>
+<tr class="even">
+<td align="left">merged_all</td>
+<td align="left">kmeans_1d</td>
+<td align="right">31.138</td>
+<td align="right">57.124</td>
+<td align="right">0.611</td>
+<td align="right">0.206</td>
+<td align="right">0.182</td>
+<td align="right">0.649</td>
+<td align="right">0.889</td>
+<td align="right">0.090</td>
+<td align="right">0</td>
+<td align="right">6</td>
+<td align="right">32</td>
+</tr>
+<tr class="odd">
+<td align="left">merged_all</td>
+<td align="left">equal_quantile</td>
+<td align="right">19.885</td>
+<td align="right">36.738</td>
+<td align="right">0.333</td>
+<td align="right">0.334</td>
+<td align="right">0.333</td>
+<td align="right">0.450</td>
+<td align="right">0.811</td>
+<td align="right">0.003</td>
+<td align="right">0</td>
+<td align="right">3</td>
+<td align="right">35</td>
+</tr>
+<tr class="even">
+<td align="left">merged_all</td>
+<td align="left">jenks</td>
+<td align="right">31.118</td>
+<td align="right">57.181</td>
+<td align="right">0.611</td>
+<td align="right">0.206</td>
+<td align="right">0.182</td>
+<td align="right">0.649</td>
+<td align="right">0.889</td>
+<td align="right">0.090</td>
+<td align="right">0</td>
+<td align="right">6</td>
+<td align="right">32</td>
+</tr>
+<tr class="odd">
+<td align="left">merged_all</td>
+<td align="left">fixed_abs_50_67</td>
+<td align="right">50.000</td>
+<td align="right">66.667</td>
+<td align="right">0.761</td>
+<td align="right">0.137</td>
+<td align="right">0.103</td>
+<td align="right">0.622</td>
+<td align="right">0.816</td>
+<td align="right">0.933</td>
+<td align="right">5</td>
+<td align="right">4</td>
+<td align="right">29</td>
+</tr>
+<tr class="even">
+<td align="left">merged_all</td>
+<td align="left">fixed_abs_50_75</td>
+<td align="right">50.000</td>
+<td align="right">75.000</td>
+<td align="right">0.761</td>
+<td align="right">0.180</td>
+<td align="right">0.059</td>
+<td align="right">0.649</td>
+<td align="right">0.815</td>
+<td align="right">0.907</td>
+<td align="right">5</td>
+<td align="right">11</td>
+<td align="right">22</td>
+</tr>
+<tr class="odd">
+<td align="left">merged_all</td>
+<td align="left">fixed_abs_pool_tertile</td>
+<td align="right">37.774</td>
+<td align="right">60.153</td>
+<td align="right">0.679</td>
+<td align="right">0.166</td>
+<td align="right">0.155</td>
+<td align="right">0.643</td>
+<td align="right">0.878</td>
+<td align="right">1.000</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">32</td>
+</tr>
+<tr class="even">
+<td align="left">merged_all</td>
+<td align="left">fixed_abs_legacy38</td>
+<td align="right">54.408</td>
+<td align="right">78.102</td>
+<td align="right">0.796</td>
+<td align="right">0.158</td>
+<td align="right">0.046</td>
+<td align="right">0.617</td>
+<td align="right">0.756</td>
+<td align="right">1.000</td>
+<td align="right">5</td>
+<td align="right">14</td>
+<td align="right">19</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 40　按目标推荐切点方案</caption>
+<colgroup>
+<col width="10%" />
+<col width="7%" />
+<col width="20%" />
+<col width="61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">goal_cn</th>
+<th align="left">recommended_label</th>
+<th align="left">alternative_label</th>
+<th align="left">rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">组内相对分层（班级排名）</td>
+<td align="left">等分位（1/3, 2/3）</td>
+<td align="left">固定绝对阈值 50 / 75（若档位还需绝对含义）</td>
+<td align="left">等分位按定义给出 1/3
+各档：档位=样本内位次，不声称绝对性能；切点就是 1/3、2/3
+分位，透明、可在任意总体内复现、且不依赖 kmeans 的随机起点。</td>
+</tr>
+<tr class="even">
+<td align="left">绝对性能标签（算不算顶级）</td>
+<td align="left">固定绝对阈值 50 / 75</td>
+<td align="left">perf 池得分三分位（以实测池为锚，Superior=池内前
+1/3）</td>
+<td align="left">分数已按外部 perf 池百分位校准：score=50
+即平均处于外部池中位，score=75 即平均处于外部池前 1/4。用固定阈值可让
+‘Superior’ 保持绝对含义，不随样本中普通车的比例变化。</td>
+</tr>
+<tr class="odd">
+<td align="left">跨总体可比</td>
+<td align="left">固定绝对阈值 50 / 75</td>
+<td align="left">perf 池得分三分位（本次数据 kappa=1.0；legacy38
+亦可）</td>
+<td align="left">跨总体比较必须使用同一组切点。固定绝对阈值在两个总体上完全相同；kmeans/等分位在每个总体上重估，切点本身就会移动，档位不可直接比较。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="现行-kmeans_1d-在哪个目标下是错的">现行 <code>kmeans_1d</code>
+在哪个目标下是错的？</h3>
+<ul>
+<li><strong>绝对性能标签、跨总体可比：明确是错的。</strong>
+切点随总体重估 （38 辆 54.41/78.10 → 合并集 31.14/57.12），自有 38 辆
+5/14/19 → 0/6/32， <strong>纯切点效应 18 辆、纯分数效应 0
+辆</strong>，跨总体 κ 仅 <strong>0.090</strong>。</li>
+<li><strong>组内相对分层：也不是合适工具。</strong> 它只最大化分离度
+（合并集 61.1/20.6/18.2），轮廓 0.649 最高但分档并不均衡。
+<strong>轮廓系数衡量”簇分得开”，不衡量均衡性、可解释性或可迁移性，不能作为切点方案的裁判。</strong></li>
+</ul>
+<h3 id="推荐">推荐</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>目标</th>
+<th>推荐</th>
+<th>关键证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>组内相对分层（班级排名）</td>
+<td><strong>equal_quantile</strong></td>
+<td>1/3 配额 33.3/33.4/33.3；透明、无随机起点</td>
+</tr>
+<tr class="even">
+<td>绝对性能标签</td>
+<td><strong>fixed_abs_50_75</strong></td>
+<td>合并集 76.1/18.0/5.9；cut2=75 位于 perf 池第 86.8 百分位</td>
+</tr>
+<tr class="odd">
+<td>跨总体可比</td>
+<td><strong>fixed_abs_50_75</strong></td>
+<td>κ=<strong>0.907</strong> vs kmeans 0.090</td>
+</tr>
+</tbody>
+</table>
+<h3 id="合并集-61.1-general-的归因">合并集 61.1% General 的归因</h3>
+<p><strong>主因是总体构成，不是 kmeans 算法 bug</strong>——Jenks
+精确全局最优给出<strong>同一划分</strong> （切点差仅 0.057、SSE 差
+0.00、档位重分类 0 辆）。 任何绝对阈值都仍是多数 General（固定 50/67 与
+50/75 → 76.1%）。 只有等分位用 1/3 配额强制变成 33.3%。</p>
+<p><strong>⚠️ 但等分位会让”Superior”失去意义</strong>：合并集 cut2 =
+<strong>36.74</strong>， 仅为 perf 池中位数 50.38 的
+<strong>72.9%</strong>、位于 perf 池<strong>第 30.7 百分位</strong>；
+同一标签在 38 辆口径的切点是 <strong>85.16</strong>（降 48.4 分）。
+等分位下 1,967 辆”Superior”中 <strong>29.0% 低于 perf
+池中位</strong>、<strong>53.4% 低于 perf 池 2/3 分位</strong>。 自有 38
+辆会变成 0/3/35——连 MINI Clubman JCW（40.53）也是 Superior。 ⟹
+<strong>此时 “Superior” = “本总体前
+1/3”，不是”顶级性能车”。</strong></p>
+</blockquote>
+</div>
+<div id="优化四大样本权重稳定性" class="section level1">
+<h1>26. 优化四：大样本权重稳定性</h1>
+<table style="width:100%;">
+<caption>表 41　权重随样本量的漂移轨迹（部分样本量）</caption>
+<colgroup>
+<col width="17%" />
+<col width="21%" />
+<col width="14%" />
+<col width="8%" />
+<col width="8%" />
+<col width="8%" />
+<col width="10%" />
+<col width="10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">sample_size</th>
+<th align="left">method</th>
+<th align="right">weight_sd</th>
+<th align="right">hp</th>
+<th align="right">maxsp</th>
+<th align="right">spup</th>
+<th align="right">torque</th>
+<th align="right">weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">cap25</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">cap25_method</td>
+<td align="right">0</td>
+<td align="right">0.210</td>
+<td align="right">0.168</td>
+<td align="right">0.186</td>
+<td align="right">0.212</td>
+<td align="right">0.223</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">cap30</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">cap30_sample</td>
+<td align="right">0</td>
+<td align="right">0.194</td>
+<td align="right">0.151</td>
+<td align="right">0.217</td>
+<td align="right">0.210</td>
+<td align="right">0.228</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">critic</td>
+<td align="right">0</td>
+<td align="right">0.157</td>
+<td align="right">0.168</td>
+<td align="right">0.144</td>
+<td align="right">0.235</td>
+<td align="right">0.297</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">ensemble</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">entropy</td>
+<td align="right">0</td>
+<td align="right">0.251</td>
+<td align="right">0.141</td>
+<td align="right">0.117</td>
+<td align="right">0.328</td>
+<td align="right">0.163</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">fixed_ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">fixed_equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">fixed_own38</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">median4</td>
+<td align="right">0</td>
+<td align="right">0.190</td>
+<td align="right">0.163</td>
+<td align="right">0.182</td>
+<td align="right">0.230</td>
+<td align="right">0.235</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">rank_agg</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.150</td>
+<td align="right">0.167</td>
+<td align="right">0.233</td>
+<td align="right">0.250</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">rank_transform</td>
+<td align="right">0</td>
+<td align="right">0.176</td>
+<td align="right">0.158</td>
+<td align="right">0.233</td>
+<td align="right">0.178</td>
+<td align="right">0.255</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">trimmed4</td>
+<td align="right">0</td>
+<td align="right">0.190</td>
+<td align="right">0.163</td>
+<td align="right">0.182</td>
+<td align="right">0.230</td>
+<td align="right">0.235</td>
+</tr>
+<tr class="odd">
+<td align="right">38</td>
+<td align="left">winsor1</td>
+<td align="right">0</td>
+<td align="right">0.193</td>
+<td align="right">0.147</td>
+<td align="right">0.216</td>
+<td align="right">0.220</td>
+<td align="right">0.224</td>
+</tr>
+<tr class="even">
+<td align="right">38</td>
+<td align="left">winsor5</td>
+<td align="right">0</td>
+<td align="right">0.193</td>
+<td align="right">0.147</td>
+<td align="right">0.214</td>
+<td align="right">0.227</td>
+<td align="right">0.220</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">cap25</td>
+<td align="right">0</td>
+<td align="right">0.239</td>
+<td align="right">0.148</td>
+<td align="right">0.208</td>
+<td align="right">0.193</td>
+<td align="right">0.213</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">cap25_method</td>
+<td align="right">0</td>
+<td align="right">0.217</td>
+<td align="right">0.185</td>
+<td align="right">0.194</td>
+<td align="right">0.202</td>
+<td align="right">0.202</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">cap30</td>
+<td align="right">0</td>
+<td align="right">0.239</td>
+<td align="right">0.148</td>
+<td align="right">0.208</td>
+<td align="right">0.193</td>
+<td align="right">0.213</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">cap30_sample</td>
+<td align="right">0</td>
+<td align="right">0.209</td>
+<td align="right">0.167</td>
+<td align="right">0.219</td>
+<td align="right">0.199</td>
+<td align="right">0.205</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">critic</td>
+<td align="right">0</td>
+<td align="right">0.166</td>
+<td align="right">0.142</td>
+<td align="right">0.158</td>
+<td align="right">0.181</td>
+<td align="right">0.353</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">ensemble</td>
+<td align="right">0</td>
+<td align="right">0.239</td>
+<td align="right">0.148</td>
+<td align="right">0.208</td>
+<td align="right">0.193</td>
+<td align="right">0.213</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">entropy</td>
+<td align="right">0</td>
+<td align="right">0.432</td>
+<td align="right">0.158</td>
+<td align="right">0.072</td>
+<td align="right">0.286</td>
+<td align="right">0.052</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">fixed_ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">fixed_equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">fixed_own38</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">median4</td>
+<td align="right">0</td>
+<td align="right">0.201</td>
+<td align="right">0.161</td>
+<td align="right">0.193</td>
+<td align="right">0.205</td>
+<td align="right">0.240</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">rank_agg</td>
+<td align="right">0</td>
+<td align="right">0.230</td>
+<td align="right">0.143</td>
+<td align="right">0.202</td>
+<td align="right">0.207</td>
+<td align="right">0.218</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">rank_transform</td>
+<td align="right">0</td>
+<td align="right">0.177</td>
+<td align="right">0.158</td>
+<td align="right">0.233</td>
+<td align="right">0.167</td>
+<td align="right">0.265</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">trimmed4</td>
+<td align="right">0</td>
+<td align="right">0.201</td>
+<td align="right">0.161</td>
+<td align="right">0.193</td>
+<td align="right">0.205</td>
+<td align="right">0.240</td>
+</tr>
+<tr class="odd">
+<td align="right">200</td>
+<td align="left">winsor1</td>
+<td align="right">0</td>
+<td align="right">0.240</td>
+<td align="right">0.148</td>
+<td align="right">0.207</td>
+<td align="right">0.192</td>
+<td align="right">0.212</td>
+</tr>
+<tr class="even">
+<td align="right">200</td>
+<td align="left">winsor5</td>
+<td align="right">0</td>
+<td align="right">0.245</td>
+<td align="right">0.147</td>
+<td align="right">0.207</td>
+<td align="right">0.192</td>
+<td align="right">0.209</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">cap25</td>
+<td align="right">0</td>
+<td align="right">0.248</td>
+<td align="right">0.127</td>
+<td align="right">0.209</td>
+<td align="right">0.198</td>
+<td align="right">0.218</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">cap25_method</td>
+<td align="right">0</td>
+<td align="right">0.211</td>
+<td align="right">0.174</td>
+<td align="right">0.206</td>
+<td align="right">0.202</td>
+<td align="right">0.207</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">cap30</td>
+<td align="right">0</td>
+<td align="right">0.255</td>
+<td align="right">0.126</td>
+<td align="right">0.207</td>
+<td align="right">0.196</td>
+<td align="right">0.216</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">cap30_sample</td>
+<td align="right">0</td>
+<td align="right">0.204</td>
+<td align="right">0.155</td>
+<td align="right">0.230</td>
+<td align="right">0.201</td>
+<td align="right">0.210</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">critic</td>
+<td align="right">0</td>
+<td align="right">0.139</td>
+<td align="right">0.134</td>
+<td align="right">0.172</td>
+<td align="right">0.176</td>
+<td align="right">0.380</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">ensemble</td>
+<td align="right">0</td>
+<td align="right">0.255</td>
+<td align="right">0.126</td>
+<td align="right">0.207</td>
+<td align="right">0.196</td>
+<td align="right">0.216</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">entropy</td>
+<td align="right">0</td>
+<td align="right">0.521</td>
+<td align="right">0.080</td>
+<td align="right">0.054</td>
+<td align="right">0.304</td>
+<td align="right">0.041</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">fixed_ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">fixed_equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">fixed_own38</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">median4</td>
+<td align="right">0</td>
+<td align="right">0.202</td>
+<td align="right">0.132</td>
+<td align="right">0.208</td>
+<td align="right">0.210</td>
+<td align="right">0.249</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">rank_agg</td>
+<td align="right">0</td>
+<td align="right">0.210</td>
+<td align="right">0.138</td>
+<td align="right">0.222</td>
+<td align="right">0.203</td>
+<td align="right">0.227</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">rank_transform</td>
+<td align="right">0</td>
+<td align="right">0.177</td>
+<td align="right">0.158</td>
+<td align="right">0.233</td>
+<td align="right">0.166</td>
+<td align="right">0.265</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">trimmed4</td>
+<td align="right">0</td>
+<td align="right">0.202</td>
+<td align="right">0.132</td>
+<td align="right">0.208</td>
+<td align="right">0.210</td>
+<td align="right">0.249</td>
+</tr>
+<tr class="odd">
+<td align="right">1000</td>
+<td align="left">winsor1</td>
+<td align="right">0</td>
+<td align="right">0.255</td>
+<td align="right">0.126</td>
+<td align="right">0.206</td>
+<td align="right">0.196</td>
+<td align="right">0.217</td>
+</tr>
+<tr class="even">
+<td align="right">1000</td>
+<td align="left">winsor5</td>
+<td align="right">0</td>
+<td align="right">0.260</td>
+<td align="right">0.126</td>
+<td align="right">0.206</td>
+<td align="right">0.194</td>
+<td align="right">0.214</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">cap25</td>
+<td align="right">0</td>
+<td align="right">0.250</td>
+<td align="right">0.122</td>
+<td align="right">0.218</td>
+<td align="right">0.192</td>
+<td align="right">0.218</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">cap25_method</td>
+<td align="right">0</td>
+<td align="right">0.209</td>
+<td align="right">0.173</td>
+<td align="right">0.217</td>
+<td align="right">0.201</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">cap30</td>
+<td align="right">0</td>
+<td align="right">0.276</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.186</td>
+<td align="right">0.210</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">cap30_sample</td>
+<td align="right">0</td>
+<td align="right">0.202</td>
+<td align="right">0.151</td>
+<td align="right">0.242</td>
+<td align="right">0.199</td>
+<td align="right">0.206</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">critic</td>
+<td align="right">0</td>
+<td align="right">0.135</td>
+<td align="right">0.130</td>
+<td align="right">0.193</td>
+<td align="right">0.172</td>
+<td align="right">0.371</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">ensemble</td>
+<td align="right">0</td>
+<td align="right">0.276</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.186</td>
+<td align="right">0.210</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">entropy</td>
+<td align="right">0</td>
+<td align="right">0.611</td>
+<td align="right">0.052</td>
+<td align="right">0.046</td>
+<td align="right">0.266</td>
+<td align="right">0.025</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">fixed_ahp</td>
+<td align="right">0</td>
+<td align="right">0.158</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.105</td>
+<td align="right">0.245</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">fixed_equal</td>
+<td align="right">0</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">fixed_own38</td>
+<td align="right">0</td>
+<td align="right">0.192</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.217</td>
+<td align="right">0.226</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">median4</td>
+<td align="right">0</td>
+<td align="right">0.201</td>
+<td align="right">0.123</td>
+<td align="right">0.220</td>
+<td align="right">0.208</td>
+<td align="right">0.249</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">rank_agg</td>
+<td align="right">0</td>
+<td align="right">0.217</td>
+<td align="right">0.133</td>
+<td align="right">0.233</td>
+<td align="right">0.200</td>
+<td align="right">0.217</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">rank_transform</td>
+<td align="right">0</td>
+<td align="right">0.177</td>
+<td align="right">0.158</td>
+<td align="right">0.233</td>
+<td align="right">0.166</td>
+<td align="right">0.266</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">trimmed4</td>
+<td align="right">0</td>
+<td align="right">0.201</td>
+<td align="right">0.123</td>
+<td align="right">0.220</td>
+<td align="right">0.208</td>
+<td align="right">0.249</td>
+</tr>
+<tr class="odd">
+<td align="right">5898</td>
+<td align="left">winsor1</td>
+<td align="right">0</td>
+<td align="right">0.277</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.185</td>
+<td align="right">0.211</td>
+</tr>
+<tr class="even">
+<td align="right">5898</td>
+<td align="left">winsor5</td>
+<td align="right">0</td>
+<td align="right">0.281</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.183</td>
+<td align="right">0.208</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>表 42　权重稳健化方案评估</caption>
+<colgroup>
+<col width="27%" />
+<col width="2%" />
+<col width="4%" />
+<col width="3%" />
+<col width="3%" />
+<col width="4%" />
+<col width="6%" />
+<col width="9%" />
+<col width="6%" />
+<col width="9%" />
+<col width="12%" />
+<col width="7%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">scheme_label</th>
+<th align="right">w_hp</th>
+<th align="right">w_torque</th>
+<th align="right">w_maxsp</th>
+<th align="right">w_spup</th>
+<th align="right">w_weight</th>
+<th align="right">drift_max_abs</th>
+<th align="right">boot_cv_mean_old38</th>
+<th align="right">c6_own38_min</th>
+<th align="right">sp_own38_vs_current</th>
+<th align="right">mean_abs_delta_rank_own38</th>
+<th align="right">n_own_moved_ge2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">现行：四法算术平均</td>
+<td align="right">0.276</td>
+<td align="right">0.186</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.210</td>
+<td align="right">0.085</td>
+<td align="right">0.059</td>
+<td align="right">0.480</td>
+<td align="right">1.000</td>
+<td align="right">0.000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">集成权重上限 25%（迭代归一化）</td>
+<td align="right">0.250</td>
+<td align="right">0.192</td>
+<td align="right">0.122</td>
+<td align="right">0.218</td>
+<td align="right">0.218</td>
+<td align="right">0.058</td>
+<td align="right">0.058</td>
+<td align="right">0.675</td>
+<td align="right">1.000</td>
+<td align="right">0.105</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">集成权重上限 30%（迭代归一化）</td>
+<td align="right">0.276</td>
+<td align="right">0.186</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.210</td>
+<td align="right">0.085</td>
+<td align="right">0.059</td>
+<td align="right">0.621</td>
+<td align="right">1.000</td>
+<td align="right">0.000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">四法各自权重上限 25%（迭代归一化）后算术平均</td>
+<td align="right">0.209</td>
+<td align="right">0.201</td>
+<td align="right">0.173</td>
+<td align="right">0.217</td>
+<td align="right">0.200</td>
+<td align="right">0.031</td>
+<td align="right">0.039</td>
+<td align="right">0.705</td>
+<td align="right">0.998</td>
+<td align="right">0.368</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">entropy/CRITIC 单法上限
+30%（迭代归一化）后算术平均</td>
+<td align="right">0.202</td>
+<td align="right">0.199</td>
+<td align="right">0.151</td>
+<td align="right">0.242</td>
+<td align="right">0.206</td>
+<td align="right">0.025</td>
+<td align="right">0.050</td>
+<td align="right">0.684</td>
+<td align="right">0.999</td>
+<td align="right">0.263</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">四法权重中位数（n=4 时 = 去极值均值）</td>
+<td align="right">0.201</td>
+<td align="right">0.208</td>
+<td align="right">0.123</td>
+<td align="right">0.220</td>
+<td align="right">0.249</td>
+<td align="right">0.041</td>
+<td align="right">0.050</td>
+<td align="right">0.479</td>
+<td align="right">0.993</td>
+<td align="right">0.895</td>
+<td align="right">6</td>
+</tr>
+<tr class="odd">
+<td align="left">截尾均值：去掉 min/max 后取均值（四法下与 median4
+恒等）</td>
+<td align="right">0.201</td>
+<td align="right">0.208</td>
+<td align="right">0.123</td>
+<td align="right">0.220</td>
+<td align="right">0.249</td>
+<td align="right">0.041</td>
+<td align="right">0.050</td>
+<td align="right">0.479</td>
+<td align="right">0.993</td>
+<td align="right">0.895</td>
+<td align="right">6</td>
+</tr>
+<tr class="even">
+<td align="left">四法权重秩均值（先在各法内转秩，再平均、归一化）</td>
+<td align="right">0.217</td>
+<td align="right">0.200</td>
+<td align="right">0.133</td>
+<td align="right">0.233</td>
+<td align="right">0.217</td>
+<td align="right">0.067</td>
+<td align="right">0.079</td>
+<td align="right">0.682</td>
+<td align="right">0.999</td>
+<td align="right">0.263</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">minmax 矩阵 1%/99% Winsorize 后重算 entropy/CRITIC</td>
+<td align="right">0.277</td>
+<td align="right">0.185</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.211</td>
+<td align="right">0.083</td>
+<td align="right">0.065</td>
+<td align="right">0.469</td>
+<td align="right">1.000</td>
+<td align="right">0.000</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">minmax 矩阵 5%/95% Winsorize 后重算 entropy/CRITIC</td>
+<td align="right">0.281</td>
+<td align="right">0.183</td>
+<td align="right">0.118</td>
+<td align="right">0.210</td>
+<td align="right">0.208</td>
+<td align="right">0.087</td>
+<td align="right">0.085</td>
+<td align="right">0.454</td>
+<td align="right">1.000</td>
+<td align="right">0.105</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">minmax 矩阵秩变换（均匀 0-100）后重算
+entropy/CRITIC</td>
+<td align="right">0.177</td>
+<td align="right">0.166</td>
+<td align="right">0.158</td>
+<td align="right">0.233</td>
+<td align="right">0.266</td>
+<td align="right">0.012</td>
+<td align="right">0.019</td>
+<td align="right">0.750</td>
+<td align="right">0.976</td>
+<td align="right">1.737</td>
+<td align="right">18</td>
+</tr>
+<tr class="even">
+<td align="left">固定等权（20% × 5，不随样本变）</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.200</td>
+<td align="right">0.000</td>
+<td align="right">0.000</td>
+<td align="right">0.756</td>
+<td align="right">0.997</td>
+<td align="right">0.526</td>
+<td align="right">3</td>
+</tr>
+<tr class="odd">
+<td align="left">固定为 38 辆旧口径集成权重（不随样本变）</td>
+<td align="right">0.192</td>
+<td align="right">0.217</td>
+<td align="right">0.150</td>
+<td align="right">0.216</td>
+<td align="right">0.226</td>
+<td align="right">0.000</td>
+<td align="right">0.000</td>
+<td align="right">0.728</td>
+<td align="right">0.998</td>
+<td align="right">0.474</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">固定为 AHP 判断矩阵权重（不随样本变）</td>
+<td align="right">0.158</td>
+<td align="right">0.105</td>
+<td align="right">0.090</td>
+<td align="right">0.402</td>
+<td align="right">0.245</td>
+<td align="right">0.000</td>
+<td align="right">0.000</td>
+<td align="right">0.795</td>
+<td align="right">0.957</td>
+<td align="right">2.579</td>
+<td align="right">24</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="权重漂移的诊断">权重漂移的诊断</h3>
+<p><strong>entropy 是问题根源</strong>：hp
+权重随样本量<strong>单调上行</strong> .251（38）→ .432（200）→
+.469（500） → .521（1000）→ .554（2000）→
+<strong>.611（5898）</strong>，最大单步在
+<strong>38→200（+.181，占总变化 50%）</strong>。
+<strong>没有干净临界点</strong>——主跳变在 38→200，之后仍持续漂移。</p>
+<p><strong>机理</strong>：合并集 hp 的 minmax 严重右偏（<strong>81.0%
+车辆 &lt;20 分</strong>，中位 7.9）； 于是熵权端点 1−E：hp 只从 .0548
+缩到 .0484（−12%）， 而 torque −71%、maxsp −87%、spup −86%、weight −94%
+全部崩塌 ⟹ <strong>熵权把微小差异放大</strong>，hp 权重 .251→.611。</p>
+<p><strong>构成控制</strong>：同为 n=38，自有 .251 vs 合并集随机 38 辆
+<strong>.373</strong>（构成效应 +.122）； 同为合并集构成 38→200→5898 为
+.373→.432→.611（样本量效应 +.238）。
+<strong>两种效应都有，无法靠”样本量阈值”规避。</strong></p>
+<p><strong>CRITIC 不属于大样本病态</strong>：5898 的 bootstrap CV 仅
+<strong>3–5%</strong>（越大越稳）， 其 weight
+权重上涨是<strong>真实相关结构变化</strong>（r(weight,hp) 从 .01 变为
+−.46）。</p>
+<h3 id="推荐cap25_method">推荐：<code>cap25_method</code></h3>
+<p>四法各自对权重做 <strong>25%
+迭代封顶</strong>（先归一化，超限者设上限、超出部分按比例再分，
+循环至全部 ≤25%），再算术平均。全量权重 <strong>hp .209 / torque .201 /
+maxsp .173 / spup .217 / weight .200</strong>。</p>
+<table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>现行算术平均</th>
+<th><strong>cap25_method</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>权重漂移 max</td>
+<td>.0847</td>
+<td><strong>.0315</strong></td>
+</tr>
+<tr class="even">
+<td>Bootstrap CV 均值</td>
+<td>.0313</td>
+<td><strong>.0221</strong></td>
+</tr>
+<tr class="odd">
+<td>跨 6 口径最低 Spearman（38 辆网格）</td>
+<td>.4805</td>
+<td><strong>.7054</strong></td>
+</tr>
+<tr class="even">
+<td>跨 6 口径最低 Spearman（全量）</td>
+<td>.8403</td>
+<td><strong>.9259</strong></td>
+</tr>
+<tr class="odd">
+<td>自有 38 辆 ρ vs 现行</td>
+<td>1.0000</td>
+<td><strong>.9985</strong></td>
+</tr>
+<tr class="even">
+<td>自有 38 辆平均 |Δ名次|（最大）</td>
+<td>0 (0)</td>
+<td><strong>.37 (1)</strong></td>
+</tr>
+<tr class="odd">
+<td>变动 ≥2 位的车</td>
+<td>0</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>代价极小</strong>：Top5/Top10 完全不变，0 辆变动 ≥2 位。
+副作用：25% 上限也把 AHP 的 spup 先验 .402→.25、final maxsp .118→.173
+（这是”无单一方法/指标主导”的代价）。</p>
+<h3 id="权重稳健化不能修复方法分歧">⚠️
+权重稳健化<strong>不能</strong>修复方法分歧</h3>
+<p>6 法最低 Spearman 恒为
+<strong>.5913（critic–PCA）</strong>，所有权重方案都改不了它 （只有
+rank_transform .498、winsor1 .582 更差）。 ⟹ <strong>PCA 与 CRITIC
+的分歧是方法层面的，不是权重稳定性问题。</strong></p>
+</blockquote>
+</div>
 <div id="局限与后续" class="section level1">
-<h1>23. 局限与后续</h1>
+<h1>27. 局限与后续</h1>
+<div id="本轮已优化的-4-项原为局限现已给出可落地方案" class="section level2">
+<h2>本轮已优化的 4 项（原为局限，现已给出可落地方案）</h2>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>原局限</th>
+<th>优化结论</th>
+<th>详见</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SUV 校准池错配</td>
+<td><strong>池效应占 2/3、分层效应占 1/3</strong>；分层口径可把 3 辆 SUV
+从 34–36 提到 69–71，但<strong>只在合并 SUV+Crossover
+为同一层时成立</strong>；建议作为<strong>并行口径</strong>而非替换</td>
+<td>第 23 节</td>
+</tr>
+<tr class="even">
+<td>完整排名不稳健</td>
+<td><strong>共识排名确实更稳</strong>（SD 0.789 vs
+1.493，p=7.92e-06），但<strong>主口径在 6
+口径中离共识最远</strong>；已识别稳健核心 16 辆与口径敏感 8 辆</td>
+<td>第 24 节</td>
+</tr>
+<tr class="odd">
+<td>档位切点随总体漂移</td>
+<td><strong>现行 <code>kmeans_1d</code>
+在”绝对标签/跨总体可比”目标下明确是错的</strong>（κ=0.090）；组内分层用
+<code>equal_quantile</code>、绝对标签与跨总体用
+<code>fixed_abs_50_75</code>（κ=0.907）</td>
+<td>第 25 节</td>
+</tr>
+<tr class="even">
+<td>大样本下权重分化</td>
+<td><strong>entropy 是根源</strong>（hp 权重 .251→.611，机理为 minmax
+右偏 × 熵权放大）；推荐 <code>cap25_method</code>（漂移
+.0847→.0315、跨口径最低相关 .48→.71，<strong>自有 38 辆 0 辆变动 ≥2
+位</strong>）</td>
+<td>第 26 节</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️
+<strong>四项优化均建议”并行口径/改配置”，不建议静默替换主口径</strong>——替换会使既有报告、档位与图表全部失效。</p>
+</blockquote>
+</div>
+<div id="仍然存在的局限" class="section level2">
+<h2>仍然存在的局限</h2>
 <ol style="list-style-type: decimal">
-<li><strong>⚠️ 完整 38
-辆排名不稳健（最重要局限）</strong>：跨基准池/权重基准，ρ 最低仅
-0.48，Top10 重叠最低
-40%，<strong>第一名会变</strong>。可以较有底气报告的只有”perf 池下 Top3
-对权重基准不变”。详见第 13 节。</li>
+<li><strong>⚠️ 完整 38 辆排名仍不稳健</strong>：跨基准池/权重基准 ρ
+最低仅 0.48，Top10 重叠最低
+40%，<strong>第一名会变</strong>。共识排名更稳但<strong>优势主要来自各口径独立权重噪声的相互抵消</strong>（common-shock
+设计下优势收窄到 1.45 vs 1.52）。详见第 13、24 节。</li>
 <li><strong>外部基准池非随机样本</strong>：来源为媒体测试与百科汇编，偏向性能车；<code>perf</code>
 池仅 3,537 辆（complete-case 后 2,637），p99 以上参照仅约 27–35
 辆，<strong>尾部小数位不宜过度解读</strong>；<code>all</code>
@@ -9522,6 +12058,7 @@ CI 宽度占全场 <strong>2.38%</strong>（旧 38 辆口径为
 校准池内</strong>（纯外推），且 1/3 为
 SUV/Crossover——“合并集百分比”高度依赖扩展集构成，不宜当作绝对市场位置。</li>
 </ol>
+</div>
 <div id="运行环境" class="section level2">
 <h2>运行环境</h2>
 <pre><code>R version 4.6.1 (2026-06-24 ucrt) 

@@ -1,0 +1,7 @@
+stratum,raw_body_styles,n_pool,n_hp,n_torque,n_maxsp,n_spup,n_weight,share,min_n_required,pass_min_n,fallback,fallback_to,note,n_raw_styles,n_raw_styles_lt_min
+Sedan,Sedan,1737,1737,1737,1737,1737,1737,0.29641638225255973,30,TRUE,FALSE,,Sedan=1737,1,0
+SUV/Crossover,SUV | Crossover,1376,1376,1376,1376,1376,1376,0.2348122866894198,30,TRUE,FALSE,,SUV=289 + Crossover=1087；Crossover 按 16 模块 body_group 约定并入 SUV（同一细分市场）,2,0
+Convertible,Convertible | Roadster | Targa,874,874,874,874,874,874,0.1491467576791809,30,TRUE,FALSE,,Convertible=708 + Roadster=144 + Targa=22；Roadster/Targa 按 16 模块 body_group 约定并入 Convertible；Targa n=22<30，触发小层合并,3,1
+Coupe,Coupe,869,869,869,869,869,869,0.14829351535836177,30,TRUE,FALSE,,Coupe=869,1,0
+Hatchback,Hatchback,548,548,548,548,548,548,0.09351535836177474,30,TRUE,FALSE,,Hatchback=548,1,0
+Wagon,Wagon,456,456,456,456,456,456,0.07781569965870307,30,TRUE,FALSE,,Wagon=456,1,0

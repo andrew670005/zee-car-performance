@@ -1,0 +1,41 @@
+section,key,value,note
+design,n_cars,5898,38 辆自有车
+design,n_specs,6,3 pools × 2 weight bases
+design,canonical_aggregation,mean_rank (Borda),canonical consensus rank
+design,seed,20260109,CFG$seed
+design,weight_cv,0.3,CFG$robust$weight_cv
+result,consensus_top1,Koenigsegg CCX 2006,
+result,consensus_top5,Koenigsegg CCX 2006; Koenigsegg CCR 4.7 MT 2004; Saleen S7 2005; Pagani Huayra Roadster 2017; McLaren Sen 2019,
+result,consensus_top10,Koenigsegg CCX 2006; Koenigsegg CCR 4.7 MT 2004; Saleen S7 2005; Pagani Huayra Roadster 2017; McLaren Sen 2019; Ferrari 488 3.9 AMT Pista 2016; Ferrari 488 3.9 Pista AMT 2016; Pagani Zonda Cinque Roadster 2009; McLaren Elva 2021; Ferrari F8 Tributo 3.9 AMT 2019,
+result,closest_spec,era_percentile,by mean |Δrank| to consensus
+result,primary_is_closest,FALSE,primary perf×minmax is never the closest
+aggregation,recommended_aggregation,mean_rank (by design),selected by minimum LOO-spec mean |Δrank|
+aggregation,recommended_loo_mean_abs,NA,LOO-spec mean |Δrank| of recommended aggregation
+aggregation,min_agg_spearman,0.9831,minimum pairwise Spearman among 5 aggregations
+primary,primary_spec,perf_minmax,perf × minmax
+primary,primary_spearman_vs_consensus,0.9603,
+primary,primary_mean_abs_delta_rank,379.913,
+primary,primary_max_abs_delta_rank,1870,
+primary,primary_closeness_rank,5,"1 = closest, 6 = farthest"
+primary,n_shift_ge3_primary,5872,
+bootstrap,boot_iters,500,weight-perturbation replicates
+bootstrap,consensus_boot_mean_sd,100.359,mean over 38 cars of bootstrap rank SD
+bootstrap,primary_boot_mean_sd,189.835,mean over 38 cars of bootstrap rank SD
+bootstrap,mean_sd_ratio,0.529,consensus / primary
+bootstrap,median_sd_ratio,0.602,median of per-car SD ratio
+bootstrap,wilcoxon_p,0,paired Wilcoxon signed-rank on per-car SD
+bootstrap,n_cars_consensus_sd_lower,5039,of 38
+classes,n_robust_head,8,
+classes,n_robust_tail,9,
+classes,n_spec_sensitive,696,
+classes,n_stable_middle,5185,
+classes,n_robust_core,17,robust_head + robust_tail
+classes,range_high_threshold,1863,rank_range >= this => high sensitivity
+merged,merged_n,5898,"5,898 rows"
+merged,merged_own_best_rank,29,best own car in merged consensus
+merged,merged_own_best_model,Ferrari 296 GTB,
+merged,merged_own_top50,3,own cars with merged consensus rank <= 50
+merged,merged_own_top100,10,<= 100
+merged,merged_own_top300,20,<= 300
+merged,merged_bench_200_sec,0.03,"seconds, perf x minmax only, 200 cars"
+merged,merged_bench_1000_sec,0.24,"seconds, perf x minmax only, 1,000 cars"

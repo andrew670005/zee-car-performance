@@ -1,0 +1,10 @@
+check,pass,detail
+"合并集 consensus = 5,898 行、Model 唯一、核心字段无 NA（category/level/year 为元信息缺失）",TRUE,n=5898; dup=0; core NA=0; metadata NA=11758
+"合并集 consensus_rank 为 1..5,898 排列",TRUE,1..5898
+"合并集 6 口径 rank ∈ [1,n]；rank_min / rank_max 与 6 口径一致；区间包含全部名次",TRUE,rank columns 6; range max=3474
+合并集 4 种聚合均无 NA 且为 1..n 排列；两两 Spearman > 0.9,TRUE,min pairwise rho=0.983
+"合并集 agreement = 6 行；classes 5,898 行；四类计数和 = n",TRUE,"robust_head:8, robust_tail:9, spec_sensitive:696, stable_middle:5185"
+合并集 bootstrap 已执行（>=0 次）；summary 行数 = 5 共识 + 6 口径,TRUE,boot_iters=500
+"合并集 own38 表 = 38 行、consensus_rank_merged ∈ [1,n]",TRUE,best own rank=29 (Ferrari 296 GTB)
+合并集 rank 列存在并列（同分）→ 共识破平已生效,TRUE,duplicated rank cells: 29490
+"合并集导出文件存在且 ranking 可回读为 5,898 行",TRUE,

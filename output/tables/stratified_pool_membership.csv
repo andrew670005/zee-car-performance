@@ -1,0 +1,4 @@
+pool,hp_min,n_pool,n_external_in_pool,n_own_in_pool,n_external_out_of_pool,share_external_in_pool,note
+perf,250,3537,2376,0,3484,0.40546075085324235,"现行主口径校准池；仅 2,376/5,860 扩展车在池内，其余 59.45% 为外推"
+expanded_150,150,5860,5860,0,0,1,"新口径校准池；5,860 辆 strict 外部车全部在池内（层内自校准）"
+expanded_250,250,3128,3128,0,2732,0.5337883959044368,"敏感性池；3,128/5,860 在池内"

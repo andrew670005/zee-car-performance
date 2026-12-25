@@ -1,0 +1,7 @@
+key,label,pool,hp_min,body_scope,stratified,fallback,score_meaning,comparable_to_current,intended_use
+current,现行主口径（perf 池·不分层）,perf 池（hp≥250；Coupe/Convertible/Hatchback/Sedan/Wagon）,250,5 类性能车车身（不含 SUV/Crossover/Roadster/Targa）,FALSE,—,在 perf 性能车总体中的相对位置；旧口径综合分（绝对性能标尺）,基准,跨车身类型的绝对性能比较、与既有评分/分级衔接
+expanded_unstrat,中间口径 A（含 SUV 池·不分层）,扩展全车身池（hp≥150；9 类→6 车身组）,150,全部 9 类乘用车车身,FALSE,—,在全乘用车池中的相对位置；未做车身校正,否,观察扩池（含 SUV/普通车）对分数的影响；不建议单独作最终口径
+perf_strat,中间口径 B（perf 池·车身分层对照）,perf 池（hp≥250；5 类车身）,250,5 类性能车车身,TRUE,SUV/Crossover 组 n=0 → 全池回退（=现行）,在 perf 池内、同车身组内的相对位置；SUV 因无组而回退,否,识别“分层”本身的影响（对照；SUV 回退）
+expanded_strat,新口径（含 SUV 池·车身分层）,扩展全车身池（hp≥150；9 类→6 车身组）,150,全部 9 类乘用车车身,TRUE,无（6 组均 n≥30）,在同车身组内的相对位置；新口径综合分（车身组内相对标尺）,否,同一车身细分市场内比强弱、购车选型、竞品定位
+expanded_unstrat_250,敏感性（hp≥250 池·不分层）,扩展全车身池（hp≥250；9 类→6 车身组）,250,全部 9 类乘用车车身,FALSE,—,在 hp≥250 性能车池中的相对位置；未做车身校正,否,性能车范围内的绝对位置（不含普通家用车）
+expanded_strat_250,敏感性（hp≥250 池·车身分层）,扩展全车身池（hp≥250；9 类→6 车身组）,250,全部 9 类乘用车车身,TRUE,无（6 组均 n≥30）,在 hp≥250 性能车池中、同车身组内的相对位置,否,性能车范围内的同级比较（更严格的性能门槛）

@@ -1,0 +1,533 @@
+Model,population,scheme,score,rank_within_own,grade,grade_index,baseline_scheme,baseline_grade,baseline_grade_index,delta_grade_index,change_vs_kmeans,grade_retention
+Ferrari 296 GTB,old_38,kmeans_1d,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,kmeans_1d,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,kmeans_1d,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,kmeans_1d,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,kmeans_1d,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,kmeans_1d,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,old_38,kmeans_1d,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,old_38,kmeans_1d,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,old_38,kmeans_1d,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,old_38,kmeans_1d,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,old_38,kmeans_1d,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,old_38,kmeans_1d,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,old_38,kmeans_1d,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,old_38,kmeans_1d,84.89924565258328,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,old_38,kmeans_1d,81.46501330833775,15,Superior,3,kmeans_1d,Superior,3,0,same,0.84
+AMG C63 S,old_38,kmeans_1d,80.20852661009519,16,Superior,3,kmeans_1d,Superior,3,0,same,0.708
+Ferrari F430,old_38,kmeans_1d,79.8449922185163,17,Superior,3,kmeans_1d,Superior,3,0,same,0.702
+Ferrari 599,old_38,kmeans_1d,79.70995214684973,18,Superior,3,kmeans_1d,Superior,3,0,same,0.698
+Jaguar F-Type SVR,old_38,kmeans_1d,79.57711478067156,19,Superior,3,kmeans_1d,Superior,3,0,same,0.698
+911 Carrera 4S,old_38,kmeans_1d,77.56932277775596,20,Advanced,2,kmeans_1d,Advanced,2,0,same,0.712
+Honda NSX,old_38,kmeans_1d,76.88109906212479,21,Advanced,2,kmeans_1d,Advanced,2,0,same,0.794
+BMW M5,old_38,kmeans_1d,74.52008172634724,22,Advanced,2,kmeans_1d,Advanced,2,0,same,0.984
+BMW M4,old_38,kmeans_1d,74.32599678481964,23,Advanced,2,kmeans_1d,Advanced,2,0,same,0.986
+Audi RS6,old_38,kmeans_1d,70.78495943295952,24,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+BMW M760Li,old_38,kmeans_1d,69.3714860470514,25,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+C63 AMG,old_38,kmeans_1d,69.1293169067724,26,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Audi RS3,old_38,kmeans_1d,69.02916252792633,27,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Ferrari 612,old_38,kmeans_1d,68.73096786675613,28,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Lotus Evora GT410,old_38,kmeans_1d,68.63096296973079,29,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+718 Boxter S,old_38,kmeans_1d,66.1965467335323,30,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Audi RS4,old_38,kmeans_1d,66.003504598184,31,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+A45 AMG,old_38,kmeans_1d,64.97996029215466,32,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+KTM X-BOW GT,old_38,kmeans_1d,56.07981652203176,33,Advanced,2,kmeans_1d,Advanced,2,0,same,0.606
+Civic Type R,old_38,kmeans_1d,51.12765003408713,34,General,1,kmeans_1d,General,1,0,same,0.94
+MINI Clubman JCW,old_38,kmeans_1d,43.52566453598273,35,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 3.0,old_38,kmeans_1d,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,kmeans_1d,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,kmeans_1d,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,old_38,equal_quantile,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,equal_quantile,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,equal_quantile,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,equal_quantile,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,equal_quantile,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,equal_quantile,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,0.998
+Huraran EVO,old_38,equal_quantile,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,0.99
+Mclaren 570S,old_38,equal_quantile,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,0.98
+Ferrari 812,old_38,equal_quantile,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,0.952
+AMG GT BS,old_38,equal_quantile,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,0.904
+Ferrari 458,old_38,equal_quantile,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,0.84
+Lamborgini Revuelto,old_38,equal_quantile,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,0.74
+Lamborgini Gallardo,old_38,equal_quantile,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,0.576
+911 Turbo S,old_38,equal_quantile,84.89924565258328,14,Advanced,2,kmeans_1d,Superior,3,-1,down,0.544
+Audi R8,old_38,equal_quantile,81.46501330833775,15,Advanced,2,kmeans_1d,Superior,3,-1,down,0.75
+AMG C63 S,old_38,equal_quantile,80.20852661009519,16,Advanced,2,kmeans_1d,Superior,3,-1,down,0.84
+Ferrari F430,old_38,equal_quantile,79.8449922185163,17,Advanced,2,kmeans_1d,Superior,3,-1,down,0.914
+Ferrari 599,old_38,equal_quantile,79.70995214684973,18,Advanced,2,kmeans_1d,Superior,3,-1,down,0.954
+Jaguar F-Type SVR,old_38,equal_quantile,79.57711478067156,19,Advanced,2,kmeans_1d,Superior,3,-1,down,0.964
+911 Carrera 4S,old_38,equal_quantile,77.56932277775596,20,Advanced,2,kmeans_1d,Advanced,2,0,same,0.95
+Honda NSX,old_38,equal_quantile,76.88109906212479,21,Advanced,2,kmeans_1d,Advanced,2,0,same,0.924
+BMW M5,old_38,equal_quantile,74.52008172634724,22,Advanced,2,kmeans_1d,Advanced,2,0,same,0.87
+BMW M4,old_38,equal_quantile,74.32599678481964,23,Advanced,2,kmeans_1d,Advanced,2,0,same,0.8
+Audi RS6,old_38,equal_quantile,70.78495943295952,24,Advanced,2,kmeans_1d,Advanced,2,0,same,0.656
+BMW M760Li,old_38,equal_quantile,69.3714860470514,25,Advanced,2,kmeans_1d,Advanced,2,0,same,0.502
+C63 AMG,old_38,equal_quantile,69.1293169067724,26,General,1,kmeans_1d,Advanced,2,-1,down,0.652
+Audi RS3,old_38,equal_quantile,69.02916252792633,27,General,1,kmeans_1d,Advanced,2,-1,down,0.76
+Ferrari 612,old_38,equal_quantile,68.73096786675613,28,General,1,kmeans_1d,Advanced,2,-1,down,0.878
+Lotus Evora GT410,old_38,equal_quantile,68.63096296973079,29,General,1,kmeans_1d,Advanced,2,-1,down,0.936
+718 Boxter S,old_38,equal_quantile,66.1965467335323,30,General,1,kmeans_1d,Advanced,2,-1,down,0.988
+Audi RS4,old_38,equal_quantile,66.003504598184,31,General,1,kmeans_1d,Advanced,2,-1,down,0.998
+A45 AMG,old_38,equal_quantile,64.97996029215466,32,General,1,kmeans_1d,Advanced,2,-1,down,1
+KTM X-BOW GT,old_38,equal_quantile,56.07981652203176,33,General,1,kmeans_1d,Advanced,2,-1,down,1
+Civic Type R,old_38,equal_quantile,51.12765003408713,34,General,1,kmeans_1d,General,1,0,same,1
+MINI Clubman JCW,old_38,equal_quantile,43.52566453598273,35,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 3.0,old_38,equal_quantile,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,equal_quantile,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,equal_quantile,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,old_38,jenks,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,jenks,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,jenks,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,jenks,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,jenks,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,jenks,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,old_38,jenks,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,old_38,jenks,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,old_38,jenks,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,old_38,jenks,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,old_38,jenks,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,old_38,jenks,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,old_38,jenks,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,old_38,jenks,84.89924565258328,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,old_38,jenks,81.46501330833775,15,Superior,3,kmeans_1d,Superior,3,0,same,0.764
+AMG C63 S,old_38,jenks,80.20852661009519,16,Superior,3,kmeans_1d,Superior,3,0,same,0.7
+Ferrari F430,old_38,jenks,79.8449922185163,17,Superior,3,kmeans_1d,Superior,3,0,same,0.7
+Ferrari 599,old_38,jenks,79.70995214684973,18,Superior,3,kmeans_1d,Superior,3,0,same,0.7
+Jaguar F-Type SVR,old_38,jenks,79.57711478067156,19,Superior,3,kmeans_1d,Superior,3,0,same,0.7
+911 Carrera 4S,old_38,jenks,77.56932277775596,20,Advanced,2,kmeans_1d,Advanced,2,0,same,0.688
+Honda NSX,old_38,jenks,76.88109906212479,21,Advanced,2,kmeans_1d,Advanced,2,0,same,0.776
+BMW M5,old_38,jenks,74.52008172634724,22,Advanced,2,kmeans_1d,Advanced,2,0,same,0.938
+BMW M4,old_38,jenks,74.32599678481964,23,Advanced,2,kmeans_1d,Advanced,2,0,same,0.942
+Audi RS6,old_38,jenks,70.78495943295952,24,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+BMW M760Li,old_38,jenks,69.3714860470514,25,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+C63 AMG,old_38,jenks,69.1293169067724,26,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Audi RS3,old_38,jenks,69.02916252792633,27,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Ferrari 612,old_38,jenks,68.73096786675613,28,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Lotus Evora GT410,old_38,jenks,68.63096296973079,29,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+718 Boxter S,old_38,jenks,66.1965467335323,30,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+Audi RS4,old_38,jenks,66.003504598184,31,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+A45 AMG,old_38,jenks,64.97996029215466,32,Advanced,2,kmeans_1d,Advanced,2,0,same,0.994
+KTM X-BOW GT,old_38,jenks,56.07981652203176,33,Advanced,2,kmeans_1d,Advanced,2,0,same,0.488
+Civic Type R,old_38,jenks,51.12765003408713,34,General,1,kmeans_1d,General,1,0,same,0.768
+MINI Clubman JCW,old_38,jenks,43.52566453598273,35,General,1,kmeans_1d,General,1,0,same,0.988
+Benz GLE 450 3.0,old_38,jenks,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,jenks,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,jenks,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,old_38,fixed_abs_50_67,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,fixed_abs_50_67,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,fixed_abs_50_67,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,fixed_abs_50_67,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,fixed_abs_50_67,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,fixed_abs_50_67,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,old_38,fixed_abs_50_67,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,old_38,fixed_abs_50_67,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,old_38,fixed_abs_50_67,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,old_38,fixed_abs_50_67,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,old_38,fixed_abs_50_67,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,old_38,fixed_abs_50_67,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,old_38,fixed_abs_50_67,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,old_38,fixed_abs_50_67,84.89924565258328,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,old_38,fixed_abs_50_67,81.46501330833775,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,old_38,fixed_abs_50_67,80.20852661009519,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,old_38,fixed_abs_50_67,79.8449922185163,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,old_38,fixed_abs_50_67,79.70995214684973,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,old_38,fixed_abs_50_67,79.57711478067156,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,old_38,fixed_abs_50_67,77.56932277775596,20,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Honda NSX,old_38,fixed_abs_50_67,76.88109906212479,21,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M5,old_38,fixed_abs_50_67,74.52008172634724,22,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M4,old_38,fixed_abs_50_67,74.32599678481964,23,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Audi RS6,old_38,fixed_abs_50_67,70.78495943295952,24,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M760Li,old_38,fixed_abs_50_67,69.3714860470514,25,Superior,3,kmeans_1d,Advanced,2,1,up,1
+C63 AMG,old_38,fixed_abs_50_67,69.1293169067724,26,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Audi RS3,old_38,fixed_abs_50_67,69.02916252792633,27,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Ferrari 612,old_38,fixed_abs_50_67,68.73096786675613,28,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Lotus Evora GT410,old_38,fixed_abs_50_67,68.63096296973079,29,Superior,3,kmeans_1d,Advanced,2,1,up,1
+718 Boxter S,old_38,fixed_abs_50_67,66.1965467335323,30,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS4,old_38,fixed_abs_50_67,66.003504598184,31,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+A45 AMG,old_38,fixed_abs_50_67,64.97996029215466,32,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+KTM X-BOW GT,old_38,fixed_abs_50_67,56.07981652203176,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,old_38,fixed_abs_50_67,51.12765003408713,34,Advanced,2,kmeans_1d,General,1,1,up,1
+MINI Clubman JCW,old_38,fixed_abs_50_67,43.52566453598273,35,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 3.0,old_38,fixed_abs_50_67,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,fixed_abs_50_67,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,fixed_abs_50_67,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,old_38,fixed_abs_50_75,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,fixed_abs_50_75,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,fixed_abs_50_75,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,fixed_abs_50_75,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,fixed_abs_50_75,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,fixed_abs_50_75,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,old_38,fixed_abs_50_75,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,old_38,fixed_abs_50_75,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,old_38,fixed_abs_50_75,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,old_38,fixed_abs_50_75,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,old_38,fixed_abs_50_75,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,old_38,fixed_abs_50_75,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,old_38,fixed_abs_50_75,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,old_38,fixed_abs_50_75,84.89924565258328,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,old_38,fixed_abs_50_75,81.46501330833775,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,old_38,fixed_abs_50_75,80.20852661009519,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,old_38,fixed_abs_50_75,79.8449922185163,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,old_38,fixed_abs_50_75,79.70995214684973,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,old_38,fixed_abs_50_75,79.57711478067156,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,old_38,fixed_abs_50_75,77.56932277775596,20,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Honda NSX,old_38,fixed_abs_50_75,76.88109906212479,21,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M5,old_38,fixed_abs_50_75,74.52008172634724,22,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW M4,old_38,fixed_abs_50_75,74.32599678481964,23,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS6,old_38,fixed_abs_50_75,70.78495943295952,24,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW M760Li,old_38,fixed_abs_50_75,69.3714860470514,25,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+C63 AMG,old_38,fixed_abs_50_75,69.1293169067724,26,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS3,old_38,fixed_abs_50_75,69.02916252792633,27,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Ferrari 612,old_38,fixed_abs_50_75,68.73096786675613,28,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Lotus Evora GT410,old_38,fixed_abs_50_75,68.63096296973079,29,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+718 Boxter S,old_38,fixed_abs_50_75,66.1965467335323,30,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS4,old_38,fixed_abs_50_75,66.003504598184,31,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+A45 AMG,old_38,fixed_abs_50_75,64.97996029215466,32,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+KTM X-BOW GT,old_38,fixed_abs_50_75,56.07981652203176,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,old_38,fixed_abs_50_75,51.12765003408713,34,Advanced,2,kmeans_1d,General,1,1,up,1
+MINI Clubman JCW,old_38,fixed_abs_50_75,43.52566453598273,35,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 3.0,old_38,fixed_abs_50_75,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,fixed_abs_50_75,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,fixed_abs_50_75,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,old_38,fixed_abs_pool_tertile,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,fixed_abs_pool_tertile,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,fixed_abs_pool_tertile,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,fixed_abs_pool_tertile,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,fixed_abs_pool_tertile,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,fixed_abs_pool_tertile,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,old_38,fixed_abs_pool_tertile,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,old_38,fixed_abs_pool_tertile,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,old_38,fixed_abs_pool_tertile,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,old_38,fixed_abs_pool_tertile,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,old_38,fixed_abs_pool_tertile,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,old_38,fixed_abs_pool_tertile,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,old_38,fixed_abs_pool_tertile,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,old_38,fixed_abs_pool_tertile,84.89924565258328,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,old_38,fixed_abs_pool_tertile,81.46501330833775,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,old_38,fixed_abs_pool_tertile,80.20852661009519,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,old_38,fixed_abs_pool_tertile,79.8449922185163,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,old_38,fixed_abs_pool_tertile,79.70995214684973,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,old_38,fixed_abs_pool_tertile,79.57711478067156,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,old_38,fixed_abs_pool_tertile,77.56932277775596,20,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Honda NSX,old_38,fixed_abs_pool_tertile,76.88109906212479,21,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M5,old_38,fixed_abs_pool_tertile,74.52008172634724,22,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M4,old_38,fixed_abs_pool_tertile,74.32599678481964,23,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Audi RS6,old_38,fixed_abs_pool_tertile,70.78495943295952,24,Superior,3,kmeans_1d,Advanced,2,1,up,1
+BMW M760Li,old_38,fixed_abs_pool_tertile,69.3714860470514,25,Superior,3,kmeans_1d,Advanced,2,1,up,1
+C63 AMG,old_38,fixed_abs_pool_tertile,69.1293169067724,26,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Audi RS3,old_38,fixed_abs_pool_tertile,69.02916252792633,27,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Ferrari 612,old_38,fixed_abs_pool_tertile,68.73096786675613,28,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Lotus Evora GT410,old_38,fixed_abs_pool_tertile,68.63096296973079,29,Superior,3,kmeans_1d,Advanced,2,1,up,1
+718 Boxter S,old_38,fixed_abs_pool_tertile,66.1965467335323,30,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Audi RS4,old_38,fixed_abs_pool_tertile,66.003504598184,31,Superior,3,kmeans_1d,Advanced,2,1,up,1
+A45 AMG,old_38,fixed_abs_pool_tertile,64.97996029215466,32,Superior,3,kmeans_1d,Advanced,2,1,up,1
+KTM X-BOW GT,old_38,fixed_abs_pool_tertile,56.07981652203176,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,old_38,fixed_abs_pool_tertile,51.12765003408713,34,Advanced,2,kmeans_1d,General,1,1,up,1
+MINI Clubman JCW,old_38,fixed_abs_pool_tertile,43.52566453598273,35,Advanced,2,kmeans_1d,General,1,1,up,1
+Benz GLE 450 3.0,old_38,fixed_abs_pool_tertile,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,fixed_abs_pool_tertile,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,fixed_abs_pool_tertile,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,old_38,fixed_abs_legacy38,96.21496334089024,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,old_38,fixed_abs_legacy38,93.26149940952276,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,old_38,fixed_abs_legacy38,92.9056435448201,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,old_38,fixed_abs_legacy38,90.77718688174461,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,old_38,fixed_abs_legacy38,90.28834670268067,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,old_38,fixed_abs_legacy38,88.96103202315189,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,old_38,fixed_abs_legacy38,88.8607648894216,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,old_38,fixed_abs_legacy38,88.26924355603984,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,old_38,fixed_abs_legacy38,88.15917031007224,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,old_38,fixed_abs_legacy38,86.80432508796645,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,old_38,fixed_abs_legacy38,86.66838429953188,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,old_38,fixed_abs_legacy38,86.26415292153048,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,old_38,fixed_abs_legacy38,85.29173918587799,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,old_38,fixed_abs_legacy38,84.89924565258328,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,old_38,fixed_abs_legacy38,81.46501330833775,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,old_38,fixed_abs_legacy38,80.20852661009519,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,old_38,fixed_abs_legacy38,79.8449922185163,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,old_38,fixed_abs_legacy38,79.70995214684973,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,old_38,fixed_abs_legacy38,79.57711478067156,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,old_38,fixed_abs_legacy38,77.56932277775596,20,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Honda NSX,old_38,fixed_abs_legacy38,76.88109906212479,21,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW M5,old_38,fixed_abs_legacy38,74.52008172634724,22,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW M4,old_38,fixed_abs_legacy38,74.32599678481964,23,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS6,old_38,fixed_abs_legacy38,70.78495943295952,24,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW M760Li,old_38,fixed_abs_legacy38,69.3714860470514,25,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+C63 AMG,old_38,fixed_abs_legacy38,69.1293169067724,26,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS3,old_38,fixed_abs_legacy38,69.02916252792633,27,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Ferrari 612,old_38,fixed_abs_legacy38,68.73096786675613,28,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Lotus Evora GT410,old_38,fixed_abs_legacy38,68.63096296973079,29,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+718 Boxter S,old_38,fixed_abs_legacy38,66.1965467335323,30,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Audi RS4,old_38,fixed_abs_legacy38,66.003504598184,31,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+A45 AMG,old_38,fixed_abs_legacy38,64.97996029215466,32,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+KTM X-BOW GT,old_38,fixed_abs_legacy38,56.07981652203176,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,old_38,fixed_abs_legacy38,51.12765003408713,34,General,1,kmeans_1d,General,1,0,same,1
+MINI Clubman JCW,old_38,fixed_abs_legacy38,43.52566453598273,35,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 3.0,old_38,fixed_abs_legacy38,35.15354832338491,36,General,1,kmeans_1d,General,1,0,same,1
+BMW X5 xDrive40i,old_38,fixed_abs_legacy38,33.715625947375685,37,General,1,kmeans_1d,General,1,0,same,1
+Benz GLE 450 2.5,old_38,fixed_abs_legacy38,33.33418058861818,38,General,1,kmeans_1d,General,1,0,same,1
+Ferrari 296 GTB,merged_all,kmeans_1d,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,kmeans_1d,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,kmeans_1d,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,kmeans_1d,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,kmeans_1d,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,kmeans_1d,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,kmeans_1d,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,kmeans_1d,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,kmeans_1d,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,kmeans_1d,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,kmeans_1d,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,kmeans_1d,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,kmeans_1d,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,kmeans_1d,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,kmeans_1d,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,kmeans_1d,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,kmeans_1d,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,kmeans_1d,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,kmeans_1d,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,kmeans_1d,77.79744680568226,20,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,merged_all,kmeans_1d,76.88171241799608,21,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M5,merged_all,kmeans_1d,76.0285447088135,22,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M4,merged_all,kmeans_1d,74.83051916055624,23,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS6,merged_all,kmeans_1d,72.20530370483336,24,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M760Li,merged_all,kmeans_1d,70.94018543488362,25,Superior,3,kmeans_1d,Superior,3,0,same,1
+C63 AMG,merged_all,kmeans_1d,69.59211265512839,26,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 612,merged_all,kmeans_1d,69.56119329429161,27,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lotus Evora GT410,merged_all,kmeans_1d,68.3808864492674,28,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS3,merged_all,kmeans_1d,68.13244267242317,29,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS4,merged_all,kmeans_1d,66.0119899328172,30,Superior,3,kmeans_1d,Superior,3,0,same,1
+A45 AMG,merged_all,kmeans_1d,64.96838266778262,31,Superior,3,kmeans_1d,Superior,3,0,same,1
+718 Boxter S,merged_all,kmeans_1d,64.77463665322416,32,Superior,3,kmeans_1d,Superior,3,0,same,1
+KTM X-BOW GT,merged_all,kmeans_1d,55.675972324881265,33,Advanced,2,kmeans_1d,Advanced,2,0,same,0.988
+Civic Type R,merged_all,kmeans_1d,48.11845956598533,34,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+MINI Clubman JCW,merged_all,kmeans_1d,40.52657574197457,35,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Benz GLE 450 3.0,merged_all,kmeans_1d,36.11243184359134,36,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Benz GLE 450 2.5,merged_all,kmeans_1d,34.3512128022149,37,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW X5 xDrive40i,merged_all,kmeans_1d,34.287765491276126,38,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Ferrari 296 GTB,merged_all,equal_quantile,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,equal_quantile,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,equal_quantile,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,equal_quantile,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,equal_quantile,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,equal_quantile,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,equal_quantile,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,equal_quantile,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,equal_quantile,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,equal_quantile,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,equal_quantile,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,equal_quantile,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,equal_quantile,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,equal_quantile,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,equal_quantile,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,equal_quantile,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,equal_quantile,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,equal_quantile,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,equal_quantile,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,equal_quantile,77.79744680568226,20,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,merged_all,equal_quantile,76.88171241799608,21,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M5,merged_all,equal_quantile,76.0285447088135,22,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M4,merged_all,equal_quantile,74.83051916055624,23,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS6,merged_all,equal_quantile,72.20530370483336,24,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M760Li,merged_all,equal_quantile,70.94018543488362,25,Superior,3,kmeans_1d,Superior,3,0,same,1
+C63 AMG,merged_all,equal_quantile,69.59211265512839,26,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 612,merged_all,equal_quantile,69.56119329429161,27,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lotus Evora GT410,merged_all,equal_quantile,68.3808864492674,28,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS3,merged_all,equal_quantile,68.13244267242317,29,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS4,merged_all,equal_quantile,66.0119899328172,30,Superior,3,kmeans_1d,Superior,3,0,same,1
+A45 AMG,merged_all,equal_quantile,64.96838266778262,31,Superior,3,kmeans_1d,Superior,3,0,same,1
+718 Boxter S,merged_all,equal_quantile,64.77463665322416,32,Superior,3,kmeans_1d,Superior,3,0,same,1
+KTM X-BOW GT,merged_all,equal_quantile,55.675972324881265,33,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Civic Type R,merged_all,equal_quantile,48.11845956598533,34,Superior,3,kmeans_1d,Advanced,2,1,up,1
+MINI Clubman JCW,merged_all,equal_quantile,40.52657574197457,35,Superior,3,kmeans_1d,Advanced,2,1,up,1
+Benz GLE 450 3.0,merged_all,equal_quantile,36.11243184359134,36,Advanced,2,kmeans_1d,Advanced,2,0,same,0.854
+Benz GLE 450 2.5,merged_all,equal_quantile,34.3512128022149,37,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW X5 xDrive40i,merged_all,equal_quantile,34.287765491276126,38,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Ferrari 296 GTB,merged_all,jenks,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,jenks,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,jenks,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,jenks,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,jenks,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,jenks,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,jenks,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,jenks,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,jenks,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,jenks,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,jenks,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,jenks,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,jenks,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,jenks,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,jenks,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,jenks,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,jenks,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,jenks,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,jenks,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,jenks,77.79744680568226,20,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,merged_all,jenks,76.88171241799608,21,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M5,merged_all,jenks,76.0285447088135,22,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M4,merged_all,jenks,74.83051916055624,23,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS6,merged_all,jenks,72.20530370483336,24,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M760Li,merged_all,jenks,70.94018543488362,25,Superior,3,kmeans_1d,Superior,3,0,same,1
+C63 AMG,merged_all,jenks,69.59211265512839,26,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 612,merged_all,jenks,69.56119329429161,27,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lotus Evora GT410,merged_all,jenks,68.3808864492674,28,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS3,merged_all,jenks,68.13244267242317,29,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS4,merged_all,jenks,66.0119899328172,30,Superior,3,kmeans_1d,Superior,3,0,same,1
+A45 AMG,merged_all,jenks,64.96838266778262,31,Superior,3,kmeans_1d,Superior,3,0,same,1
+718 Boxter S,merged_all,jenks,64.77463665322416,32,Superior,3,kmeans_1d,Superior,3,0,same,1
+KTM X-BOW GT,merged_all,jenks,55.675972324881265,33,Advanced,2,kmeans_1d,Advanced,2,0,same,0.988
+Civic Type R,merged_all,jenks,48.11845956598533,34,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+MINI Clubman JCW,merged_all,jenks,40.52657574197457,35,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Benz GLE 450 3.0,merged_all,jenks,36.11243184359134,36,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Benz GLE 450 2.5,merged_all,jenks,34.3512128022149,37,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+BMW X5 xDrive40i,merged_all,jenks,34.287765491276126,38,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Ferrari 296 GTB,merged_all,fixed_abs_50_67,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,fixed_abs_50_67,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,fixed_abs_50_67,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,fixed_abs_50_67,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,fixed_abs_50_67,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,fixed_abs_50_67,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,fixed_abs_50_67,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,fixed_abs_50_67,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,fixed_abs_50_67,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,fixed_abs_50_67,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,fixed_abs_50_67,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,fixed_abs_50_67,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,fixed_abs_50_67,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,fixed_abs_50_67,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,fixed_abs_50_67,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,fixed_abs_50_67,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,fixed_abs_50_67,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,fixed_abs_50_67,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,fixed_abs_50_67,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,fixed_abs_50_67,77.79744680568226,20,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,merged_all,fixed_abs_50_67,76.88171241799608,21,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M5,merged_all,fixed_abs_50_67,76.0285447088135,22,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M4,merged_all,fixed_abs_50_67,74.83051916055624,23,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS6,merged_all,fixed_abs_50_67,72.20530370483336,24,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M760Li,merged_all,fixed_abs_50_67,70.94018543488362,25,Superior,3,kmeans_1d,Superior,3,0,same,1
+C63 AMG,merged_all,fixed_abs_50_67,69.59211265512839,26,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 612,merged_all,fixed_abs_50_67,69.56119329429161,27,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lotus Evora GT410,merged_all,fixed_abs_50_67,68.3808864492674,28,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS3,merged_all,fixed_abs_50_67,68.13244267242317,29,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS4,merged_all,fixed_abs_50_67,66.0119899328172,30,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+A45 AMG,merged_all,fixed_abs_50_67,64.96838266778262,31,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+718 Boxter S,merged_all,fixed_abs_50_67,64.77463665322416,32,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+KTM X-BOW GT,merged_all,fixed_abs_50_67,55.675972324881265,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,merged_all,fixed_abs_50_67,48.11845956598533,34,General,1,kmeans_1d,Advanced,2,-1,down,1
+MINI Clubman JCW,merged_all,fixed_abs_50_67,40.52657574197457,35,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 3.0,merged_all,fixed_abs_50_67,36.11243184359134,36,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 2.5,merged_all,fixed_abs_50_67,34.3512128022149,37,General,1,kmeans_1d,Advanced,2,-1,down,1
+BMW X5 xDrive40i,merged_all,fixed_abs_50_67,34.287765491276126,38,General,1,kmeans_1d,Advanced,2,-1,down,1
+Ferrari 296 GTB,merged_all,fixed_abs_50_75,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,fixed_abs_50_75,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,fixed_abs_50_75,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,fixed_abs_50_75,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,fixed_abs_50_75,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,fixed_abs_50_75,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,fixed_abs_50_75,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,fixed_abs_50_75,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,fixed_abs_50_75,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,fixed_abs_50_75,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,fixed_abs_50_75,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,fixed_abs_50_75,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,fixed_abs_50_75,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,fixed_abs_50_75,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,fixed_abs_50_75,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,fixed_abs_50_75,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,fixed_abs_50_75,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,fixed_abs_50_75,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,fixed_abs_50_75,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,fixed_abs_50_75,77.79744680568226,20,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,merged_all,fixed_abs_50_75,76.88171241799608,21,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M5,merged_all,fixed_abs_50_75,76.0285447088135,22,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M4,merged_all,fixed_abs_50_75,74.83051916055624,23,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Audi RS6,merged_all,fixed_abs_50_75,72.20530370483336,24,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+BMW M760Li,merged_all,fixed_abs_50_75,70.94018543488362,25,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+C63 AMG,merged_all,fixed_abs_50_75,69.59211265512839,26,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Ferrari 612,merged_all,fixed_abs_50_75,69.56119329429161,27,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Lotus Evora GT410,merged_all,fixed_abs_50_75,68.3808864492674,28,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Audi RS3,merged_all,fixed_abs_50_75,68.13244267242317,29,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Audi RS4,merged_all,fixed_abs_50_75,66.0119899328172,30,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+A45 AMG,merged_all,fixed_abs_50_75,64.96838266778262,31,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+718 Boxter S,merged_all,fixed_abs_50_75,64.77463665322416,32,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+KTM X-BOW GT,merged_all,fixed_abs_50_75,55.675972324881265,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,merged_all,fixed_abs_50_75,48.11845956598533,34,General,1,kmeans_1d,Advanced,2,-1,down,1
+MINI Clubman JCW,merged_all,fixed_abs_50_75,40.52657574197457,35,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 3.0,merged_all,fixed_abs_50_75,36.11243184359134,36,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 2.5,merged_all,fixed_abs_50_75,34.3512128022149,37,General,1,kmeans_1d,Advanced,2,-1,down,1
+BMW X5 xDrive40i,merged_all,fixed_abs_50_75,34.287765491276126,38,General,1,kmeans_1d,Advanced,2,-1,down,1
+Ferrari 296 GTB,merged_all,fixed_abs_pool_tertile,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,fixed_abs_pool_tertile,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,fixed_abs_pool_tertile,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,fixed_abs_pool_tertile,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,fixed_abs_pool_tertile,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,fixed_abs_pool_tertile,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,fixed_abs_pool_tertile,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,fixed_abs_pool_tertile,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,fixed_abs_pool_tertile,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,fixed_abs_pool_tertile,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,fixed_abs_pool_tertile,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,fixed_abs_pool_tertile,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,fixed_abs_pool_tertile,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,fixed_abs_pool_tertile,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,fixed_abs_pool_tertile,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,fixed_abs_pool_tertile,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,fixed_abs_pool_tertile,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,fixed_abs_pool_tertile,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,fixed_abs_pool_tertile,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,fixed_abs_pool_tertile,77.79744680568226,20,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Carrera 4S,merged_all,fixed_abs_pool_tertile,76.88171241799608,21,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M5,merged_all,fixed_abs_pool_tertile,76.0285447088135,22,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M4,merged_all,fixed_abs_pool_tertile,74.83051916055624,23,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS6,merged_all,fixed_abs_pool_tertile,72.20530370483336,24,Superior,3,kmeans_1d,Superior,3,0,same,1
+BMW M760Li,merged_all,fixed_abs_pool_tertile,70.94018543488362,25,Superior,3,kmeans_1d,Superior,3,0,same,1
+C63 AMG,merged_all,fixed_abs_pool_tertile,69.59211265512839,26,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 612,merged_all,fixed_abs_pool_tertile,69.56119329429161,27,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lotus Evora GT410,merged_all,fixed_abs_pool_tertile,68.3808864492674,28,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS3,merged_all,fixed_abs_pool_tertile,68.13244267242317,29,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi RS4,merged_all,fixed_abs_pool_tertile,66.0119899328172,30,Superior,3,kmeans_1d,Superior,3,0,same,1
+A45 AMG,merged_all,fixed_abs_pool_tertile,64.96838266778262,31,Superior,3,kmeans_1d,Superior,3,0,same,1
+718 Boxter S,merged_all,fixed_abs_pool_tertile,64.77463665322416,32,Superior,3,kmeans_1d,Superior,3,0,same,1
+KTM X-BOW GT,merged_all,fixed_abs_pool_tertile,55.675972324881265,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,merged_all,fixed_abs_pool_tertile,48.11845956598533,34,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+MINI Clubman JCW,merged_all,fixed_abs_pool_tertile,40.52657574197457,35,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Benz GLE 450 3.0,merged_all,fixed_abs_pool_tertile,36.11243184359134,36,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 2.5,merged_all,fixed_abs_pool_tertile,34.3512128022149,37,General,1,kmeans_1d,Advanced,2,-1,down,1
+BMW X5 xDrive40i,merged_all,fixed_abs_pool_tertile,34.287765491276126,38,General,1,kmeans_1d,Advanced,2,-1,down,1
+Ferrari 296 GTB,merged_all,fixed_abs_legacy38,96.44466679036044,1,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 488 GTB,merged_all,fixed_abs_legacy38,93.4942481011726,2,Superior,3,kmeans_1d,Superior,3,0,same,1
+Aventador SVJ,merged_all,fixed_abs_legacy38,93.40036600916937,3,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari LaFerrari,merged_all,fixed_abs_legacy38,91.36306780101302,4,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari SF90,merged_all,fixed_abs_legacy38,91.00414998693935,5,Superior,3,kmeans_1d,Superior,3,0,same,1
+Huraran EVO,merged_all,fixed_abs_legacy38,89.67789541883865,6,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari Roma,merged_all,fixed_abs_legacy38,89.15601951247476,7,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 812,merged_all,fixed_abs_legacy38,89.04666296449147,8,Superior,3,kmeans_1d,Superior,3,0,same,1
+Mclaren 570S,merged_all,fixed_abs_legacy38,88.2975072851812,9,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG GT BS,merged_all,fixed_abs_legacy38,87.63360032738618,10,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 458,merged_all,fixed_abs_legacy38,87.30311921337407,11,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Revuelto,merged_all,fixed_abs_legacy38,87.27764654462916,12,Superior,3,kmeans_1d,Superior,3,0,same,1
+Lamborgini Gallardo,merged_all,fixed_abs_legacy38,85.67631549572761,13,Superior,3,kmeans_1d,Superior,3,0,same,1
+911 Turbo S,merged_all,fixed_abs_legacy38,85.03119733795614,14,Superior,3,kmeans_1d,Superior,3,0,same,1
+Audi R8,merged_all,fixed_abs_legacy38,82.48825118787553,15,Superior,3,kmeans_1d,Superior,3,0,same,1
+AMG C63 S,merged_all,fixed_abs_legacy38,81.68976362478188,16,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari 599,merged_all,fixed_abs_legacy38,80.69650905585955,17,Superior,3,kmeans_1d,Superior,3,0,same,1
+Ferrari F430,merged_all,fixed_abs_legacy38,79.9816239647077,18,Superior,3,kmeans_1d,Superior,3,0,same,1
+Jaguar F-Type SVR,merged_all,fixed_abs_legacy38,79.95144386592041,19,Superior,3,kmeans_1d,Superior,3,0,same,1
+Honda NSX,merged_all,fixed_abs_legacy38,77.79744680568226,20,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+911 Carrera 4S,merged_all,fixed_abs_legacy38,76.88171241799608,21,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+BMW M5,merged_all,fixed_abs_legacy38,76.0285447088135,22,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+BMW M4,merged_all,fixed_abs_legacy38,74.83051916055624,23,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Audi RS6,merged_all,fixed_abs_legacy38,72.20530370483336,24,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+BMW M760Li,merged_all,fixed_abs_legacy38,70.94018543488362,25,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+C63 AMG,merged_all,fixed_abs_legacy38,69.59211265512839,26,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Ferrari 612,merged_all,fixed_abs_legacy38,69.56119329429161,27,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Lotus Evora GT410,merged_all,fixed_abs_legacy38,68.3808864492674,28,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Audi RS3,merged_all,fixed_abs_legacy38,68.13244267242317,29,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+Audi RS4,merged_all,fixed_abs_legacy38,66.0119899328172,30,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+A45 AMG,merged_all,fixed_abs_legacy38,64.96838266778262,31,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+718 Boxter S,merged_all,fixed_abs_legacy38,64.77463665322416,32,Advanced,2,kmeans_1d,Superior,3,-1,down,1
+KTM X-BOW GT,merged_all,fixed_abs_legacy38,55.675972324881265,33,Advanced,2,kmeans_1d,Advanced,2,0,same,1
+Civic Type R,merged_all,fixed_abs_legacy38,48.11845956598533,34,General,1,kmeans_1d,Advanced,2,-1,down,1
+MINI Clubman JCW,merged_all,fixed_abs_legacy38,40.52657574197457,35,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 3.0,merged_all,fixed_abs_legacy38,36.11243184359134,36,General,1,kmeans_1d,Advanced,2,-1,down,1
+Benz GLE 450 2.5,merged_all,fixed_abs_legacy38,34.3512128022149,37,General,1,kmeans_1d,Advanced,2,-1,down,1
+BMW X5 xDrive40i,merged_all,fixed_abs_legacy38,34.287765491276126,38,General,1,kmeans_1d,Advanced,2,-1,down,1

@@ -1,0 +1,13 @@
+test,passed,detail
+各样本量子集可复现（固定种子）,TRUE,按 seed + n*100 + rep 重抽 40 个随机子集，索引和/首末索引全部一致；共 42 行样本量记录
+权重和为 1,TRUE,轨迹 max|sum-1|=1.11e-16（756 组）；方案表 max|sum-1|=0.00e+00
+权重均为正,TRUE,轨迹 min=0.024747；方案表 min=0.089874
+稳健化方案不产生 NA,TRUE,方案表 NA=0；轨迹 NA=0；bootstrap NA=0；方案权重 min=0.0899、max=0.4023
+权重上限方案确实满足上限,TRUE,cap25 max=0.2500；cap25_method max=0.2172；cap30 max=0.2762；cap30_sample max=0.2420
+四法下 median4 与 trimmed4 恒等（n=4 中位数=去极值均值）,TRUE,max|Δw|=0.00e+00
+轨迹全量端点与方案表权重一致,TRUE,max|Δw|=0.00e+00
+与既有 merged 权重产物一致（w_new / w_old / 四法）,TRUE,merged_weight_change：w_new max|Δ|=2.78e-17、w_old max|Δ|=0.00e+00；merged_weights_by_method：四法×2 群体 max|Δ|=2.78e-17（8 行）
+bootstrap CV 有限且非负,TRUE,"CV 范围 [0.0000, 0.4379]；population=merged_1000, merged_200, merged_2000, merged_500, merged_5898, old_38"
+"跨 6 口径 Spearman 全部在 [-1, 1] 且无 NA",TRUE,"c6_own38_min 范围 [0.454, 0.795]；c6_merged_all_min 范围 [0.838, 0.928]"
+自有 38 辆排名矩阵完整（38 × 全部方案）,TRUE,行数=38；列数=17
+推荐方案权重归一化且为正,TRUE,"hp=0.2088, torque=0.2007, maxsp=0.1730, spup=0.2172, weight=0.2002；max=0.2172"

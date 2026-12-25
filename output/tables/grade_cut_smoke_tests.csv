@@ -1,0 +1,19 @@
+test,passed,detail
+方案覆盖 >=4 种，包含 4 个家族（fixed_absolute >=2 套阈值）,TRUE,"schemes=7；fixed_absolute 方案=4：fixed_abs_50_67, fixed_abs_50_75, fixed_abs_pool_tertile, fixed_abs_legacy38"
+方案 × 总体网格完整（7 × 2 = 14 行）,TRUE,"行数=14；总体=old_38, merged_all"
+所有切点有限且有序（cut1 < cut2）,TRUE,"cut1 范围 [19.88, 69.21]；cut2 范围 [36.74, 85.16]"
+每种方案 × 总体三档均非空,TRUE,最小档计数：General=3，Advanced=3，Superior=13
+各档计数和=n，占比和为 1,TRUE,max |Σshare-1| = 0.00e+00；max |share - n/N| = 0.00e+00
+均衡/分离指标在合法范围且无 NA,TRUE,"entropy [0.497, 1.000]；gini [0.000, 0.509]；eta2 [0.721, 0.897]；silhouette [0.409, 0.649]"
+bootstrap 切点无 NA、无 NaN（稳健性表 + 原始重抽样）,TRUE,n_boot_na 总计=0；bootstrap_raw 行数=7000（应为 14×500）
+"bootstrap 档位保持概率在 [0,1] 且无 NA",TRUE,"mean retention [0.891, 1.000]；min retention [0.484, 1.000]；逐车行数=41552"
+kmeans_1d 点切点与现行 determine_grade_cutpoints() 完全一致,TRUE,old_38: 54.4083/78.1024；merged: 31.1384/57.1237；03 method=kmeans_1d / kmeans_1d
+kmeans_1d 切点与 18 模块 merged_grade_cuts.csv 一致,TRUE,csv old=54.4083/78.1024，merged=31.1384/57.1237；max|Δ|=4.26e-14
+equal_quantile 切点等于 1/3、2/3 分位，且两总体份额≈1/3,TRUE,old_38=69.210/85.161；merged=19.885/36.738；最大份额偏离=0.0175
+Jenks（精确 DP）组内 SSE ≤ kmeans（全局最优性）,TRUE,SSE(kmeans)-SSE(jenks)：old_38=0，merged=0（>=0 表示 Jenks 更优或并列）
+固定绝对阈值在两总体间完全相同,TRUE,fixed_abs_50_67=50.000/66.667；fixed_abs_50_75=50.000/75.000；fixed_abs_pool_tertile=37.774/60.153；fixed_abs_legacy38=54.408/78.102
+自有 38 辆档位可复现（own_impact.score 套 comparison 切点 = own_impact.grade）,TRUE,重新 assign_grade 校验 532 行全部一致（38 × 7 方案 × 2 总体）
+kmeans_1d 自有 38 辆档位与已落盘 canonical 评分表一致,TRUE,scores.csv 一致=TRUE；merged_scores.csv 一致=TRUE；
+own_impact 行数=38×方案×2，关键字段无 NA,TRUE,"行数=532；change 分布：down=58, same=442, up=32"
+跨总体 kappa / 变化计数自洽,TRUE,"kappa 范围 [0.003, 1.000]；kmeans κ=0.090，固定 50/75 κ=0.907"
+字面三分位候选 33.3/66.7 在 38 辆上 General 空档已记录（未入主对比）,TRUE,old_38 档位 0/9/29；in_main=FALSE；merged 占比 63.2%/26.6%/10.3%

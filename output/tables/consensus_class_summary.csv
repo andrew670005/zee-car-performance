@@ -1,0 +1,5 @@
+stability_class,stability_class_cn,n,share,members,criterion
+robust_head,稳健头部,7,0.18421052631578946,Mclaren 570S; Ferrari 296 GTB; Ferrari 488 GTB; Lamborgini Gallardo; Ferrari 458; Aventador SVJ; Huraran EVO,not high sensitivity & n_top10 >= 4 of 6
+robust_tail,稳健尾部,9,0.23684210526315788,Ferrari 612; C63 AMG; Audi RS6; Audi RS4; BMW M760Li; MINI Clubman JCW; Benz GLE 450 3.0; BMW X5 xDrive40i; Benz GLE 450 2.5,not high sensitivity & n_bottom10 >= 4 of 6
+spec_sensitive,口径敏感,8,0.21052631578947367,Ferrari F430; Ferrari SF90; Lotus Evora GT410; KTM X-BOW GT; Lamborgini Revuelto; 718 Boxter S; AMG C63 S; Civic Type R,rank_range >= 12 | rank_sd >= 4.50 (high sensitivity)
+stable_middle,稳健中段,14,0.3684210526315789,Ferrari Roma; Ferrari LaFerrari; Ferrari 812; AMG GT BS; 911 Turbo S; 911 Carrera 4S; Audi R8; Ferrari 599; Jaguar F-Type SVR; Audi RS3; Honda NSX; BMW M4; A45 AMG; BMW M5,not high sensitivity & n_top10 < 4 & n_bottom10 < 4

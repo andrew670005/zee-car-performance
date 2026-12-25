@@ -9,18 +9,18 @@ data,pool,perf
 data,weight_basis,minmax
 data,merged_source,caller_supplied
 data,seed,20260109
-timing,score_sec,1.86
-timing,old_baseline_sec,0.16
-timing,self_inclusion_sec,0.55
-timing,old_new_sec,0.22
-timing,agreement_sec,19.42
-timing,own_table_sec,0.52
-timing,robust_pilot_sec,11.51
-timing,robust_formal_sec,36.66
-timing,robust_old_sec,0.36
-memory,score_peak_mb,1077
-memory,robust_peak_mb,2814
-memory,final_used_mb,448
+timing,score_sec,0.81
+timing,old_baseline_sec,0.08
+timing,self_inclusion_sec,0.33
+timing,old_new_sec,0.12
+timing,agreement_sec,15.31
+timing,own_table_sec,0.37
+timing,robust_pilot_sec,5.87
+timing,robust_formal_sec,23.50
+timing,robust_old_sec,0.20
+memory,score_peak_mb,1248
+memory,robust_peak_mb,2969
+memory,final_used_mb,599
 weights,old,"hp=0.1915, torque=0.2168, maxsp=0.1497, spup=0.2159, weight=0.2261"
 weights,new,"hp=0.2762, torque=0.1856, maxsp=0.1177, spup=0.2104, weight=0.2100"
 grade,old_cuts,54.408 / 78.102
@@ -76,7 +76,7 @@ agreement,merged_mean_spearman,0.8458
 agreement,merged_median_spearman,0.8663
 robustness,iters,2000
 robustness,pilot_iters,200
-robustness,note,正式 iters = 2000（= CFG 默认），合并集全量可行；试跑 200 次 11.5s，正式 36.7s。
+robustness,note,正式 iters = 2000（= CFG 默认），合并集全量可行；试跑 200 次 5.9s，正式 23.5s。
 robustness,merged_mean_grade_stability,0.9484
 robustness,merged_share_grade_flips,0.2272
 robustness,merged_median_rank_ci_width,598.0

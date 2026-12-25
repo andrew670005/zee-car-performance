@@ -16,7 +16,8 @@ suppressPackageStartupMessages({
 
 PIPELINE_STAGES <- c("data", "score", "robust", "cluster", "laptime", "ml", "viz",
                      "pool_sens", "transfer", "legacy", "mi", "laptime_v2", "simulator",
-                     "extended", "peer", "merged")
+                     "extended", "peer", "merged",
+                     "stratified", "consensus", "gradecut", "weightstab")
 
 build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
   results <- list()
@@ -290,6 +291,54 @@ build_pipeline <- function(stages = PIPELINE_STAGES, verbose = TRUE) {
         r
       })
       if (!is.null(ms)) results$merged_scoring <- ms
+    }
+  }
+
+  # ---- 18. 车身类型分层百分位（19）----
+  if ("stratified" %in% stages) {
+    if (load_module("19_stratified_percentile.R")) {
+      sp <- try_stage("stratified", {
+        r <- run_stratified_analysis(cars, merged = merged_strict, verbose = verbose)
+        export_stratified(r)
+        r
+      })
+      if (!is.null(sp)) results$stratified <- sp
+    }
+  }
+
+  # ---- 19. 跨口径共识排名（20）----
+  if ("consensus" %in% stages) {
+    if (load_module("20_consensus_ranking.R")) {
+      cs <- try_stage("consensus", {
+        r <- run_consensus_ranking(cars, boot_iters = 500L, verbose = verbose)
+        export_consensus(r)
+        r
+      })
+      if (!is.null(cs)) results$consensus <- cs
+    }
+  }
+
+  # ---- 20. 分级切点方案对比（21）----
+  if ("gradecut" %in% stages) {
+    if (load_module("21_grade_cutpoints.R")) {
+      gcut <- try_stage("gradecut", {
+        r <- run_grade_cutpoints(cars, merged = merged_strict, boot_iters = 500L, verbose = verbose)
+        export_grade_cutpoints(r)
+        r
+      })
+      if (!is.null(gcut)) results$gradecut <- gcut
+    }
+  }
+
+  # ---- 21. 大样本权重稳定性（22）----
+  if ("weightstab" %in% stages) {
+    if (load_module("22_weight_stability.R")) {
+      ws <- try_stage("weightstab", {
+        r <- run_weight_stability(cars, merged = merged_strict, verbose = verbose)
+        export_weight_stability(r)
+        r
+      })
+      if (!is.null(ws)) results$weightstab <- ws
     }
   }
 

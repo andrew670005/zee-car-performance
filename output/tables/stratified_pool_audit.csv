@@ -1,0 +1,34 @@
+section,key,value
+rule,fuel,propulsion == 'Petrol'
+rule,complete,"5 个核心指标完整：hp, torque, maxsp, spup, weight"
+rule,year_min,2000
+rule,body_styles,Coupe; Convertible; Hatchback; Sedan; Wagon; SUV; Crossover; Roadster; Targa
+rule,hp_min,150
+rule,strict_fuel,TRUE
+rule,strict_fuel_note,strict 复核 = 与 data/derived/merged_cars_strict.csv 的外部车 car_id 对齐，剔除误标 EV/混动的 11 条
+rule,min_stratum_n,30
+rule,body_group_rule,9 类原始车身 -> 6 个车身组：Crossover->SUV/Crossover；Roadster/Targa->Convertible；其余不变（沿用 16_extended_dataset.R .extd_body_group）
+rule,fallback_rule,原始车身层 n<min_n 先并入相近车身组；合并后车身组仍 n<min_n 或池中缺失 -> 回退全池，fallback=TRUE
+flow,input_external,n_remaining=66210; n_removed=0; rule=load_external_cars() 全部外部车
+flow,propulsion_petrol,n_remaining=55753; n_removed=10457; rule=propulsion == 'Petrol'
+flow,complete_core5,n_remaining=20617; n_removed=35136; rule=5 个核心指标完整（hp/torque/maxsp/spup/weight）
+flow,year_min,n_remaining=13150; n_removed=7467; rule=year >= 2000
+flow,body_passenger,n_remaining=9168; n_removed=3982; rule=9 类乘用车车身（排除 Truck/Van/缺失）
+flow,hp_min,n_remaining=5871; n_removed=3297; rule=hp >= 150
+flow,strict_fuel_review,n_remaining=5860; n_removed=11; rule=剔除误标 EV/混动 的 strict 复核（与 merged_cars_strict 一致）
+flow,final_pool,n_remaining=5860; n_removed=0; rule=入池
+threshold_summary,hp>=150,n_pool=5860; n_strata=6; min_stratum_n=456; max_stratum_n=1737; fallback_strata=0
+threshold_summary,hp>=250,n_pool=3128; n_strata=6; min_stratum_n=171; max_stratum_n=902; fallback_strata=0
+summary,n_input,66210
+summary,n_pool,5860
+summary,n_strata,6
+summary,n_raw_body_styles,9
+summary,n_raw_small_strata,1
+summary,n_fallback_full_pool,0
+summary,min_stratum_n_observed,456
+summary,max_stratum_n_observed,1737
+summary,strict_enabled,1
+summary,n_strict_ids,5860
+summary,n_strict_excluded,11
+summary,perf_pool_n,3537
+summary,perf_pool_suv_crossover,0

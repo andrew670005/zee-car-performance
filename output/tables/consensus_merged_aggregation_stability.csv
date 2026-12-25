@@ -1,0 +1,6 @@
+aggregation,label,is_canonical,is_borda_equiv,loo_spec_mean_abs_delta_rank,loo_spec_max_abs_delta_rank,loo_spec_min_spearman,loo_spec_total_shift_ge3,boot_mean_rank_sd,boot_mean_ci_width,boot_mean_share_pm2,boot_top10_jaccard,robustness_rank,is_recommended
+median_rank,Median rank,FALSE,FALSE,,,,,126.80993402121892,492.0065276364868,0.03859613428280773,0.8613333333333334,4,FALSE
+mean_rank,Mean rank / Borda,TRUE,FALSE,,,,,100.35888156486118,396.3797346558154,0.05145473041709054,0.9666060606060606,1,TRUE
+borda,Borda count (= mean rank),FALSE,TRUE,,,,,100.35888156486118,396.3797346558154,0.05145473041709054,0.9666060606060606,2,FALSE
+score_median,Median consensus score,FALSE,FALSE,,,,,184.00455231937968,714.082417768735,0.02864665988470668,0.8404242424242425,5,FALSE
+score_trim,20% trimmed-mean score,FALSE,FALSE,,,,,113.82127926726787,440.48095116988793,0.046842997626314005,0.9421818181818182,3,FALSE

@@ -390,6 +390,127 @@ if (file.exists(f)) {
   }
 } else cat("  [SKIP] merged_suv_sensitivity.csv 不存在\n")
 
+cat("\n=== 17. 车身分层百分位（19）===\n")
+f <- file.path(CFG$paths$tables, "stratified_suv_check.csv")
+if (file.exists(f)) {
+  sv <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(sv) == 3L, "含自有 3 辆 SUV")
+  if (all(c("score_current", "score_expanded_strat") %in% names(sv))) {
+    assert(all(sv$score_expanded_strat > sv$score_current),
+           "新口径下 SUV 分数高于现行（池错配被修复）",
+           sprintf("%.2f -> %.2f", mean(sv$score_current), mean(sv$score_expanded_strat)))
+  }
+} else cat("  [SKIP] stratified_suv_check.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "stratified_comparison_summary.csv")
+if (file.exists(f)) {
+  sc <- readr::read_csv(f, show_col_types = FALSE)
+  if ("spearman_rank" %in% names(sc)) {
+    assert(all(sc$spearman_rank >= -1 & sc$spearman_rank <= 1, na.rm = TRUE),
+           "口径间 Spearman 在 [-1,1]")
+  }
+} else cat("  [SKIP] stratified_comparison_summary.csv 不存在\n")
+
+cat("\n=== 18. 跨口径共识排名（20）===\n")
+f <- file.path(CFG$paths$tables, "consensus_ranking.csv")
+if (file.exists(f)) {
+  cr <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(cr) == 38L, "共识排名 38 行")
+  assert(setequal(cr$consensus_rank, 1:38), "共识排名是 1..38 的排列")
+  # 注意：consensus_rank 是**重排后的 1..38 名次**，不是 6 口径名次的均值；
+  #       重排后的相对位置可以合理地落在单车 [rank_min, rank_max] 之外
+  #       （例如 Audi RS4：均值 31.33、区间 31–32，但重排后第 33）。
+  #       真正应落在区间内的是 rank_mean_value（6 口径名次的算术平均）。
+  if (all(c("rank_min", "rank_max", "rank_mean_value") %in% names(cr))) {
+    assert(all(cr$rank_mean_value >= cr$rank_min - 1e-9 &
+               cr$rank_mean_value <= cr$rank_max + 1e-9),
+           "6 口径名次均值落在 [rank_min, rank_max] 内",
+           sprintf("违反 %d 辆",
+                   sum(cr$rank_mean_value < cr$rank_min - 1e-9 |
+                       cr$rank_mean_value > cr$rank_max + 1e-9)))
+    assert(all(cr$rank_min <= cr$rank_max), "区间有序（min <= max）")
+    assert(all(cr$rank_min >= 1 & cr$rank_max <= 38), "区间在 [1,38]")
+  }
+  if ("stability_class" %in% names(cr)) {
+    assert(!anyNA(cr$stability_class), "稳定性分类无 NA")
+  }
+} else cat("  [SKIP] consensus_ranking.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "consensus_agreement.csv")
+if (file.exists(f)) {
+  ca <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(ca) == 6L, "6 个口径", sprintf("实际 %d", nrow(ca)))
+  assert(sum(ca$is_primary, na.rm = TRUE) == 1L, "恰好一个主口径")
+  if ("is_closest" %in% names(ca)) {
+    assert(sum(ca$is_closest, na.rm = TRUE) == 1L, "恰好一个最接近共识的口径")
+    assert(!isTRUE(ca$is_closest[ca$is_primary %in% c(TRUE, "TRUE")]),
+           "如实记录：主口径不是最接近共识的口径")
+  }
+} else cat("  [SKIP] consensus_agreement.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "consensus_bootstrap_summary.csv")
+if (file.exists(f)) {
+  cb <- readr::read_csv(f, show_col_types = FALSE)
+  if (all(c("is_canonical", "is_primary", "mean_rank_sd") %in% names(cb))) {
+    canon <- cb %>% filter(as.character(is_canonical) %in% c("TRUE", "1"))
+    prim  <- cb %>% filter(as.character(is_primary) %in% c("TRUE", "1"))
+    if (nrow(canon) == 1 && nrow(prim) == 1) {
+      assert(canon$mean_rank_sd < prim$mean_rank_sd,
+             "共识排名比主口径更稳（SD 更低）",
+             sprintf("共识 %.3f vs 主口径 %.3f", canon$mean_rank_sd, prim$mean_rank_sd))
+    }
+  }
+} else cat("  [SKIP] consensus_bootstrap_summary.csv 不存在\n")
+
+cat("\n=== 19. 分级切点方案（21）===\n")
+f <- file.path(CFG$paths$tables, "grade_cut_comparison.csv")
+if (file.exists(f)) {
+  g <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(g$cut1 < g$cut2, na.rm = TRUE), "切点有序")
+  assert(all(abs(g$share_general + g$share_advanced + g$share_superior - 1) < 1e-6,
+             na.rm = TRUE), "各档占比和为 1")
+  assert(all(g$n_general + g$n_advanced + g$n_superior == g$n, na.rm = TRUE),
+         "各档数量和等于总体规模")
+  if ("kappa_cross_pop" %in% names(g)) {
+    km <- g %>% filter(scheme == "kmeans_1d")
+    if (nrow(km) > 0) {
+      assert(max(km$kappa_cross_pop, na.rm = TRUE) < 0.5,
+             "如实记录：kmeans 切点跨总体一致性低（kappa<0.5）",
+             sprintf("最大 kappa %.3f", max(km$kappa_cross_pop, na.rm = TRUE)))
+    }
+  }
+} else cat("  [SKIP] grade_cut_comparison.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "grade_cut_recommendation.csv")
+if (file.exists(f)) {
+  gr <- readr::read_csv(f, show_col_types = FALSE)
+  assert(nrow(gr) >= 3L, "至少 3 个目标的推荐")
+  assert(!anyNA(gr$recommended_scheme), "推荐方案无 NA")
+} else cat("  [SKIP] grade_cut_recommendation.csv 不存在\n")
+
+cat("\n=== 20. 权重稳定性（22）===\n")
+f <- file.path(CFG$paths$tables, "weight_stability_trajectory.csv")
+if (file.exists(f)) {
+  wt <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(wt$weight >= 0 & wt$weight <= 1, na.rm = TRUE), "权重在 [0,1]")
+  if (all(c("sample_size", "method", "metric", "weight") %in% names(wt))) {
+    ent_hp <- wt %>% filter(method == "entropy", metric == "hp")
+    if (nrow(ent_hp) > 1) {
+      assert(max(ent_hp$weight) > min(ent_hp$weight) + 0.1,
+             "如实记录：entropy 的 hp 权重随样本量显著漂移",
+             sprintf("%.3f -> %.3f", min(ent_hp$weight), max(ent_hp$weight)))
+    }
+  }
+} else cat("  [SKIP] weight_stability_trajectory.csv 不存在\n")
+
+f <- file.path(CFG$paths$tables, "weight_stability_schemes.csv")
+if (file.exists(f)) {
+  ws <- readr::read_csv(f, show_col_types = FALSE)
+  assert(all(abs(ws$w_hp + ws$w_torque + ws$w_maxsp + ws$w_spup + ws$w_weight - 1) < 1e-6,
+             na.rm = TRUE), "各方案权重和为 1")
+  assert(all(ws$w_hp > 0 & ws$w_weight > 0, na.rm = TRUE), "权重均为正")
+} else cat("  [SKIP] weight_stability_schemes.csv 不存在\n")
+
 cat("\n=== 结果 ===\n")
 cat(sprintf("通过 %d 项，失败 %d 项\n", pass, fail))
 if (fail > 0) quit(status = 1)

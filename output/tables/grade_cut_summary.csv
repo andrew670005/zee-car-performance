@@ -1,0 +1,67 @@
+section,key,value
+data,n_old_38,38
+data,n_merged,5898
+data,n_external,5860
+data,n_own_in_merged,38
+data,n_perf_pool_members,2376
+data,boot_iters,500
+data,seed,20260109
+scores,old_38_median,78.57
+scores,own_merged_median,78.87
+scores,merged_median,23.04
+scores,external_median,22.93
+scores,perf_pool_median,50.38
+scores,perf_pool_q1_3,37.774
+scores,perf_pool_q2_3,60.153
+scores,merged_share_below_33_3,0.6319
+scores,merged_share_below_legacy_cut1,0.7957
+scores,external_share_below_legacy_cut1,0.8000
+kmeans,old_38_cuts,54.4083 / 78.1024
+kmeans,merged_cuts,31.1384 / 57.1237
+kmeans,old_38_shares,0.1316 / 0.3684 / 0.5000
+kmeans,merged_shares,0.6112 / 0.2063 / 0.1824
+kmeans,own_old_38_grades,5 / 14 / 19
+kmeans,own_merged_grades,0 / 6 / 32
+kmeans,own_crosspop_changed,18
+kmeans,own_cut_only_changed,18
+kmeans,own_score_only_changed,0
+kmeans,kappa_cross_pop,0.0904
+kmeans,silhouette_merged,0.6491
+kmeans,entropy_norm_merged,0.8528
+jenks,old_38_cuts,53.6037 / 78.5732
+jenks,merged_cuts,31.1179 / 57.1806
+jenks,merged_max_abs_cut_diff_vs_kmeans,0.0569
+jenks,merged_sse_improvement_pct_vs_kmeans,0.0000
+jenks,merged_grade_reclassified_vs_kmeans,0.0000
+equal_quantile,old_38_cuts,69.2100 / 85.1609
+equal_quantile,merged_cuts,19.8848 / 36.7376
+equal_quantile,merged_shares,0.3333 / 0.3335 / 0.3332
+equal_quantile,cut2_perf_pool_pct,30.72
+equal_quantile,cut2_over_perf_pool_median,0.729
+equal_quantile,n_superior_merged,1967
+equal_quantile,superior_below_perf_median_share,0.2903
+equal_quantile,superior_below_legacy_cut1_share,0.3874
+equal_quantile,superior_median_score,58.97
+equal_quantile,own_old_38_grades,13 / 12 / 13
+equal_quantile,own_merged_grades,0 / 3 / 35
+fixed,fixed_abs_50_67_cuts,50.0000 / 66.6667
+fixed,fixed_abs_50_67_merged_shares,0.7608 / 0.1367 / 0.1026
+fixed,fixed_abs_50_75_merged_shares,0.7608 / 0.1801 / 0.0592
+fixed,fixed_abs_50_75_own_old_38_grades,4 / 13 / 21
+fixed,fixed_abs_50_75_own_merged_grades,5 / 11 / 22
+fixed,fixed_abs_50_75_kappa_cross_pop,0.9072
+fixed,fixed_abs_pool_tertile_cuts,37.7743 / 60.1528
+fixed,fixed_abs_pool_tertile_merged_shares,0.6785 / 0.1662 / 0.1553
+fixed,fixed_abs_pool_tertile_kappa_cross_pop,1.0000
+fixed,fixed_abs_legacy38_cuts,54.4083 / 78.1024
+fixed,fixed_abs_legacy38_merged_shares,0.7957 / 0.1582 / 0.0461
+fixed,fixed_abs_legacy38_kappa_cross_pop,1.0000
+fixed,fixed_abs_33_67_candidate_old_38_n_general,0
+fixed,fixed_abs_33_67_candidate_old_38_shares,0.0000 / 0.2368 / 0.7632
+recommendation,relative,equal_quantile
+recommendation,absolute,fixed_abs_50_75
+recommendation,cross_population,fixed_abs_50_75
+recommendation,kmeans_wrong_for,absolute_performance_label; cross_population_comparability
+recommendation,should_change_03_scoring,TRUE (see recommendation$suggested_change)
+timing,elapsed_sec,34.1
+timing,boot_iters,500

@@ -1,0 +1,68 @@
+section,key,value
+data,n_own,38
+data,n_external,5860
+data,n_merged,5898
+pool,perf_pool_n,3537
+pool,expanded_150_n,5860
+pool,expanded_250_n,3128
+pool,expanded_150_strata,6
+pool,expanded_250_strata,6
+pool,expanded_150_min_stratum_n,456
+pool,expanded_250_min_stratum_n,171
+pool,expanded_150_full_pool_fallbacks,0
+pool,raw_targa_n_150,22
+pool,strict_excluded_150,11
+pool,strict_excluded_250,9
+pool,perf_pool_suv_crossover,0
+pool,perf_strat_fallback_rows,6895
+pool,external_in_perf_pool,2376
+pool,external_in_expanded_150,5860
+pool,share_external_in_perf_pool,0.4055
+weights,hp,0.276225
+weights,torque,0.185586
+weights,maxsp,0.117744
+weights,spup,0.210430
+weights,weight,0.210014
+reproduction,max_abs_score_diff,1.4e-14
+reproduction,max_abs_pct_diff,1.4e-14
+reproduction,rank_identical,TRUE
+comparison,own_spearman_score,0.7418
+comparison,own_mean_abs_delta_rank,413.6
+comparison,own_max_abs_delta_rank,1382
+comparison,external_spearman_score,0.7420
+comparison,external_mean_abs_delta_rank,969.1
+comparison,external_max_abs_delta_rank,3479
+suv,models,Benz GLE 450 3.0; BMW X5 xDrive40i; Benz GLE 450 2.5
+suv,score_current,Benz GLE 450 3.0=36.11; BMW X5 xDrive40i=34.29; Benz GLE 450 2.5=34.35
+suv,score_new_expanded_strat,Benz GLE 450 3.0=70.52; BMW X5 xDrive40i=69.36; Benz GLE 450 2.5=69.10
+suv,rank_current,Benz GLE 450 3.0=2004; BMW X5 xDrive40i=2106; Benz GLE 450 2.5=2103
+suv,rank_new,Benz GLE 450 3.0=1033; BMW X5 xDrive40i=1134; Benz GLE 450 2.5=1155
+suv,mean_gain,34.74
+suv,recovered_69_71,TRUE
+suv,ref18_match_max_abs,0.00e+00
+suv,scores_250_strat,Benz GLE 450 3.0=60.90; BMW X5 xDrive40i=58.32; Benz GLE 450 2.5=58.29
+suv,scores_exact9,Benz GLE 450 3.0=59.27; BMW X5 xDrive40i=58.84; Benz GLE 450 2.5=56.72
+suv,ranks_exact9,Benz GLE 450 3.0=2051; BMW X5 xDrive40i=2090; Benz GLE 450 2.5=2289
+suv,exact9_stratum_n,289
+compression,supercar_sd_current,10.024
+compression,supercar_sd_new,8.163
+compression,supercar_sd_pct_change,-18.6%
+compression,supercar_range_current,40.769
+compression,supercar_range_new,29.653
+compression,supercar_range_pct_change,-27.3%
+compression,supercar_mean_pairwise_current,10.954
+compression,supercar_mean_pairwise_new,9.444
+compression,supercar_mean_pairwise_pct_change,-13.8%
+compression,supercar_top1_top5_gap_current,5.441
+compression,supercar_top1_top5_gap_new,6.561
+compression,supercar_top1_top10_gap_current,8.811
+compression,supercar_top1_top10_gap_new,9.165
+compression,supercar_sd_expanded_unstrat,5.248
+compression,external_eta2_current,0.249
+compression,external_eta2_new,0.000
+compression,external_total_sd_current,21.120
+compression,external_total_sd_new,18.353
+attribution,suv_pool_effect_unstrat,22.94
+attribution,suv_strat_effect_expanded,11.81
+attribution,suv_total_effect,34.74
+attribution,suv_control_strat_effect_perf,0.00

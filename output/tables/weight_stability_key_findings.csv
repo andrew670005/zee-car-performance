@@ -1,0 +1,49 @@
+section,key,value,note
+sample,n_own,38,自有 38 辆（cars）
+sample,n_merged,5898,merged 全量
+sample,n_pool_perf,3537,perf 池 hp 非缺失样本
+entropy,entropy_hp_own38,0.2510,entropy 的 hp 权重（38 辆）
+entropy,entropy_hp_200,0.4320,200 辆随机子集均值
+entropy,entropy_hp_5898,0.6114,全量
+entropy,entropy_hp_delta,+0.3605,38→5898 变化
+entropy,entropy_hp_rho_n,1.000,权重 vs n 的 Spearman（单调性）
+entropy,entropy_hp_max_step_at,38→200,最大单步跳变位置
+entropy,entropy_hp_d_own38,0.0548,1-E：hp 信息量（38）
+entropy,entropy_hp_d_5898,0.0484,1-E：hp 信息量（5898）
+entropy,entropy_torque_d_own38,0.0717,1-E：torque（38）
+entropy,entropy_torque_d_5898,0.0211,1-E：torque（5898）
+entropy,entropy_weight_metric_own38,0.1629,entropy 的 weight 权重（38）
+entropy,entropy_weight_metric_5898,0.0247,entropy 的 weight 权重（5898）
+entropy,entropy_hp_pct_own38,0.1514,percentile 基准的 hp 权重（38）
+entropy,entropy_weight_pct_own38,0.4678,percentile 基准的 weight 权重（38）
+entropy,entropy_weight_pct_5898,0.0560,percentile 基准的 weight 权重（5898）
+critic,critic_weight_metric_own38,0.2967,CRITIC 的 weight 权重（38）
+critic,critic_weight_metric_5898,0.3705,CRITIC 的 weight 权重（5898）
+critic,critic_weight_sum1mR_own38,3.589,weight 的 Σ(1-r)（38）
+critic,critic_weight_sum1mR_5898,5.278,weight 的 Σ(1-r)（5898）
+critic,critic_weight_sd_own38,20.79,weight 的 sd（38）
+critic,critic_weight_sd_5898,10.71,weight 的 sd（5898）
+critic,critic_weight_cv_old38,0.097,bootstrap CV 均值（38）
+critic,critic_weight_cv_5898,0.030,bootstrap CV 均值（5898）
+critic,critic_cv_max_5898,0.051,CRITIC bootstrap CV 最大（5898，五指标最大）
+entropy,entropy_cv_max_5898,0.306,entropy bootstrap CV 最大（5898，五指标最大）
+entropy,entropy_hp_cv_old38,0.161,entropy hp bootstrap CV（38）
+entropy,entropy_hp_cv_5898,0.046,entropy hp bootstrap CV（5898）
+entropy,entropy_joint_cv_mean_old38,0.196,entropy 五指标 CV 均值（38）
+entropy,entropy_joint_cv_mean_5898,0.167,entropy 五指标 CV 均值（5898）
+critic,critic_joint_cv_mean_old38,0.100,CRITIC 五指标 CV 均值（38）
+critic,critic_joint_cv_mean_5898,0.036,CRITIC 五指标 CV 均值（5898）
+ensemble,current_hp_own38,0.1915,现行集成 hp 权重（38）
+ensemble,current_hp_5898,0.2762,现行集成 hp 权重（5898）
+ensemble,current_drift_max_abs,0.0847,现行集成权重最大漂移
+ensemble,current_drift_max_metric,hp,最大漂移指标
+ensemble,current_boot_cv_max_5898,0.0501,现行集成 bootstrap CV 最大（5898）
+recommendation,recommended_scheme,cap25_method,四法各自权重上限 25%（迭代归一化）后算术平均
+recommendation,recommended_weights,"hp=0.2088, torque=0.2007, maxsp=0.1730, spup=0.2172, weight=0.2002",推荐权重（全量主口径）
+recommendation,recommended_drift_max_abs,0.0315,推荐方案最大漂移
+recommendation,recommended_boot_cv_max_5898,0.0450,推荐方案 bootstrap CV 最大（5898）
+recommendation,recommended_sp_own38_vs_current,0.9985,与现行主口径：自有 38 辆 Spearman
+recommendation,recommended_mean_abs_delta_rank_own38,0.368,与现行主口径：自有 38 辆平均 |Δ名次|
+recommendation,recommended_max_abs_delta_rank_own38,1,最大 |Δ名次|
+recommendation,recommended_n_own_moved_ge2,0,自有 38 辆中变动 >=2 位的数量
+recommendation,recommended_c6_own38_min,0.7054,跨 6 口径（38 辆网格）最低 Spearman

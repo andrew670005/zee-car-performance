@@ -1,0 +1,15 @@
+population,scheme,n_same,n_up,n_down,models_up,models_down
+old_38,kmeans_1d,38,0,0,,
+old_38,equal_quantile,24,0,14,,718 Boxter S; 911 Turbo S; A45 AMG; AMG C63 S; Audi R8; Audi RS3; Audi RS4; C63 AMG; Ferrari 599; Ferrari 612; Ferrari F430; Jaguar F-Type SVR; KTM X-BOW GT; Lotus Evora GT410
+old_38,jenks,38,0,0,,
+old_38,fixed_abs_50_67,27,11,0,911 Carrera 4S; Audi RS3; Audi RS6; BMW M4; BMW M5; BMW M760Li; C63 AMG; Civic Type R; Ferrari 612; Honda NSX; Lotus Evora GT410,
+old_38,fixed_abs_50_75,35,3,0,911 Carrera 4S; Civic Type R; Honda NSX,
+old_38,fixed_abs_pool_tertile,23,15,0,718 Boxter S; 911 Carrera 4S; A45 AMG; Audi RS3; Audi RS4; Audi RS6; BMW M4; BMW M5; BMW M760Li; C63 AMG; Civic Type R; Ferrari 612; Honda NSX; Lotus Evora GT410; MINI Clubman JCW,
+old_38,fixed_abs_legacy38,38,0,0,,
+merged_all,kmeans_1d,38,0,0,,
+merged_all,equal_quantile,35,3,0,Civic Type R; KTM X-BOW GT; MINI Clubman JCW,
+merged_all,jenks,38,0,0,,
+merged_all,fixed_abs_50_67,30,0,8,,718 Boxter S; A45 AMG; Audi RS4; Benz GLE 450 2.5; Benz GLE 450 3.0; BMW X5 xDrive40i; Civic Type R; MINI Clubman JCW
+merged_all,fixed_abs_50_75,23,0,15,,718 Boxter S; A45 AMG; Audi RS3; Audi RS4; Audi RS6; Benz GLE 450 2.5; Benz GLE 450 3.0; BMW M4; BMW M760Li; BMW X5 xDrive40i; C63 AMG; Civic Type R; Ferrari 612; Lotus Evora GT410; MINI Clubman JCW
+merged_all,fixed_abs_pool_tertile,35,0,3,,Benz GLE 450 2.5; Benz GLE 450 3.0; BMW X5 xDrive40i
+merged_all,fixed_abs_legacy38,20,0,18,,718 Boxter S; 911 Carrera 4S; A45 AMG; Audi RS3; Audi RS4; Audi RS6; Benz GLE 450 2.5; Benz GLE 450 3.0; BMW M4; BMW M5; BMW M760Li; BMW X5 xDrive40i; C63 AMG; Civic Type R; Ferrari 612; Honda NSX; Lotus Evora GT410; MINI Clubman JCW

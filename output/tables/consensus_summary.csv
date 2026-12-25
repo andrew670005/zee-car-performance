@@ -1,0 +1,33 @@
+section,key,value,note
+design,n_cars,38,38 辆自有车
+design,n_specs,6,3 pools × 2 weight bases
+design,canonical_aggregation,mean_rank (Borda),canonical consensus rank
+design,seed,20260109,CFG$seed
+design,weight_cv,0.3,CFG$robust$weight_cv
+result,consensus_top1,Mclaren 570S,
+result,consensus_top5,Mclaren 570S; Ferrari 296 GTB; Ferrari 488 GTB; Lamborgini Gallardo; Ferrari 458,
+result,consensus_top10,Mclaren 570S; Ferrari 296 GTB; Ferrari 488 GTB; Lamborgini Gallardo; Ferrari 458; Aventador SVJ; Huraran EVO; Ferrari F430; Ferrari Roma; Ferrari LaFerrari,
+result,closest_spec,all_minmax,by mean |Δrank| to consensus
+result,primary_is_closest,FALSE,primary perf×minmax is never the closest
+aggregation,recommended_aggregation,mean_rank,selected by minimum LOO-spec mean |Δrank|
+aggregation,recommended_loo_mean_abs,0.728,LOO-spec mean |Δrank| of recommended aggregation
+aggregation,min_agg_spearman,0.9829,minimum pairwise Spearman among 5 aggregations
+primary,primary_spec,perf_minmax,perf × minmax
+primary,primary_spearman_vs_consensus,0.8300,
+primary,primary_mean_abs_delta_rank,4.895,
+primary,primary_max_abs_delta_rank,19,
+primary,primary_closeness_rank,6,"1 = closest, 6 = farthest"
+primary,n_shift_ge3_primary,28,
+bootstrap,boot_iters,500,weight-perturbation replicates
+bootstrap,consensus_boot_mean_sd,0.789,mean over 38 cars of bootstrap rank SD
+bootstrap,primary_boot_mean_sd,1.493,mean over 38 cars of bootstrap rank SD
+bootstrap,mean_sd_ratio,0.529,consensus / primary
+bootstrap,median_sd_ratio,0.486,median of per-car SD ratio
+bootstrap,wilcoxon_p,7.92e-06,paired Wilcoxon signed-rank on per-car SD
+bootstrap,n_cars_consensus_sd_lower,31,of 38
+classes,n_robust_head,7,
+classes,n_robust_tail,9,
+classes,n_spec_sensitive,8,
+classes,n_stable_middle,14,
+classes,n_robust_core,16,robust_head + robust_tail
+classes,range_high_threshold,12,rank_range >= this => high sensitivity

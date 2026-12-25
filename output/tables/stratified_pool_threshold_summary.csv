@@ -1,0 +1,3 @@
+threshold,n_pool,n_strata,min_stratum_n_observed,max_stratum_n_observed,n_strata_lt_min
+150,5860,6,456,1737,0
+250,3128,6,171,902,0

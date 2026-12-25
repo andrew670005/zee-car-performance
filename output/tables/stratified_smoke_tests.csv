@@ -1,0 +1,43 @@
+check,pass,detail
+"merged = 38 own + 5,860 external = 5,898",TRUE,N=5898
+当前口径分数精确复现 18 模块 merged_scores.csv,TRUE,max|Δscore|=1.42e-14
+当前口径名次与 18 模块完全一致,TRUE,rank_identical=TRUE
+当前口径百分位与 merged_scores.csv 的 pct_* 一致,TRUE,max|Δpct|=1.42e-14
+"hp≥150 分层池 n = 5,860；hp≥250 敏感性池 n = 3,128；perf 池 n = 3,537",TRUE,"150=5860, 250=3128, perf=3537"
+strict 复核：150 剔除 11 条误标 EV/混动；250 剔除 9 条,TRUE,"150 ex=11, 250 ex=9"
+原始 9 类乘用车 -> 6 个车身组；150 池 6 组、每层 n≥30,TRUE,"Sedan=1737, SUV/Crossover=1376, Convertible=874, Coupe=869, Hatchback=548, Wagon=456"
+250 池 6 组、每层 n≥30,TRUE,"Sedan=902, SUV/Crossover=653, Coupe=626, Convertible=598, Wagon=178, Hatchback=171"
+主池各车身组各指标可用 n = n_pool（5 指标完整入池）,TRUE,6 组 × 5 指标均相等；min n=456
+Targa n=22<30 触发相近车身合并（并入 Convertible，组 n=874）,TRUE,Targa=22 -> Convertible (708+144+22=874)
+主池 6 个车身组均 ≥30，无全池回退,TRUE,group fallback=0; pct fallback rows=0
+"perf 对照池无 SUV/Crossover 组 -> 1,379 辆（6,895 行）全池回退",TRUE,fallback rows=6895 = 1379 辆 × 5 指标
+"新池覆盖全部 5,860 辆扩展车（层内自校准）；perf 池仅覆盖 2,376 辆（40.55%）",TRUE,new=5860/5860; perf=2376/5860 = 40.55%
+"全部核心百分位落在 [0,100] 且无 NA（自有 + 合并）",TRUE,range=0.029–99.971
+分数/名次/主对比表无 NA,TRUE,
+分层百分位单调：同一层内指标越优（方向归一后）百分位越高（自有 38 辆）,TRUE,5 指标 × 各层均通过
+"分层百分位单调：同一层内指标越优百分位越高（合并 5,898 辆）",TRUE,5 指标 × 6 层均通过
+Targa 的 22 辆外部车全部使用 Convertible 层；stratum_rule=small_n_merge，fallback=FALSE（非全池回退）,TRUE,Targa 22 辆 × 5 指标 = 110 行
+stratum_n 与分层表自洽：主池/自有 pct 的 stratum_n = 对应组 n_pool,TRUE,"全部 29,490 + 190 行一致"
+perf 对照回退行 stratum_n = 全池该指标可用 n,TRUE,
+自有 SUV 全部属于 SUV/Crossover 层（n=1376，无回退）,TRUE,Benz GLE 450 3.0: n=1376; BMW X5 xDrive40i: n=1376; Benz GLE 450 2.5: n=1376
+分指标一致性：pct_own 与 pct_merged 的自有行完全一致（可复现）,TRUE,max|Δ| < 1e-12
+固定权重和为 1，且 = 18 模块 merged 四法集成权重均值,TRUE,"hp=0.2762, torque=0.1856, maxsp=0.1177, spup=0.2104, weight=0.2100"
+分数 = 各口径百分位矩阵 × 固定权重（精确到 1e-9）,TRUE,6 个口径全部通过
+归因闭合：总效应 = 池效应（不分层）+ 分层效应（含SUV池）,TRUE,max|closure|=0.00e+00；SUV 池效应=22.94，分层效应=11.81，总=34.74
+perf 分层对 3 辆 SUV 无影响（全部回退），确认其对照意义,TRUE,perf·分层 = 现行（SUV 组 n=0 回退）
+3 辆 SUV 现行分 = 34.29 / 36.11 / 34.35（与 18 模块一致，误差<1e-6）,TRUE,Benz GLE 450 3.0=36.11; BMW X5 xDrive40i=34.29; Benz GLE 450 2.5=34.35
+3 辆 SUV 新口径分 = 69.36 / 70.52 / 69.10，恢复到 69–71 区间,TRUE,Benz GLE 450 3.0=70.52; BMW X5 xDrive40i=69.36; Benz GLE 450 2.5=69.10
+新口径 3 辆 SUV 分数与 18 模块 SUV/Crossover 池结果逐辆一致（误差<1e-8）,TRUE,max|Δ|=0.00e+00
+3 辆 SUV 新口径名次 = #1134 / #1033 / #1155；旧 = #2106 / #2004 / #2103,TRUE,旧: 2004/2106/2103；新: 1033/1134/1155
+新口径 3 辆 SUV 均提升 >900 名，且分数提升 >33 分,TRUE,rank gain=971/972/948; score gain=34.4/35.1/34.7
+hp≥250 分层敏感性：3 辆 SUV = 58.32 / 60.90 / 58.29（低于 150 口径 69–71）,TRUE,Benz GLE 450 3.0=60.90; BMW X5 xDrive40i=58.32; Benz GLE 450 2.5=58.29
+分组敏感性：9 个原始车身（SUV 单独成层 n=289）时 3 辆 SUV = 58.84 / 59.27 / 56.72，名次 #2090 / #2051 / #2289,TRUE,scores=59.27/58.84/56.72; ranks=2051/2090/2289
+四口径对比表 4 情景 × 3 范围 = 12 行，含 own/external/all,TRUE,
+新口径 vs 现行：自有 38 辆 Spearman=0.742、平均|Δ名次|=413.6、最大=1382,TRUE,"rho=0.7418, mean=413.6, max=1382"
+"新口径 vs 现行：外部 5,860 辆 Spearman=0.742、平均|Δ名次|=969.1、最大=3479",TRUE,"rho=0.7420, mean=969.1, max=3479"
+中间口径 A（含SUV·不分层）自有 Spearman=0.9256；中间 B（perf·分层）自有 Spearman=0.8210,TRUE,A rho=0.9256; B rho=0.8210
+"名次比较使用 5,898 合并集名次：每情景 rank 均为 1..5898 的置换（并列取 min）",TRUE,6 个情景
+自有 24 辆超跑：新口径 SD 10.02→8.16、极差 40.77→29.65、平均两两差 10.95→9.44（均下降）,TRUE,SD 10.02→8.16; range 40.77→29.65; pairwise 10.95→9.44
+压缩并非全面：新口径首尾(t1-top5)差 5.44→6.56 反升；扩池不分层 SD=5.25 低于分层 8.16,TRUE,t1-top5: 5.44→6.56; SD expanded_unstrat=5.25 vs expanded_strat=8.16
+外部车层间方差占比 eta²：现行 0.249 → 新口径 0.000；总 SD 21.12→18.35,TRUE,eta2 0.249→0.000; total_sd 21.12→18.35
+新口径 3 辆 SUV 层内 n=1376；自有 SUV 均值 34.92→69.66（+34.74）,TRUE,mean 34.92→69.66
